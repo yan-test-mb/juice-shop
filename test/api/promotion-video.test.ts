@@ -88,9 +88,9 @@ void describe('/video', () => {
     assert.equal(res.body.length, 16)
   })
 
-  void it('GET promotion video uses the default video when configuration value is null', async (t) => {
+  void it('GET promotion video uses the default video when configuration value is null', async (testContext) => {
     const originalGet = config.get.bind(config) as (key: string) => unknown
-    t.mock.method(config, 'get', (key: string) => {
+    testContext.mock.method(config, 'get', (key: string) => {
       return key === 'application.promotion.video' ? null : originalGet(key)
     })
 

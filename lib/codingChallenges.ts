@@ -36,7 +36,7 @@ export const findFilesWithCodeChallenges = async (paths: readonly string[]): Pro
           matches.push({ path: currPath, content: code })
         }
       }
-    } catch (e) {
+    } catch (error) {
       logger.warn(`File ${currPath} could not be read. It might have been moved or deleted. If coding challenges are contained in the file, they will not be available.`)
     }
   }
@@ -73,11 +73,11 @@ export function getCodingChallengeFromFileContent (source: string, challengeKey:
   if (lines.length === 1) lines = snippet.split('\r')
   const vulnLines = []
   const neutralLines = []
-  for (let i = 0; i < lines.length; i++) {
-    if (new RegExp(`vuln-code-snippet vuln-line.*${challengeKey}`).exec(lines[i]) != null) {
-      vulnLines.push(i + 1)
-    } else if (new RegExp(`vuln-code-snippet neutral-line.*${challengeKey}`).exec(lines[i]) != null) {
-      neutralLines.push(i + 1)
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+    if (new RegExp(`vuln-code-snippet vuln-line.*${challengeKey}`).exec(lines[lineIndex]) != null) {
+      vulnLines.push(lineIndex + 1)
+    } else if (new RegExp(`vuln-code-snippet neutral-line.*${challengeKey}`).exec(lines[lineIndex]) != null) {
+      neutralLines.push(lineIndex + 1)
     }
   }
   snippet = snippet.replace(/\s?[/#]{0,2} vuln-code-snippet vuln-line.*/g, '')

@@ -61,10 +61,10 @@ const challengeSourceFiles: Record<string, string[]> = {
 export const checkForPreSolveInteractions = () => ({ url }: Request, res: Response, next: NextFunction) => {
   const normalizedPath = url.split('?')[0].toLowerCase()
   preSolveInteractions.forEach((preSolveInteraction) => {
-    for (let i = 0; i < preSolveInteraction.urlFragments.length; i++) {
-      const fragment = preSolveInteraction.urlFragments[i].toLowerCase()
+    for (let fragmentIndex = 0; fragmentIndex < preSolveInteraction.urlFragments.length; fragmentIndex++) {
+      const fragment = preSolveInteraction.urlFragments[fragmentIndex].toLowerCase()
       if (normalizedPath.endsWith(fragment) || normalizedPath.endsWith(`${fragment}/`)) {
-        preSolveInteraction.interactions[i] = true
+        preSolveInteraction.interactions[fragmentIndex] = true
       }
     }
   })
@@ -149,7 +149,7 @@ export const calculateFixItCheatScore = async (challenge: Challenge) => {
 }
 
 const median = (values: number[]) => {
-  const sorted = [...values].sort((a, b) => a - b)
+  const sorted = [...values].sort((leftScore, rightScore) => leftScore - rightScore)
   const middle = Math.floor(sorted.length / 2)
   return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle]
 }

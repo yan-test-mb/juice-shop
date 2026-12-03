@@ -177,7 +177,7 @@ void describe('snippets/verdict (hint progression for loginAdminChallenge)', () 
   void it('returns a line-number hint after all text hints are exhausted', async () => {
     // Exhaust the remaining 2 text hints (3 total, 1 already used above).
     // getFindItAttempts must exceed hints.length (3), requiring a 5th wrong attempt.
-    for (let i = 0; i < 2; i++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
       await request(app)
         .post('/snippets/verdict')
         .send({ selectedLines: [999], key: 'loginAdminChallenge' })

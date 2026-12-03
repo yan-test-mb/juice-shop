@@ -557,14 +557,14 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
     // translate challenge descriptions on-the-fly
     if (name === 'Challenge') {
       resource.list.fetch.after((req: Request, res: Response, context: { instance: string | any[], continue: any }) => {
-        for (let i = 0; i < context.instance.length; i++) {
-          let description = context.instance[i].description
+        for (let instanceIndex = 0; instanceIndex < context.instance.length; instanceIndex++) {
+          let description = context.instance[instanceIndex].description
           if (description?.includes('<em>(This challenge is <strong>')) {
             const warning = description.substring(description.indexOf(' <em>(This challenge is <strong>'))
             description = description.substring(0, description.indexOf(' <em>(This challenge is <strong>'))
-            context.instance[i].description = req.__(description) + req.__(warning)
+            context.instance[instanceIndex].description = req.__(description) + req.__(warning)
           } else {
-            context.instance[i].description = req.__(description)
+            context.instance[instanceIndex].description = req.__(description)
           }
         }
         return context.continue
@@ -578,8 +578,8 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
     // translate security questions on-the-fly
     if (name === 'SecurityQuestion') {
       resource.list.fetch.after((req: Request, res: Response, context: { instance: string | any[], continue: any }) => {
-        for (let i = 0; i < context.instance.length; i++) {
-          context.instance[i].question = req.__(context.instance[i].question)
+        for (let instanceIndex = 0; instanceIndex < context.instance.length; instanceIndex++) {
+          context.instance[instanceIndex].question = req.__(context.instance[instanceIndex].question)
         }
         return context.continue
       })
@@ -592,8 +592,8 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
     // translate hints on-the-fly
     if (name === 'Hint') {
       resource.list.fetch.after((req: Request, res: Response, context: { instance: string | any[], continue: any }) => {
-        for (let i = 0; i < context.instance.length; i++) {
-          context.instance[i].text = req.__(context.instance[i].text)
+        for (let instanceIndex = 0; instanceIndex < context.instance.length; instanceIndex++) {
+          context.instance[instanceIndex].text = req.__(context.instance[instanceIndex].text)
         }
         return context.continue
       })
@@ -606,9 +606,9 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
     // translate product names and descriptions on-the-fly
     if (name === 'Product') {
       resource.list.fetch.after((req: Request, res: Response, context: { instance: any[], continue: any }) => {
-        for (let i = 0; i < context.instance.length; i++) {
-          context.instance[i].name = req.__(context.instance[i].name)
-          context.instance[i].description = req.__(context.instance[i].description)
+        for (let instanceIndex = 0; instanceIndex < context.instance.length; instanceIndex++) {
+          context.instance[instanceIndex].name = req.__(context.instance[instanceIndex].name)
+          context.instance[instanceIndex].description = req.__(context.instance[instanceIndex].description)
         }
         return context.continue
       })

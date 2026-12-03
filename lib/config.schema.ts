@@ -3,94 +3,94 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { z } from 'zod'
+import { z as zod } from 'zod'
 import { CHALLENGE_KEYS, type ChallengeKey } from '../models/challenge'
 
 // -- Application sub-schemas --
 
-const ChatBotSchema = z.object({
-  name: z.string(),
-  avatar: z.string(),
-  model: z.string(),
-  llmApiUrl: z.string(),
-  llmMaxRetries: z.number().optional(),
-  sampleQuestions: z.array(z.string()).optional()
+const ChatBotSchema = zod.object({
+  name: zod.string(),
+  avatar: zod.string(),
+  model: zod.string(),
+  llmApiUrl: zod.string(),
+  llmMaxRetries: zod.number().optional(),
+  sampleQuestions: zod.array(zod.string()).optional()
 })
 
-const SocialSchema = z.object({
-  twitterUrl: z.string(),
-  facebookUrl: z.string(),
-  slackUrl: z.string(),
-  redditUrl: z.string(),
-  pressKitUrl: z.string(),
-  nftUrl: z.string().nullable(),
-  questionnaireUrl: z.string().nullable(),
-  blueSkyUrl: z.string().optional(),
-  mastodonUrl: z.string().optional()
+const SocialSchema = zod.object({
+  twitterUrl: zod.string(),
+  facebookUrl: zod.string(),
+  slackUrl: zod.string(),
+  redditUrl: zod.string(),
+  pressKitUrl: zod.string(),
+  nftUrl: zod.string().nullable(),
+  questionnaireUrl: zod.string().nullable(),
+  blueSkyUrl: zod.string().optional(),
+  mastodonUrl: zod.string().optional()
 })
 
-const RecyclePageSchema = z.object({
-  topProductImage: z.string(),
-  bottomProductImage: z.string()
+const RecyclePageSchema = zod.object({
+  topProductImage: zod.string(),
+  bottomProductImage: zod.string()
 })
 
-const WelcomeBannerSchema = z.object({
-  showOnFirstStart: z.boolean(),
-  title: z.string(),
-  message: z.string()
+const WelcomeBannerSchema = zod.object({
+  showOnFirstStart: zod.boolean(),
+  title: zod.string(),
+  message: zod.string()
 })
 
-const CookieConsentSchema = z.object({
-  message: z.string(),
-  dismissText: z.string(),
-  linkText: z.string(),
-  linkUrl: z.string()
+const CookieConsentSchema = zod.object({
+  message: zod.string(),
+  dismissText: zod.string(),
+  linkText: zod.string(),
+  linkUrl: zod.string()
 })
 
-const SecurityTxtSchema = z.object({
-  contact: z.string(),
-  encryption: z.string(),
-  acknowledgements: z.string(),
-  hiring: z.string(),
-  csaf: z.string()
+const SecurityTxtSchema = zod.object({
+  contact: zod.string(),
+  encryption: zod.string(),
+  acknowledgements: zod.string(),
+  hiring: zod.string(),
+  csaf: zod.string()
 })
 
-const PromotionSchema = z.object({
-  video: z.string(),
-  subtitles: z.string()
+const PromotionSchema = zod.object({
+  video: zod.string(),
+  subtitles: zod.string()
 })
 
-const EasterEggPlanetSchema = z.object({
-  name: z.string(),
-  overlayMap: z.string()
+const EasterEggPlanetSchema = zod.object({
+  name: zod.string(),
+  overlayMap: zod.string()
 })
 
-const GoogleOauthSchema = z.object({
-  clientId: z.string(),
-  authorizedRedirects: z.array(z.object({ uri: z.string(), proxy: z.string().optional() }))
+const GoogleOauthSchema = zod.object({
+  clientId: zod.string(),
+  authorizedRedirects: zod.array(zod.object({ uri: zod.string(), proxy: zod.string().optional() }))
 })
 
 // -- Section schemas --
 
-export const ServerSchema = z.object({
-  port: z.number(),
-  basePath: z.string(),
-  baseUrl: z.string()
+export const ServerSchema = zod.object({
+  port: zod.number(),
+  basePath: zod.string(),
+  baseUrl: zod.string()
 })
 
-export const ApplicationSchema = z.object({
-  domain: z.string(),
-  name: z.string(),
-  logo: z.string(),
-  favicon: z.string(),
-  theme: z.enum(['deeppurple-amber', 'indigo-pink', 'pink-bluegrey', 'purple-green', 'blue-lightblue', 'bluegrey-lightgreen', 'deeporange-indigo', 'lime-green', 'neon-fire']),
-  showVersionNumber: z.boolean(),
-  showGitHubLinks: z.boolean(),
-  localBackupEnabled: z.boolean(),
-  numberOfRandomFakeUsers: z.number(),
-  altcoinName: z.string(),
-  privacyContactEmail: z.string(),
-  customMetricsPrefix: z.string(),
+export const ApplicationSchema = zod.object({
+  domain: zod.string(),
+  name: zod.string(),
+  logo: zod.string(),
+  favicon: zod.string(),
+  theme: zod.enum(['deeppurple-amber', 'indigo-pink', 'pink-bluegrey', 'purple-green', 'blue-lightblue', 'bluegrey-lightgreen', 'deeporange-indigo', 'lime-green', 'neon-fire']),
+  showVersionNumber: zod.boolean(),
+  showGitHubLinks: zod.boolean(),
+  localBackupEnabled: zod.boolean(),
+  numberOfRandomFakeUsers: zod.number(),
+  altcoinName: zod.string(),
+  privacyContactEmail: zod.string(),
+  customMetricsPrefix: zod.string(),
   chatBot: ChatBotSchema,
   social: SocialSchema,
   recyclePage: RecyclePageSchema,
@@ -102,91 +102,91 @@ export const ApplicationSchema = z.object({
   googleOauth: GoogleOauthSchema
 })
 
-export const ChallengesSchema = z.object({
-  showSolvedNotifications: z.boolean(),
-  showHints: z.boolean(),
-  showMitigations: z.boolean(),
-  codingChallengesEnabled: z.enum(['never', 'solved', 'always']),
-  restrictToTutorialsFirst: z.boolean(),
-  overwriteUrlForProductTamperingChallenge: z.string(),
-  overwriteUrlForCsrfChallenge: z.string(),
-  xssBonusPayload: z.string(),
-  safetyMode: z.enum(['enabled', 'disabled', 'auto']).optional(),
-  csafHashValue: z.string(),
-  metricsIgnoredUserAgents: z.array(z.string()).optional()
+export const ChallengesSchema = zod.object({
+  showSolvedNotifications: zod.boolean(),
+  showHints: zod.boolean(),
+  showMitigations: zod.boolean(),
+  codingChallengesEnabled: zod.enum(['never', 'solved', 'always']),
+  restrictToTutorialsFirst: zod.boolean(),
+  overwriteUrlForProductTamperingChallenge: zod.string(),
+  overwriteUrlForCsrfChallenge: zod.string(),
+  xssBonusPayload: zod.string(),
+  safetyMode: zod.enum(['enabled', 'disabled', 'auto']).optional(),
+  csafHashValue: zod.string(),
+  metricsIgnoredUserAgents: zod.array(zod.string()).optional()
 })
 
-export const HackingInstructorSchema = z.object({
-  isEnabled: z.boolean(),
-  avatarImage: z.string(),
-  hintPlaybackSpeed: z.enum(['faster', 'fast', 'normal', 'slow', 'slower'])
+export const HackingInstructorSchema = zod.object({
+  isEnabled: zod.boolean(),
+  avatarImage: zod.string(),
+  hintPlaybackSpeed: zod.enum(['faster', 'fast', 'normal', 'slow', 'slower'])
 })
 
-export const AlternateImageSchema = z.union([
-  z.object({
-    file: z.string(),
-    format: z.string(),
-    density: z.string()
+export const AlternateImageSchema = zod.union([
+  zod.object({
+    file: zod.string(),
+    format: zod.string(),
+    density: zod.string()
   }),
-  z.object({
-    file: z.string(),
-    format: z.string(),
-    width: z.string()
+  zod.object({
+    file: zod.string(),
+    format: zod.string(),
+    width: zod.string()
   })
 ], {
   error: '"file" and "format" are required, plus exactly one of "density" (e.g. "1x") or "width" (e.g. "450w")'
 })
 
-export const ProductSchema = z.object({
-  name: z.string(),
-  price: z.number(),
-  description: z.string(),
-  image: z.string(),
-  alternateImages: z.array(AlternateImageSchema).optional(),
-  deluxePrice: z.number().optional(),
-  limitPerUser: z.number().optional(),
-  reviews: z.array(z.object({ text: z.string(), author: z.string() })).optional(),
-  urlForProductTamperingChallenge: z.string().optional(),
-  useForChristmasSpecialChallenge: z.boolean().optional(),
-  keywordsForPastebinDataLeakChallenge: z.array(z.string()).optional(),
-  deletedDate: z.string().optional(),
-  quantity: z.number().optional(),
-  fileForRetrieveBlueprintChallenge: z.string().optional(),
-  exifForBlueprintChallenge: z.array(z.string()).optional()
+export const ProductSchema = zod.object({
+  name: zod.string(),
+  price: zod.number(),
+  description: zod.string(),
+  image: zod.string(),
+  alternateImages: zod.array(AlternateImageSchema).optional(),
+  deluxePrice: zod.number().optional(),
+  limitPerUser: zod.number().optional(),
+  reviews: zod.array(zod.object({ text: zod.string(), author: zod.string() })).optional(),
+  urlForProductTamperingChallenge: zod.string().optional(),
+  useForChristmasSpecialChallenge: zod.boolean().optional(),
+  keywordsForPastebinDataLeakChallenge: zod.array(zod.string()).optional(),
+  deletedDate: zod.string().optional(),
+  quantity: zod.number().optional(),
+  fileForRetrieveBlueprintChallenge: zod.string().optional(),
+  exifForBlueprintChallenge: zod.array(zod.string()).optional()
 })
 
-export const MemorySchema = z.object({
-  image: z.string(),
-  caption: z.string(),
-  user: z.string().optional(),
-  geoStalkingMetaSecurityQuestion: z.number().optional(),
-  geoStalkingMetaSecurityAnswer: z.string().optional(),
-  geoStalkingVisualSecurityQuestion: z.number().optional(),
-  geoStalkingVisualSecurityAnswer: z.string().optional()
+export const MemorySchema = zod.object({
+  image: zod.string(),
+  caption: zod.string(),
+  user: zod.string().optional(),
+  geoStalkingMetaSecurityQuestion: zod.number().optional(),
+  geoStalkingMetaSecurityAnswer: zod.string().optional(),
+  geoStalkingVisualSecurityQuestion: zod.number().optional(),
+  geoStalkingVisualSecurityAnswer: zod.string().optional()
 })
 
 // Challenge country mapping keyed by ChallengeKey.
-export const ChallengeKeySchema = z.enum(CHALLENGE_KEYS as unknown as [ChallengeKey, ...ChallengeKey[]])
-const CountryEntrySchema = z.object({ name: z.string(), code: z.string() })
-export const CountryMappingSchema = z.record(ChallengeKeySchema, CountryEntrySchema)
+export const ChallengeKeySchema = zod.enum(CHALLENGE_KEYS as unknown as [ChallengeKey, ...ChallengeKey[]])
+const CountryEntrySchema = zod.object({ name: zod.string(), code: zod.string() })
+export const CountryMappingSchema = zod.record(ChallengeKeySchema, CountryEntrySchema)
 
-export const CtfSchema = z.object({
-  showFlagsInNotifications: z.boolean(),
-  showCountryDetailsInNotifications: z.enum(['none', 'name', 'flag', 'both']),
+export const CtfSchema = zod.object({
+  showFlagsInNotifications: zod.boolean(),
+  showCountryDetailsInNotifications: zod.enum(['none', 'name', 'flag', 'both']),
   countryMapping: CountryMappingSchema.nullable().optional(),
-  systemWideNotifications: z.object({
-    url: z.string().nullable().optional(),
-    pollFrequencySeconds: z.number().nullable().optional()
+  systemWideNotifications: zod.object({
+    url: zod.string().nullable().optional(),
+    pollFrequencySeconds: zod.number().nullable().optional()
   }).optional()
 })
 
-export const AppConfigSchema = z.object({
+export const AppConfigSchema = zod.object({
   server: ServerSchema,
   application: ApplicationSchema,
   challenges: ChallengesSchema,
   hackingInstructor: HackingInstructorSchema,
-  products: z.array(ProductSchema),
-  memories: z.array(MemorySchema),
+  products: zod.array(ProductSchema),
+  memories: zod.array(MemorySchema),
   ctf: CtfSchema
 })
 
@@ -207,7 +207,7 @@ const dropNulls = (value: unknown): unknown => {
 }
 
 // Deep-partial schema for validating possibly-incomplete individual YAML config files.
-export const ValidationSchema = z.preprocess(dropNulls, z.object({
+export const ValidationSchema = zod.preprocess(dropNulls, zod.object({
   server: ServerSchema.partial().optional(),
   application: ApplicationSchema.partial().extend({
     chatBot: ChatBotSchema.partial().optional(),
@@ -222,17 +222,17 @@ export const ValidationSchema = z.preprocess(dropNulls, z.object({
   }).optional(),
   challenges: ChallengesSchema.partial().optional(),
   hackingInstructor: HackingInstructorSchema.partial().optional(),
-  products: z.array(ProductSchema.partial()).optional(),
-  memories: z.array(MemorySchema.partial()).optional(),
+  products: zod.array(ProductSchema.partial()).optional(),
+  memories: zod.array(MemorySchema.partial()).optional(),
   ctf: CtfSchema.partial().optional()
 }))
 
-export type ServerConfig = z.infer<typeof ServerSchema>
-export type ApplicationConfig = z.infer<typeof ApplicationSchema>
-export type ChallengesConfig = z.infer<typeof ChallengesSchema>
-export type HackingInstructorConfig = z.infer<typeof HackingInstructorSchema>
-export type Product = z.infer<typeof ProductSchema>
-export type AlternateImage = z.infer<typeof AlternateImageSchema>
-export type Memory = z.infer<typeof MemorySchema>
-export type CtfConfig = z.infer<typeof CtfSchema>
-export type AppConfig = z.infer<typeof AppConfigSchema>
+export type ServerConfig = zod.infer<typeof ServerSchema>
+export type ApplicationConfig = zod.infer<typeof ApplicationSchema>
+export type ChallengesConfig = zod.infer<typeof ChallengesSchema>
+export type HackingInstructorConfig = zod.infer<typeof HackingInstructorSchema>
+export type Product = zod.infer<typeof ProductSchema>
+export type AlternateImage = zod.infer<typeof AlternateImageSchema>
+export type Memory = zod.infer<typeof MemorySchema>
+export type CtfConfig = zod.infer<typeof CtfSchema>
+export type AppConfig = zod.infer<typeof AppConfigSchema>

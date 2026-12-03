@@ -298,7 +298,7 @@ void describe('insecurity', () => {
       const req = { headers: { authorization: `Bearer ${token}` } } as any
       let statusSet = 0
       const res = {
-        status: (s: number) => { statusSet = s; return res },
+        status: (statusCode: number) => { statusSet = statusCode; return res },
         json: () => {}
       } as any
       security.isAccounting()(req, res, () => {})
@@ -321,7 +321,7 @@ void describe('insecurity', () => {
       const req = { headers: {}, body: {} } as any
       let statusSet = 0
       const res = {
-        status: (s: number) => { statusSet = s; return res },
+        status: (statusCode: number) => { statusSet = statusCode; return res },
         json: () => {}
       } as any
       security.appendUserId()(req, res, () => {})

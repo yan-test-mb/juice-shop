@@ -216,8 +216,8 @@ export function observeMetrics () {
         if (totalBalance) walletMetrics.set(totalBalance)
         if (feedbackCount) interactionsMetrics.set({ type: 'feedback' }, feedbackCount)
         if (complaintCount) interactionsMetrics.set({ type: 'complaint' }, complaintCount)
-      } catch (e: unknown) {
-        logger.warn('Error during metrics update loop: + ' + utils.getErrorMessage(e))
+      } catch (error: unknown) {
+        logger.warn('Error during metrics update loop: + ' + utils.getErrorMessage(error))
       }
     })()
   }, 5000)

@@ -20,7 +20,7 @@ void describe('order', () => {
   let next: any
 
   beforeEach(() => {
-    req = { params: { id: '1' }, body: {}, headers: {}, __: mock.fn((s) => s), socket: { remoteAddress: '127.0.0.1' } }
+    req = { params: { id: '1' }, body: {}, headers: {}, __: mock.fn((text) => text), socket: { remoteAddress: '127.0.0.1' } }
     res = { json: mock.fn(), status: mock.fn(() => res) }
     next = mock.fn()
     // Reset mocks that might have been set globally or on models
@@ -30,12 +30,12 @@ void describe('order', () => {
   void it('should call next with error if basket does not exist', async () => {
     mock.method(BasketModel, 'findOne', async () => null)
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p as Error
+    const err = await nextResult as Error
 
     assert.match(err.message, /Basket with id=1 does not exist/)
   })
@@ -57,12 +57,12 @@ void describe('order', () => {
     const error = new Error('Quantity error')
     mock.method(QuantityModel, 'findOne', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -85,12 +85,12 @@ void describe('order', () => {
     const error = new Error('Quantity update error')
     mock.method(QuantityModel, 'update', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -117,12 +117,12 @@ void describe('order', () => {
     const error = new Error('Wallet decrement error')
     mock.method(WalletModel, 'decrement', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -148,12 +148,12 @@ void describe('order', () => {
     const error = new Error('Wallet increment error')
     mock.method(WalletModel, 'increment', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -171,12 +171,12 @@ void describe('order', () => {
     const error = new Error('Delivery error')
     mock.method(DeliveryModel, 'findOne', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -193,12 +193,12 @@ void describe('order', () => {
     const error = new Error('Insert error')
     mock.method(db.ordersCollection, 'insert', async () => { throw error })
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -216,12 +216,12 @@ void describe('order', () => {
     mock.method(BasketItemModel, 'destroy', async () => { throw error })
     mock.method(db.ordersCollection, 'insert', async () => {})
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p
+    const err = await nextResult
 
     assert.equal(err, error)
   })
@@ -243,12 +243,12 @@ void describe('order', () => {
     mock.method(BasketItemModel, 'destroy', async () => {})
     mock.method(WalletModel, 'increment', async () => {})
 
-    const p = new Promise((resolve) => {
+    const responsePayload = new Promise((resolve) => {
       res.json = (data: any) => { resolve(data) }
     })
 
     placeOrder()(req, res, next)
-    await p
+    await responsePayload
 
     assert.ok(true)
   })
@@ -273,12 +273,12 @@ void describe('order', () => {
     req.body.orderDetails = { paymentId: 'wallet' }
     mock.method(WalletModel, 'findOne', async () => ({ balance: 10 }))
 
-    const p = new Promise((resolve) => {
+    const nextResult = new Promise((resolve) => {
       next = (err: any) => { resolve(err) }
     })
 
     placeOrder()(req, res, next)
-    const err = await p as Error
+    const err = await nextResult as Error
 
     assert.match(err.message, /Insufficient wallet balance/)
   })

@@ -49,7 +49,7 @@ export interface WebAuthnAttestation {
   }
 }
 
-const sha256 = (b: Buffer) => crypto.createHash('sha256').update(b).digest()
+const sha256 = (data: Buffer) => crypto.createHash('sha256').update(data).digest()
 
 // The private key of the passkey seeded for passkey-user in data/static/users.yml is the SHA-256 of
 // this seed, so it can be re-derived on every run instead of being committed alongside the tests.
@@ -82,18 +82,18 @@ export async function loadVictimCredential (): Promise<VictimCredential> {
 
 // authenticatorData = rpIdHash(32) | flags(1) | signCount(4) | [attestedCredentialData]
 export function authData (rpID: string, flags: number, counter: number, attested?: Buffer) {
-  const f = Buffer.from([flags])
-  const c = Buffer.alloc(4)
-  c.writeUInt32BE(counter)
-  return Buffer.concat([sha256(Buffer.from(rpID)), f, c, ...(attested ? [attested] : [])])
+  const flagBytes = Buffer.from([flags])
+  const counterBytes = Buffer.alloc(4)
+  counterBytes.writeUInt32BE(counter)
+  return Buffer.concat([sha256(Buffer.from(rpID)), flagBytes, counterBytes, ...(attested ? [attested] : [])])
 }
 
 // COSE EC2/ES256 public key from a Node JWK.
 export function coseFromJwk (jwk: { x: string, y: string }) {
-  const x = isoBase64URL.toBuffer(jwk.x)
-  const y = isoBase64URL.toBuffer(jwk.y)
-  const b = [0xa5, 1, 2, 3, 0x26, 0x20, 1, 0x21, 0x58, 0x20, ...x, 0x22, 0x58, 0x20, ...y]
-  return Buffer.from(b)
+  const xCoordinateBytes = isoBase64URL.toBuffer(jwk.x)
+  const yCoordinateBytes = isoBase64URL.toBuffer(jwk.y)
+  const encodedKeyBytes = [0xa5, 1, 2, 3, 0x26, 0x20, 1, 0x21, 0x58, 0x20, ...xCoordinateBytes, 0x22, 0x58, 0x20, ...yCoordinateBytes]
+  return Buffer.from(encodedKeyBytes)
 }
 
 function clientDataJSON (type: 'webauthn.get' | 'webauthn.create', challenge: string, origin: string) {
@@ -169,7 +169,7 @@ export function buildAttestation (credentialID: string, challenge: string, { ori
 /** Flip a single bit of a base64url-encoded value (e.g. an assertion signature). */
 export function flipBit (value: string, byteIndex: number, mask = 0x01) {
   const buf = Buffer.from(isoBase64URL.toBuffer(value))
-  const i = byteIndex < 0 ? buf.length + byteIndex : byteIndex
-  buf[i] ^= mask
+  const targetByteIndex = byteIndex < 0 ? buf.length + byteIndex : byteIndex
+  buf[targetByteIndex] ^= mask
   return isoBase64URL.fromBuffer(buf)
 }

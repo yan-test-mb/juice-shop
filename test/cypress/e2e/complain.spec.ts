@@ -155,8 +155,8 @@ describe('/#/complain', () => {
           cy.get('#submitButton').click()
           cy.visit('/promotion')
 
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
           cy.visit('/')
           cy.expectChallengeSolved({ challenge: 'Video XSS' })

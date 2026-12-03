@@ -9,16 +9,16 @@ import config from 'config'
 import { customizeTerraformContent } from '../../lib/terraformCustomization'
 
 void describe('terraformCustomization', () => {
-  void it('should customize Terraform resource names for a custom application name', (t) => {
-    t.mock.method(config, 'get', () => 'Cider & Sons')
+  void it('should customize Terraform resource names for a custom application name', (testContext) => {
+    testContext.mock.method(config, 'get', () => 'Cider & Sons')
 
     const content = customizeTerraformContent('resource "juice_shop" "juice-shop" {}')
 
     assert.equal(content, 'resource "cider_sons" "cider-sons" {}')
   })
 
-  void it('should leave Terraform content unchanged for the default application name', (t) => {
-    t.mock.method(config, 'get', () => 'OWASP Juice Shop')
+  void it('should leave Terraform content unchanged for the default application name', (testContext) => {
+    testContext.mock.method(config, 'get', () => 'OWASP Juice Shop')
 
     const content = customizeTerraformContent('resource "juice_shop" "juice-shop" {}')
 

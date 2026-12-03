@@ -61,9 +61,9 @@ export const retrieveChallengesWithCodeSnippet = async () => {
 export const getVerdict = (vulnLines: number[], neutralLines: number[], selectedLines: number[]) => {
   if (selectedLines === undefined) return false
   if (vulnLines.length > selectedLines.length) return false
-  if (!vulnLines.every(e => selectedLines.includes(e))) return false
+  if (!vulnLines.every(lineNumber => selectedLines.includes(lineNumber))) return false
   const okLines = [...vulnLines, ...neutralLines]
-  const notOkLines = selectedLines.filter(x => !okLines.includes(x))
+  const notOkLines = selectedLines.filter(lineNumber => !okLines.includes(lineNumber))
   return notOkLines.length === 0
 }
 
