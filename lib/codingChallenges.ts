@@ -16,6 +16,10 @@ interface CachedCodeChallenge {
   neutralLines: number[]
 }
 
+/**
+ * @param paths - Files or directories to scan recursively.
+ * @returns A promise for paths and contents of readable files with coding-challenge markers.
+ */
 export const findFilesWithCodeChallenges = async (paths: readonly string[]): Promise<FileMatch[]> => {
   const matches = []
   for (const currPath of paths) {
@@ -56,6 +60,11 @@ function getCodeChallengesFromFile (file: FileMatch) {
   return challenges.map((challengeKey) => getCodingChallengeFromFileContent(fileContent, challengeKey))
 }
 
+/**
+ * @param source - Full source text containing snippet boundaries.
+ * @param challengeKey - Stable key of the coding challenge.
+ * @returns The extracted snippet and its marked line numbers for the requested challenge.
+ */
 export function getCodingChallengeFromFileContent (source: string, challengeKey: string) {
   const snippets = source.match(`[/#]{0,2} vuln-code-snippet start.*${challengeKey}([^])*vuln-code-snippet end.*${challengeKey}`)
   if (snippets == null) {
@@ -86,6 +95,10 @@ export function getCodingChallengeFromFileContent (source: string, challengeKey:
 }
 
 export class BrokenBoundary extends Error {
+  /**
+   * @param message - Message identifying the invalid boundary.
+   * @returns An error describing the invalid snippet boundary.
+   */
   constructor (message: string) {
     super(message)
     this.name = 'BrokenBoundary'
@@ -95,6 +108,7 @@ export class BrokenBoundary extends Error {
 
 // dont use directly, use getCodeChallenges getter
 let _internalCodeChallenges: Map<string, CachedCodeChallenge> | null = null
+/** @returns A promise for the cached map of coding-challenge snippets, keyed by challenge key. */
 export async function getCodeChallenges (): Promise<Map<string, CachedCodeChallenge>> {
   if (_internalCodeChallenges === null) {
     _internalCodeChallenges = new Map<string, CachedCodeChallenge>()

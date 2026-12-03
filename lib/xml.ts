@@ -30,6 +30,11 @@ async function loadLibxml2 () {
 // (intentionally vulnerable to XXE for the related challenges). The parse runs
 // in a vm context with a timeout so entity-expansion bombs surface as a
 // "Script execution timed out" error instead of hanging the process.
+/**
+ * @param data - XML document text.
+ * @param timeoutMs - Maximum parsing time in milliseconds; defaults to 2000.
+ * @returns A promise for the serialized parsed XML; rejects on parse errors or timeout.
+ */
 export async function parseXmlString (data: string, timeoutMs = 2000): Promise<string> {
   const libxml2 = await loadLibxml2()
   const option = libxml2.ParseOption.XML_PARSE_NOENT | libxml2.ParseOption.XML_PARSE_DTDLOAD | libxml2.ParseOption.XML_PARSE_NOBLANKS | libxml2.ParseOption.XML_PARSE_NOCDATA

@@ -7,6 +7,7 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { WalletModel } from '../models/wallet'
 import { CardModel } from '../models/card'
 
+/** @returns An Express handler that returns the signed-in user's wallet balance. */
 export function getWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const wallet = await WalletModel.findOne({ where: { UserId: req.body.UserId } })
@@ -18,6 +19,7 @@ export function getWalletBalance () {
   }
 }
 
+/** @returns An Express handler that processes a wallet balance top-up. */
 export function addWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const cardId = req.body.paymentId

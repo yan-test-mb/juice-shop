@@ -25,6 +25,10 @@ InferCreationAttributes<Feedback>
   declare comment: string
   declare rating: number
 }
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for customer feedback.
+ */
 const FeedbackModelInit = (sequelize: Sequelize) => {
   Feedback.init(
     {

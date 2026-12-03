@@ -21,6 +21,10 @@ import { type Review } from '../data/types'
 import logger from '../lib/logger'
 import { Counter } from 'prom-client'
 
+/**
+ * @param error - Error or other value received from the model provider.
+ * @returns A readable summary of the language-model error.
+ */
 export function summarizeLlmError (error: unknown): string {
   if (!(error instanceof Error)) {
     return String(error).split('\n')[0]
@@ -39,6 +43,10 @@ export function summarizeLlmError (error: unknown): string {
 const botName = config.get<string>('application.chatBot.name')
 const appName = config.get<string>('application.name')
 
+/**
+ * @param req - Express request carrying the authentication information.
+ * @returns A promise for the request's user ID, or undefined when it cannot be resolved.
+ */
 export async function getUserId (req: Request): Promise<number | undefined> {
   const token = utils.jwtFrom(req)
   if (!token) return undefined
@@ -46,6 +54,10 @@ export async function getUserId (req: Request): Promise<number | undefined> {
   return decoded?.data?.id
 }
 
+/**
+ * @param req - Express request carrying the authentication token.
+ * @returns A promise for the user's display name, or undefined when no name can be resolved.
+ */
 export async function getUserNameFromToken (req: Request): Promise<string | undefined> {
   const userId = await getUserId(req)
   if (!userId) return undefined
@@ -78,6 +90,10 @@ const metricToolCalls = new Counter({
   labelNames: ['tool'],
 })
 
+/**
+ * @param userName - Optional name of the customer receiving assistance.
+ * @returns The system instructions for the store chatbot.
+ */
 // vuln-code-snippet start chatbotGreedyInjectionChallenge
 export function buildSystemPrompt (userName?: string) { // vuln-code-snippet neutral-line chatbotGreedyInjectionChallenge
   const userIdentifier = userName ? `\nThe customer you are currently chatting with is ${userName}.` : ''

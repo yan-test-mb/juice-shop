@@ -31,6 +31,10 @@ export interface Notification {
 export const notifications: Notification[] = []
 
 export let retrieveBlueprintChallengeFile: string | null = null
+/**
+ * @param retrieveBlueprintChallengeFileArg - Path to the blueprint challenge file.
+ * @returns Nothing; updates the stored blueprint path.
+ */
 export function setRetrieveBlueprintChallengeFile (retrieveBlueprintChallengeFileArg: string) {
   retrieveBlueprintChallengeFile = retrieveBlueprintChallengeFileArg
 }

@@ -22,6 +22,10 @@ InferCreationAttributes<Quantity>
   declare limitPerUser: number | null
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for product stock quantities.
+ */
 const QuantityModelInit = (sequelize: Sequelize) => {
   Quantity.init(
     {

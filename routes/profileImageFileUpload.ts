@@ -11,6 +11,7 @@ import logger from '../lib/logger'
 import { UserModel } from '../models/user'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that saves an uploaded profile image for the current user. */
 export function profileImageFileUpload () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const file = req.file

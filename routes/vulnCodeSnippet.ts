@@ -31,6 +31,10 @@ const setStatusCode = (error: any) => {
   }
 }
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @returns A promise for the snippet and its line metadata, or null if none is registered.
+ */
 export const retrieveCodeSnippet = async (challengeKey: string) => {
   const codeChallenges = await getCodeChallenges()
   if (codeChallenges.has(challengeKey)) {
@@ -39,6 +43,7 @@ export const retrieveCodeSnippet = async (challengeKey: string) => {
   return null
 }
 
+/** @returns An Express handler that sends the source snippet for the requested coding challenge. */
 export const serveCodeSnippet = () => async (req: Request<SnippetRequestBody, Record<string, unknown>, Record<string, unknown>>, res: Response, next: NextFunction) => {
   try {
     const snippetData = await retrieveCodeSnippet(req.params.challenge)
@@ -53,11 +58,18 @@ export const serveCodeSnippet = () => async (req: Request<SnippetRequestBody, Re
   }
 }
 
+/** @returns A promise for the keys of all challenges with a source snippet. */
 export const retrieveChallengesWithCodeSnippet = async () => {
   const codeChallenges = await getCodeChallenges()
   return [...codeChallenges.keys()]
 }
 
+/**
+ * @param vulnLines - Line numbers that must be selected.
+ * @param neutralLines - Line numbers that may be selected without affecting correctness.
+ * @param selectedLines - Line numbers selected by the player.
+ * @returns Whether all required lines and no disallowed lines were selected.
+ */
 export const getVerdict = (vulnLines: number[], neutralLines: number[], selectedLines: number[]) => {
   if (selectedLines === undefined) return false
   if (vulnLines.length > selectedLines.length) return false
@@ -67,6 +79,7 @@ export const getVerdict = (vulnLines: number[], neutralLines: number[], selected
   return notOkLines.length === 0
 }
 
+/** @returns An Express handler that evaluates a Find It submission and sends its verdict. */
 export const checkVulnLines = () => async (req: Request<Record<string, unknown>, Record<string, unknown>, VerdictRequestBody>, res: Response, next: NextFunction) => {
   const key = req.body.key
   let snippetData

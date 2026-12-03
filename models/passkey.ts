@@ -26,6 +26,10 @@ InferCreationAttributes<Passkey>
   declare createdAt: CreationOptional<Date>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for passkey credentials.
+ */
 const PasskeyModelInit = (sequelize: Sequelize) => {
   Passkey.init(
     {

@@ -16,6 +16,12 @@ import { challenges } from '../data/datacache'
 import * as utils from '../lib/utils'
 import { parseXmlString } from '../lib/xml'
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response used to send the missing-file error.
+ * @param next - Callback that continues request processing.
+ * @returns The client error response when no file is supplied, or undefined after passing control onward.
+ */
 function ensureFileIsPassed ({ file }: Request, res: Response, next: NextFunction) {
   if (file != null) {
     next()
@@ -36,6 +42,12 @@ async function extractZipBuffer (buffer: Buffer) {
   }
 }
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response for the current upload request.
+ * @param next - Callback that continues request processing or reports an error.
+ * @returns A promise that resolves after processing the uploaded ZIP or passing control onward.
+ */
 async function handleZipFileUpload ({ file }: Request, res: Response, next: NextFunction) {
   if (!(file?.originalname?.toLowerCase().endsWith('.zip') ?? false)) {
     next()
@@ -52,6 +64,12 @@ async function handleZipFileUpload ({ file }: Request, res: Response, next: Next
   res.status(204).end()
 }
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response for the current upload request.
+ * @param next - Callback that continues request processing.
+ * @returns Nothing; continues the upload pipeline after the size check.
+ */
 function checkUploadSize ({ file }: Request, res: Response, next: NextFunction) {
   if (file != null) {
     challengeUtils.solveIf(challenges.uploadSizeChallenge, () => { return file?.size > 100000 })
@@ -59,6 +77,12 @@ function checkUploadSize ({ file }: Request, res: Response, next: NextFunction) 
   next()
 }
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response for the current upload request.
+ * @param next - Callback that continues request processing.
+ * @returns Nothing; continues the upload pipeline after the file-type check.
+ */
 function checkFileType ({ file }: Request, res: Response, next: NextFunction) {
   const fileType = file?.originalname.substr(file.originalname.lastIndexOf('.') + 1).toLowerCase()
   const allowedFileTypes = ['pdf', 'xml', 'zip', 'yml', 'yaml']
@@ -68,6 +92,12 @@ function checkFileType ({ file }: Request, res: Response, next: NextFunction) {
   next()
 }
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response for the current upload request.
+ * @param next - Callback that continues request processing or reports an error.
+ * @returns A promise that resolves after processing the XML upload or passing control onward.
+ */
 async function handleXmlUpload ({ file }: Request, res: Response, next: NextFunction) {
   if (!(file?.originalname?.toLowerCase().endsWith('.xml') ?? false)) {
     next()
@@ -100,6 +130,12 @@ async function handleXmlUpload ({ file }: Request, res: Response, next: NextFunc
   }
 }
 
+/**
+ * @param request - Request containing the optional uploaded file.
+ * @param res - Response for the current upload request.
+ * @param next - Callback that continues request processing or reports an error.
+ * @returns Nothing; processes the YAML upload and responds or continues.
+ */
 function handleYamlUpload ({ file }: Request, res: Response, next: NextFunction) {
   if (!((file?.originalname?.toLowerCase().endsWith('.yml') ?? false) || (file?.originalname?.toLowerCase().endsWith('.yaml') ?? false))) {
     res.status(204).end()

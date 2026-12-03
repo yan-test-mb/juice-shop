@@ -16,6 +16,7 @@ interface RequestWithRawBody extends Request {
   rawBody: string
 }
 
+/** @returns Express middleware that adds or updates a basket item from the request. */
 export function addBasketItem () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const result = utils.parseJsonCustom((req as RequestWithRawBody).rawBody)
@@ -55,6 +56,7 @@ export function addBasketItem () {
   }
 }
 
+/** @returns Express middleware that checks whether the requested initial quantity is available. */
 export function quantityCheckBeforeBasketItemAddition () {
   return (req: Request, res: Response, next: NextFunction) => {
     void quantityCheck(req, res, next, req.body.ProductId, req.body.quantity).catch((error: Error) => {
@@ -62,6 +64,7 @@ export function quantityCheckBeforeBasketItemAddition () {
     })
   }
 }
+/** @returns Express middleware that checks the available quantity before an item is updated. */
 export function quantityCheckBeforeBasketItemUpdate () {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {

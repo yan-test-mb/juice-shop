@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import config from 'config'
 import * as utils from '../utils'
 
+/** @returns A promise that resolves after applying the configured branding and assets. */
 const customizeApplication = async () => {
   if (config.get<string>('application.name')) {
     customizeTitle()
@@ -69,6 +70,12 @@ const customizePromotionSubtitles = async () => {
   await retrieveCustomFile('application.promotion.subtitles', 'frontend/dist/frontend/assets/public/videos')
 }
 
+/**
+ * @param sourceProperty - Configuration key containing a local filename or URL.
+ * @param destinationFolder - Folder in which to save a remote file.
+ * @param downloadFile - Download function, defaulting to the application's downloader.
+ * @returns A promise for the filename, or undefined if its download failed.
+ */
 export const retrieveCustomFile = async (
   sourceProperty: string,
   destinationFolder: string,

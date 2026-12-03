@@ -25,6 +25,7 @@ global.sleep = (time: number) => {
   }
 }
 
+/** @returns An Express handler that returns reviews for the requested product. */
 export function showProductReviews () {
   return (req: Request, res: Response, next: NextFunction) => {
     // Truncate id to avoid unintentional RCE

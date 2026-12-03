@@ -8,6 +8,7 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { ordersCollection } from '../data/mongodb'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that lists the signed-in user's orders. */
 export function orderHistory () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const loggedInUser = security.authenticatedUsers.get(req.headers?.authorization?.replace('Bearer ', ''))
@@ -22,6 +23,7 @@ export function orderHistory () {
   }
 }
 
+/** @returns An Express handler that lists orders across users. */
 export function allOrders () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const order = await ordersCollection.find()
@@ -29,6 +31,7 @@ export function allOrders () {
   }
 }
 
+/** @returns An Express handler that toggles the delivery status of the identified order. */
 export function toggleDeliveryStatus () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const deliveryStatus = !req.body.deliveryStatus

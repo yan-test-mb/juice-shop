@@ -7,6 +7,10 @@ import { type Request, type Response } from 'express'
 import logger from '../lib/logger'
 import configModule from 'config'
 
+/**
+ * @param config - Configuration provider, defaulting to the active application configuration.
+ * @returns An Express handler that serves the configured country mapping.
+ */
 export function countryMapping (config = configModule) {
   return (req: Request, res: Response) => {
     try {

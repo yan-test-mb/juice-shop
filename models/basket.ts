@@ -24,6 +24,10 @@ InferCreationAttributes<Basket>
   declare Products?: NonAttribute<ProductModel[]>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for shopping baskets.
+ */
 const BasketModelInit = (sequelize: Sequelize) => {
   Basket.init(
     {

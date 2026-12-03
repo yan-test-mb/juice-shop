@@ -6,6 +6,7 @@
 import { type Request, type Response } from 'express'
 import { AddressModel } from '../models/address'
 
+/** @returns An Express handler that lists the signed-in user's saved addresses. */
 export function getAddress () {
   return async (req: Request, res: Response) => {
     const addresses = await AddressModel.findAll({ where: { UserId: req.body.UserId } })
@@ -13,6 +14,7 @@ export function getAddress () {
   }
 }
 
+/** @returns An Express handler that returns a saved address identified in the request. */
 export function getAddressById () {
   return async (req: Request, res: Response) => {
     const address = await AddressModel.findOne({ where: { id: req.params.id, UserId: req.body.UserId } })
@@ -24,6 +26,7 @@ export function getAddressById () {
   }
 }
 
+/** @returns An Express handler that deletes the saved address identified in the request. */
 export function delAddressById () {
   return async (req: Request, res: Response) => {
     const address = await AddressModel.destroy({ where: { id: req.params.id, UserId: req.body.UserId } })

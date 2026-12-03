@@ -42,6 +42,7 @@ let httpRequestsMetric = new Prometheus.Counter({
   labelNames: ['status_code']
 })
 
+/** @returns Nothing; recreates the HTTP and file-upload counters in the Prometheus registry. */
 export function reRegisterMetrics () {
   fileUploadsCountMetric = new Prometheus.Counter({
     name: 'file_uploads_count',
@@ -60,6 +61,7 @@ export function reRegisterMetrics () {
   })
 }
 
+/** @returns Express middleware that counts completed requests by response status class. */
 export function observeRequestMetricsMiddleware () {
   return (req: Request, res: Response, next: NextFunction) => {
     finished(res, () => {
@@ -70,6 +72,7 @@ export function observeRequestMetricsMiddleware () {
   }
 }
 
+/** @returns Express middleware that counts completed file uploads by media type and outcome. */
 export function observeFileUploadMetricsMiddleware () {
   return ({ file }: Request, res: Response, next: NextFunction) => {
     finished(res, () => {
@@ -81,6 +84,7 @@ export function observeFileUploadMetricsMiddleware () {
   }
 }
 
+/** @returns An Express handler that responds with the Prometheus registry metrics. */
 export function serveMetrics () {
   return async (req: Request, res: Response, next: NextFunction) => {
     challengeUtils.solveIf(challenges.exposedMetricsChallenge, () => {
@@ -93,6 +97,7 @@ export function serveMetrics () {
   }
 }
 
+/** @returns The metric update callbacks after registering default and application metrics. */
 export function observeMetrics () {
   const app = config.get<string>('application.customMetricsPrefix')
   Prometheus.collectDefaultMetrics({})

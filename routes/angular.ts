@@ -6,6 +6,7 @@
 import path from 'node:path'
 import { type Request, type Response, type NextFunction } from 'express'
 
+/** @returns An Express handler that serves the Angular entry page. */
 export function serveAngularClient () {
   return ({ url }: Request, res: Response, next: NextFunction) => {
     if (!url.startsWith('/api') && !url.startsWith('/rest')) {

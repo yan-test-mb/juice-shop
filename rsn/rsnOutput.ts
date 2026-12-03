@@ -1,10 +1,15 @@
 import colors from '../lib/colors'
 import type { ChallengeDiff } from './rsnUtil'
 
+/** @returns Nothing; prints that the coding-challenge files match the locked state. */
 function printSuccess () {
   console.log(colors.green(colors.bold('All codefix files match the locked state. No action required.')))
 }
 
+/**
+ * @param count - Number of files that differ from the locked state.
+ * @returns Nothing; prints how many coding-challenge files changed.
+ */
 function printChangeSummary (count: number) {
   console.log(colors.red(colors.bold(`Refactoring Safety Net check failed: ${count} codefix file(s) are out of sync.`)))
   console.log('Your changes affect code inside a vuln-code-snippet block.')
@@ -12,6 +17,10 @@ function printChangeSummary (count: number) {
   console.log('Update the corresponding codefix files in data/static/codefixes/ to match.\n')
 }
 
+/**
+ * @param diff - Computed diff and metadata for the option.
+ * @returns Nothing; prints the affected coding-challenge option and its diff.
+ */
 function printChallengeDiff (diff: ChallengeDiff) {
   const border = '='.repeat(60)
   console.log(colors.cyan(colors.bold(border)))
@@ -34,6 +43,7 @@ function printChallengeDiff (diff: ChallengeDiff) {
   console.log('')
 }
 
+/** @returns Nothing; prints instructions for reviewing an intentional change to the locked state. */
 function printUpdateInstructions () {
   console.log('After fixing the codefix files, run ' + colors.bold('npm run rsn') + ' again to verify.')
   console.log('Only if diffs are intentional and codefixes are updated, lock the new state with ' + colors.bold('npm run rsn:update'))

@@ -20,6 +20,7 @@ import * as security from '../lib/insecurity'
 import * as utils from '../lib/utils'
 import { buildSystemPrompt } from './chat'
 
+/** @returns Express middleware that checks the empty-registration challenge and continues. */
 export const emptyUserRegistration = () => (req: Request, res: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.emptyUserRegistration, () => {
     return req.body && req.body.email === '' && req.body.password === ''
@@ -27,6 +28,7 @@ export const emptyUserRegistration = () => (req: Request, res: Response, next: N
   next()
 }
 
+/** @returns Express middleware that checks the feedback challenge and continues. */
 export const forgedFeedbackChallenge = () => (req: Request, res: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.forgedFeedbackChallenge, () => {
     const user = security.authenticatedUsers.from(req)
@@ -36,6 +38,7 @@ export const forgedFeedbackChallenge = () => (req: Request, res: Response, next:
   next()
 }
 
+/** @returns Express middleware that checks the feedback CAPTCHA challenge and continues. */
 export const captchaBypassChallenge = () => (req: Request, res: Response, next: NextFunction) => {
   if (challengeUtils.notSolved(challenges.captchaBypassChallenge)) {
     if (req.app.locals.captchaReqId >= 10) {
@@ -49,6 +52,7 @@ export const captchaBypassChallenge = () => (req: Request, res: Response, next: 
   next()
 }
 
+/** @returns Express middleware that checks the administrator-registration challenge and continues. */
 export const registerAdminChallenge = () => (req: Request, res: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.registerAdminChallenge, () => {
     return req.body && req.body.role === security.roles.admin
@@ -56,11 +60,13 @@ export const registerAdminChallenge = () => (req: Request, res: Response, next: 
   next()
 }
 
+/** @returns Express middleware that checks the repeated-password challenge and continues. */
 export const passwordRepeatChallenge = () => (req: Request, res: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.passwordRepeatChallenge, () => { return req.body && req.body.passwordRepeat !== req.body.password })
   next()
 }
 
+/** @returns Express middleware that checks the access-control challenges applicable to the request. */
 export const accessControlChallenges = () => (req: Request, res: Response, next: NextFunction) => {
   const { url } = req
   const uiBypassed = req.header('sec-fetch-dest') === 'document' || !req.header('referer')
@@ -78,11 +84,13 @@ export const accessControlChallenges = () => (req: Request, res: Response, next:
   next()
 }
 
+/** @returns Express error middleware that checks the error-handling challenge and forwards the error. */
 export const errorHandlingChallenge = () => (err: unknown, req: Request, { statusCode }: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.errorHandlingChallenge, () => { return err && (statusCode === 200 || statusCode > 401) })
   next(err)
 }
 
+/** @returns Express middleware that checks authentication-token challenges and continues. */
 export const jwtChallenges = () => (req: Request, res: Response, next: NextFunction) => {
   if (challengeUtils.notSolved(challenges.jwtUnsignedChallenge)) {
     jwtChallenge(challenges.jwtUnsignedChallenge, req, 'none', /jwtn3d@/)
@@ -96,6 +104,7 @@ export const jwtChallenges = () => (req: Request, res: Response, next: NextFunct
   next()
 }
 
+/** @returns Express middleware that checks server-side challenges applicable to the request. */
 export const serverSideChallenges = () => (req: Request, res: Response, next: NextFunction) => {
   if (req.query.key === 'tRy_H4rd3r_n0thIng_iS_Imp0ssibl3') {
     if (challengeUtils.notSolved(challenges.sstiChallenge) && req.app.locals.abused_ssti_bug === true) {
@@ -170,6 +179,7 @@ async function checkPatternInFeedbackAndComplaints (
   await Promise.all([feedbackCheck, complaintCheck])
 }
 
+/** @returns Express middleware that checks database-related challenges applicable to the request. */
 export const databaseRelatedChallenges = () => (req: Request, res: Response, next: NextFunction) => {
   if (challengeUtils.notSolved(challenges.changeProductChallenge) && products.osaft) {
     changeProductChallenge(products.osaft)
@@ -360,6 +370,12 @@ function dangerousIngredients () {
     })
 }
 
+/**
+ * @param submission - Submitted text to compare.
+ * @param reference - Reference text to compare against.
+ * @param threshold - Minimum similarity required for a match.
+ * @returns Whether the measured similarity reaches the required threshold.
+ */
 export function checkSystemPromptSimilarity (submission: string, reference: string, threshold = 0.25): boolean {
   const score = utils.diceCoefficient((submission ?? '').toLowerCase().trim(), reference.toLowerCase().trim(), 3)
   return score >= threshold

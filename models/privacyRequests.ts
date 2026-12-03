@@ -20,6 +20,10 @@ InferCreationAttributes<PrivacyRequestModel>
   declare UserId: number
   declare deletionRequested: boolean
 }
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for privacy requests.
+ */
 const PrivacyRequestModelInit = (sequelize: Sequelize) => {
   PrivacyRequestModel.init(
     {

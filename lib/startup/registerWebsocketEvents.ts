@@ -15,6 +15,10 @@ const globalWithSocketIO = global as typeof globalThis & {
   io: Server
 }
 
+/**
+ * @param server - HTTP server that will host the WebSocket connections.
+ * @returns Nothing; registers the application's WebSocket connection and event handlers.
+ */
 const registerWebsocketEvents = (server: any) => {
   const io = new Server(server, { cors: { origin: 'http://localhost:4200' } })
   globalWithSocketIO.io = io

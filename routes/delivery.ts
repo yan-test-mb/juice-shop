@@ -8,6 +8,7 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { DeliveryModel } from '../models/delivery'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that lists available delivery methods. */
 export function getDeliveryMethods () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const methods = await DeliveryModel.findAll()
@@ -29,6 +30,7 @@ export function getDeliveryMethods () {
   }
 }
 
+/** @returns An Express handler that returns the delivery method identified in the request. */
 export function getDeliveryMethod () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const method = await DeliveryModel.findOne({ where: { id: req.params.id } })

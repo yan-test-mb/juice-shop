@@ -23,6 +23,10 @@ InferCreationAttributes<Card>
   declare expYear: number
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for saved payment cards.
+ */
 const CardModelInit = (sequelize: Sequelize) => {
   Card.init(
     {

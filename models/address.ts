@@ -27,6 +27,10 @@ InferCreationAttributes<Address>
   declare country: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for saved addresses.
+ */
 const AddressModelInit = (sequelize: Sequelize) => {
   Address.init(
     {

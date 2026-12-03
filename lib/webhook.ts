@@ -11,6 +11,14 @@ import logger from './logger'
 import * as utils from './utils'
 import { totalCheatScore } from './antiCheat'
 
+/**
+ * @param challenge - Solved challenge key and display name.
+ * @param cheatScore - Score for the reported solve.
+ * @param hintsAvailable - Number of hints available for the challenge.
+ * @param hintsUnlocked - Number of hints unlocked by the player.
+ * @param webhook - Destination webhook URL, defaulting to the configured environment variable.
+ * @returns A promise that resolves after notification, or immediately when no webhook is configured.
+ */
 export const notify = async (challenge: { key: any, name: any }, cheatScore = -1, hintsAvailable = 0, hintsUnlocked = 0, webhook = process.env.SOLUTIONS_WEBHOOK) => {
   if (!webhook) {
     return

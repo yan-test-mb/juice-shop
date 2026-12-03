@@ -38,9 +38,21 @@ interface IAuthenticatedUsers {
   updateFrom: (req: Request, user: ResponseWithUser) => any
 }
 
+/**
+ * @param data - Text to hash.
+ * @returns The MD5 digest as a hexadecimal string.
+ */
 export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')
+/**
+ * @param data - Text to authenticate.
+ * @returns The SHA-256 HMAC as a hexadecimal string.
+ */
 export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')
 
+/**
+ * @param str - Text to inspect for a null-byte marker.
+ * @returns The text before the first recognized null-byte marker, or the original text.
+ */
 export const cutOffPoisonNullByte = (str: string) => {
   const nullByte = '%00'
   if (str.includes(nullByte)) {
@@ -49,15 +61,45 @@ export const cutOffPoisonNullByte = (str: string) => {
   return str
 }
 
+/** @returns Express middleware that checks a request's authentication token. */
 export const isAuthorized = () => expressJwt(({ secret: publicKey }) as any)
+/** @returns Express middleware that rejects tokens not signed for its generated secret. */
 export const denyAll = () => expressJwt({ secret: '' + Math.random() } as any)
+/**
+ * @param user - User data to place in the token payload.
+ * @returns A signed authentication token for the supplied user data.
+ */
 export const authorize = (user = {}) => jwt.sign(user, privateKey, { expiresIn: '6h', algorithm: 'RS256' })
+/**
+ * @param token - Encoded authentication token to verify.
+ * @returns Whether the token's signature verifies.
+ */
 export const verify = (token: string) => token ? (jws.verify as ((token: string, secret: string) => boolean))(token, publicKey) : false
+/**
+ * @param token - Encoded token to decode.
+ * @returns The decoded payload, or undefined if it cannot be read.
+ */
 export const decode = (token: string) => { return jws.decode(token)?.payload }
 
+/**
+ * @param html - HTML to filter.
+ * @returns HTML filtered by the configured sanitizer library.
+ */
 export const sanitizeHtml = (html: string) => sanitizeHtmlLib(html)
+/**
+ * @param input - Input text to filter.
+ * @returns Text filtered by the legacy sanitizer used for training examples.
+ */
 export const sanitizeLegacy = (input = '') => input.replace(/<(?:\w+)\W+?[\w]/gi, '')
+/**
+ * @param filename - Candidate filename to clean.
+ * @returns The sanitized filename.
+ */
 export const sanitizeFilename = (filename: string) => sanitizeFilenameLib(filename)
+/**
+ * @param html - HTML to filter.
+ * @returns HTML filtered repeatedly until it stops changing.
+ */
 export const sanitizeSecure = (html: string): string => {
   const sanitized = sanitizeHtml(html)
   if (sanitized === html) {
@@ -90,15 +132,28 @@ export const authenticatedUsers: IAuthenticatedUsers = {
   }
 }
 
+/**
+ * @param request - Request-like object carrying the headers.
+ * @returns The user email header value, or undefined when it is not present.
+ */
 export const userEmailFrom = ({ headers }: any) => {
   return headers ? headers['x-user-email'] : undefined
 }
 
+/**
+ * @param discount - Discount percentage to encode.
+ * @param date - Date to encode; defaults to the current date.
+ * @returns The encoded coupon string.
+ */
 export const generateCoupon = (discount: number, date = new Date()) => {
   const coupon = utils.toMMMYY(date) + '-' + discount
   return z85.encode(coupon)
 }
 
+/**
+ * @param coupon - Encoded coupon to check.
+ * @returns The coupon's discount percentage, or undefined when it is not valid for the current period.
+ */
 export const discountFromCoupon = (coupon?: string) => {
   if (!coupon) {
     return undefined
@@ -146,11 +201,16 @@ export const roles = {
   admin: 'admin'
 }
 
+/**
+ * @param email - Email address of the Deluxe member.
+ * @returns The hexadecimal membership token for the supplied email.
+ */
 export const deluxeToken = (email: string) => {
   const hmac = crypto.createHmac('sha256', privateKey)
   return hmac.update(email + roles.deluxe).digest('hex')
 }
 
+/** @returns Express middleware that requires an accounting user. */
 export const isAccounting = () => {
   return (req: Request, res: Response, next: NextFunction) => {
     const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
@@ -162,16 +222,25 @@ export const isAccounting = () => {
   }
 }
 
+/**
+ * @param req - Express request carrying the authentication token.
+ * @returns Whether the request token represents a Deluxe member with a matching membership token.
+ */
 export const isDeluxe = (req: Request) => {
   const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
   return decodedToken?.data?.role === roles.deluxe && decodedToken?.data?.deluxeToken && decodedToken?.data?.deluxeToken === deluxeToken(decodedToken?.data?.email)
 }
 
+/**
+ * @param req - Express request carrying the authentication token.
+ * @returns Whether the request token represents a customer.
+ */
 export const isCustomer = (req: Request) => {
   const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
   return decodedToken?.data?.role === roles.customer
 }
 
+/** @returns Express middleware that adds the authenticated user ID to the request body when available. */
 export const appendUserId = () => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -183,6 +252,7 @@ export const appendUserId = () => {
   }
 }
 
+/** @returns Express middleware that updates the in-memory authenticated-user entry. */
 export const updateAuthenticatedUsers = () => (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies.token || utils.jwtFrom(req)
   if (token && authenticatedUsers.get(token) === undefined) {

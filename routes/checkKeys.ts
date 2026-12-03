@@ -3,6 +3,7 @@ import * as challengeUtils from '../lib/challengeUtils'
 import * as utils from '../lib/utils'
 import { challenges } from '../data/datacache'
 
+/** @returns An Express handler that checks the submitted key and reports the result. */
 export function checkKeys () {
   return async (req: Request, res: Response) => {
     try {
@@ -31,6 +32,7 @@ export function checkKeys () {
     }
   }
 }
+/** @returns An Express handler that reports whether the collectible challenge has been unlocked. */
 export function nftUnlocked () {
   return (req: Request, res: Response) => {
     try {

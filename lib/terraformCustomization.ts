@@ -9,6 +9,10 @@ const slugify = (name: string) => {
   return name.toLowerCase().replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
+/**
+ * @param content - Terraform source text to customize.
+ * @returns Terraform text with the configured customization applied.
+ */
 export const customizeTerraformContent = (content: string) => {
   const appName = config.get<string>('application.name')
   if (!appName || appName === 'OWASP Juice Shop') {

@@ -58,6 +58,7 @@ const challengeSourceFiles: Record<string, string[]> = {
   vulnerableDockerImageChallenge: ['infrastructure/docker-compose.yml']
 }
 
+/** @returns Express middleware that records qualifying interactions before a challenge is solved. */
 export const checkForPreSolveInteractions = () => ({ url }: Request, res: Response, next: NextFunction) => {
   const normalizedPath = url.split('?')[0].toLowerCase()
   preSolveInteractions.forEach((preSolveInteraction) => {
@@ -71,6 +72,11 @@ export const checkForPreSolveInteractions = () => ({ url }: Request, res: Respon
   next()
 }
 
+/**
+ * @param challenge - Challenge being scored.
+ * @param isCheating - Whether the solve has already been flagged as cheating.
+ * @returns The calculated score for the solve, or 1 for a solve already flagged as cheating.
+ */
 export const calculateCheatScore = (challenge: Challenge, isCheating = false) => {
   if (isCheating) {
     logger.info(`Cheat score for ${colors.cyan(challenge.key)} solved by using a bypass, direct access, etc. cheat: ${colors.red('1')}`)
@@ -108,6 +114,10 @@ export const calculateCheatScore = (challenge: Challenge, isCheating = false) =>
   }
 }
 
+/**
+ * @param challenge - Coding challenge being scored.
+ * @returns A promise for the calculated Find It score.
+ */
 export const calculateFindItCheatScore = async (challenge: Challenge) => {
   const timestamp = new Date()
   let timeFactor = 0.001
@@ -134,6 +144,10 @@ export const calculateFindItCheatScore = async (challenge: Challenge) => {
   return cheatScore
 }
 
+/**
+ * @param challenge - Coding challenge being scored.
+ * @returns A promise for the calculated Fix It score.
+ */
 export const calculateFixItCheatScore = async (challenge: Challenge) => {
   const timestamp = new Date()
   let cheatScore = 0
@@ -154,6 +168,7 @@ const median = (values: number[]) => {
   return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle]
 }
 
+/** @returns The median recorded solve score, or zero when fewer than two solves are recorded. */
 export const totalCheatScore = () => {
   return solves.length > 1 ? median(solves.map(({ cheatScore }) => cheatScore)) : 0
 }
@@ -184,6 +199,7 @@ function previous () {
   return solves[solves.length - 1]
 }
 
+/** @returns Nothing; resets recorded interactions and solve scores. */
 export const reset = () => {
   solves.length = 0
   solves.push({ challenge: {}, phase: 'server start', timestamp: new Date(), cheatScore: 0 })
@@ -207,6 +223,11 @@ function loadSourceFile (relativePath: string): string {
   }
 }
 
+/**
+ * @param challengeKey - Stable key of the challenge.
+ * @param submission - Text submitted by the player.
+ * @returns Whether the submission meets the overlap threshold for a monitored challenge.
+ */
 export function checkForSourceFileOverlap (challengeKey: string, submission: string): boolean {
   const sourceFiles = challengeSourceFiles[challengeKey]
   if (!sourceFiles || submission.length < 100) {
@@ -227,6 +248,10 @@ export function checkForSourceFileOverlap (challengeKey: string, submission: str
   return false
 }
 
+/**
+ * @param challenge - Challenge whose solve is being evaluated.
+ * @returns A promise for whether an equivalent challenge is already recorded as solved.
+ */
 export const checkForIdenticalSolvedChallenge = async (challenge: Challenge): Promise<boolean> => {
   const codingChallenges = await getCodeChallenges()
   if (!codingChallenges.has(challenge.key)) {

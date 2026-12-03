@@ -21,6 +21,10 @@ InferCreationAttributes<Wallet>
   declare balance: CreationOptional<number>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for user wallets.
+ */
 const WalletModelInit = (sequelize: Sequelize) => {
   Wallet.init(
     {

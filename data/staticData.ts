@@ -4,6 +4,10 @@ import { safeLoad } from 'js-yaml'
 import logger from '../lib/logger'
 import { type ChallengeKey } from '@juice-shop/models/challenge'
 
+/**
+ * @param file - Base name of the static YAML file, without its extension.
+ * @returns A promise for the parsed YAML data, or the logger result when loading fails.
+ */
 export async function loadStaticData (file: string) {
   const filePath = path.resolve('./data/static/' + file + '.yml')
   return await readFile(filePath, 'utf8')
@@ -60,6 +64,7 @@ export interface StaticUserCard {
   expMonth: number
   expYear: number
 }
+/** @returns A promise for the static user records. */
 export async function loadStaticUserData (): Promise<StaticUser[]> {
   return await loadStaticData('users') as StaticUser[]
 }
@@ -80,6 +85,7 @@ export interface StaticChallenge {
     order: number
   }
 }
+/** @returns A promise for the static challenge definitions. */
 export async function loadStaticChallengeData (): Promise<StaticChallenge[]> {
   return await loadStaticData('challenges') as StaticChallenge[]
 }
@@ -91,6 +97,7 @@ export interface StaticDelivery {
   eta: number
   icon: string
 }
+/** @returns A promise for the configured delivery method records. */
 export async function loadStaticDeliveryData (): Promise<StaticDelivery[]> {
   return await loadStaticData('deliveries') as StaticDelivery[]
 }
@@ -98,11 +105,13 @@ export async function loadStaticDeliveryData (): Promise<StaticDelivery[]> {
 export interface StaticSecurityQuestions {
   question: string
 }
+/** @returns A promise for the static security-question records. */
 export async function loadStaticSecurityQuestionsData (): Promise<StaticSecurityQuestions[]> {
   return await loadStaticData('securityQuestions') as StaticSecurityQuestions[]
 }
 
 export type StaticTagGroups = Record<string, string[]>
+/** @returns A promise for the static challenge tag groups. */
 export async function loadStaticTagGroupsData (): Promise<StaticTagGroups> {
   return await loadStaticData('tags') as StaticTagGroups
 }

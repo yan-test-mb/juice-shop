@@ -8,6 +8,7 @@ import { type Request, type Response } from 'express'
 
 import * as utils from '../lib/utils'
 
+/** @returns An Express handler that returns the application version. */
 export function retrieveAppVersion () {
   return (_req: Request, res: Response) => {
     res.json({

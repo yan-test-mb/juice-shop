@@ -20,6 +20,10 @@ InferCreationAttributes<Captcha>
   declare answer: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for CAPTCHA records.
+ */
 const CaptchaModelInit = (sequelize: Sequelize) => {
   Captcha.init(
     {

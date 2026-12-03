@@ -8,6 +8,7 @@ import { type Request, type Response } from 'express'
 import { challenges } from '../data/datacache'
 import * as challengeUtils from '../lib/challengeUtils'
 
+/** @returns An Express handler that serves the premium reward content. */
 export function servePremiumContent () {
   return (req: Request, res: Response) => {
     challengeUtils.solveIf(challenges.premiumPaywallChallenge, () => { return true })

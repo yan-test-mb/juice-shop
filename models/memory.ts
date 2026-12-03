@@ -22,6 +22,10 @@ InferCreationAttributes<Memory>
   declare imagePath: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for photo-wall memories.
+ */
 const MemoryModelInit = (sequelize: Sequelize) => {
   Memory.init(
     {

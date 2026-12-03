@@ -6,6 +6,7 @@
 import path from 'node:path'
 import { type Request, type Response, type NextFunction } from 'express'
 
+/** @returns An Express handler that serves an eligible quarantined file or forwards an error. */
 export function serveQuarantineFiles () {
   return ({ params, query }: Request, res: Response, next: NextFunction) => {
     const file = params.file

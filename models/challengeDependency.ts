@@ -24,6 +24,10 @@ InferCreationAttributes<ChallengeDependency>
   declare missing: boolean
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for challenge dependencies.
+ */
 const ChallengeDependencyModelInit = (sequelize: Sequelize) => {
   ChallengeDependency.init(
     {

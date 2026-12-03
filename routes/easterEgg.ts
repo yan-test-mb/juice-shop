@@ -8,6 +8,7 @@ import { type Request, type Response } from 'express'
 import { challenges } from '../data/datacache'
 import * as challengeUtils from '../lib/challengeUtils'
 
+/** @returns An Express handler that serves the Easter egg content. */
 export function serveEasterEgg () {
   return (req: Request, res: Response) => {
     challengeUtils.solveIf(challenges.easterEggLevelTwoChallenge, () => { return true })
