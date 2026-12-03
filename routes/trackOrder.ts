@@ -21,6 +21,7 @@ export function trackOrder () {
       if (result.data[0] === undefined) {
         result.data[0] = { orderId: id }
       }
+      result.data = result.data.map(({ UserId, ...rest }: any) => rest)
       res.json(result)
     }, () => {
       res.status(400).json({ error: 'Wrong Param' })
