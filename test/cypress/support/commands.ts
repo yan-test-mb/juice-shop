@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type Challenge } from '../../../data/types'
 
 Cypress.Commands.add(

@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Template: Major/Breaking Release
 
 Use this template for releases with breaking changes (Node.js version, major challenge overhauls, major UI redesigns).

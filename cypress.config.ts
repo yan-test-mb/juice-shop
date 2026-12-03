@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { defineConfig } from 'cypress'
 import * as security from './lib/insecurity'
 import config from 'config'

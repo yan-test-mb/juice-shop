@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Type: Summits & Open Source Events
 
 ## Format

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Injectable, inject } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { catchError, map } from 'rxjs/operators'

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, NgZone, type OnDestroy, type OnInit, inject, ChangeDetectionStrategy } from '@angular/core'
 import { type Subscription, combineLatest, firstValueFrom } from 'rxjs'
 import { MatProgressSpinner } from '@angular/material/progress-spinner'

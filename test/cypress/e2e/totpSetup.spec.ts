@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/basket', () => {
   describe('as wurstbrot', () => {
     beforeEach(() => {

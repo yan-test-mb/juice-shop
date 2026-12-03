@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core'
 import { LocalBackupService } from '../../../../../Services/local-backup.service'
 import { MatIconModule } from '@angular/material/icon'

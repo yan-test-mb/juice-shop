@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { DEFAULT_FILTER_SETTING } from './FilterSetting'
 import { fromQueryParams, toQueryParams } from './query-params-converters'
 

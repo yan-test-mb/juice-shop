@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { ScoreBoardAdditionalSettingsDialogComponent } from './score-board-additional-settings-dialog.component'

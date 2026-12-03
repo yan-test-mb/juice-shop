@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Pattern: Cypress E2E tests (`test/cypress/e2e/*.spec.ts`)
 
 E2E tests drive the running application in a real browser with **Cypress**. They are the required test type for **new or changed challenges** (a test that proves the challenge can be solved). Run them with the app up:

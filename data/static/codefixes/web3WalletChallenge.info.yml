@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'This change is purely syntactical and does not change the behavior of the contract in any way.'

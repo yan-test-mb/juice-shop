@@ -1,2 +1,4 @@
+# Copyright (c) 2026 Cass
+
 # Handle line endings for .junie directory
 .junie/** text eol=lf

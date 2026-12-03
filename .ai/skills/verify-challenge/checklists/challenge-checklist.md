@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Challenge Verification Checklist
 
 Use this checklist to verify a new challenge contribution.

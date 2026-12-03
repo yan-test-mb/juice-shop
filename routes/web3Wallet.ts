@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type Request, type Response } from 'express'
 
 import logger from '../lib/logger'

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/score-board', () => {
   describe('challenge "scoreBoardChallenge"', () => {
     it('should be possible to access score board', () => {

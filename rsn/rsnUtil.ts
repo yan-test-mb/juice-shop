@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import fs from 'node:fs'
 import { diffLines, structuredPatch } from 'diff'
 import yaml from 'js-yaml'

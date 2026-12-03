@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Codeium AI Assistant Guidelines
 
 This file provides context for the Codeium AI assistant when contributing to OWASP Juice Shop.

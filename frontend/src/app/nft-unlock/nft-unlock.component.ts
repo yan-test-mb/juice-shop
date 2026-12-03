@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core'
 import { KeysService } from '../Services/keys.service'
 import { MatDivider } from '@angular/material/divider'

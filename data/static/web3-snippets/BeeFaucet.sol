@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 

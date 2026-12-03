@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 -
   name: 'Password Hash Leak'
   category: 'Sensitive Data Exposure'

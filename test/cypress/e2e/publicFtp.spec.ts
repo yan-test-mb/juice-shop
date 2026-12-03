@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/ftp', () => {
   describe('challenge "directoryListingChallenge"', () => {
     it('should be able to access file /ftp/acquisitions.md', () => {

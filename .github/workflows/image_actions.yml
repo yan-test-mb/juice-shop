@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 name: Compress images
 on:
   pull_request:

@@ -3,6 +3,8 @@ name: generate-release-notes
 description: Instructions for generating or completing release notes based on the project's iconography and structure.
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Generating or Completing Release Notes
 
 This skill provides instructions for creating release notes from scratch or completing existing draft release notes for OWASP Juice Shop. It follows the established structure, iconography, and formatting patterns of the project based on an analysis of historical releases.

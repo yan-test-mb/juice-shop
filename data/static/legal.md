@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Legal Information
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy

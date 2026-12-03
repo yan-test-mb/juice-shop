@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 output "alb_dns_name" {
   description = "DNS name of the Application Load Balancer"
   value       = aws_lb.juice_shop.dns_name

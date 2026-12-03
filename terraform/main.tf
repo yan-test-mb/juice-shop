@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 provider "aws" {
   region = var.aws_region
 }

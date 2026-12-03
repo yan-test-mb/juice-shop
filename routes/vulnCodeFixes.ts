@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import fs from 'node:fs'
 import yaml from 'js-yaml'
 import { type NextFunction, type Request, type Response } from 'express'

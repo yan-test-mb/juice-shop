@@ -3,6 +3,8 @@ name: add-reference
 description: Instructions for adding new blog posts, talks, or other references to REFERENCES.md
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Adding a new Reference to REFERENCES.md
 
 This skill provides instructions for analyzing a new reference (blog post, podcast, conference talk, etc.), determining if it belongs in `REFERENCES.md` or `SOLUTIONS.md`, collecting missing information, and adding it to the correct section of `REFERENCES.md` following the existing format.

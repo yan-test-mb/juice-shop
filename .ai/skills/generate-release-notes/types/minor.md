@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Template: Minor/Feature Release
 
 Use this template for releases with new features but no major breaking changes.

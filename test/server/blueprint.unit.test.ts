@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import config from 'config'

@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Pattern: Server unit tests (`test/server/*.unit.test.ts`)
 
 Server unit tests use the **Node.js built-in test runner** (`node:test`) and **`node:assert/strict`** — no Jest/Mocha, no `expect`. They run via `npm run test:server`. Use them for logic in `lib/`, `models/`, and route handlers that can be driven with fake `req`/`res`/`next`.

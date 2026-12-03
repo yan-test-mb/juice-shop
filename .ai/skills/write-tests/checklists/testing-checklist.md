@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Automated Testing Checklist
 
 Use this checklist when adding tests, adding functionality, or closing coverage gaps.

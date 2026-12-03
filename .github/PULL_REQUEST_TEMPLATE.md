@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 <!--🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅🔅
 
 You can expedite processing of your PR by using this template to provide context

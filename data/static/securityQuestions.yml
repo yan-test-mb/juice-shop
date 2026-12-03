@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 # vuln-code-snippet start resetPasswordBjoernOwaspChallenge resetPasswordBjoernChallenge resetPasswordJimChallenge resetPasswordBenderChallenge resetPasswordUvoginChallenge
 - # vuln-code-snippet neutral-line resetPasswordJimChallenge
   question: 'Your eldest siblings middle name?' # vuln-code-snippet vuln-line resetPasswordJimChallenge

@@ -3,6 +3,8 @@ name: create-m3-theme
 description: Instructions for creating and integrating a new Angular Material M3 theme into OWASP Juice Shop.
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Creating a new Angular Material M3 theme
 
 This skill provides instructions for creating and integrating a new Angular Material M3 theme into OWASP Juice Shop.

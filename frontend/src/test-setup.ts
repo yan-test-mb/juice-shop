@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 // Provide a stub for HTMLCanvasElement.getContext in jsdom.
 // jsdom does not implement the Canvas API, so getContext('2d') returns null.
 // This causes canvas-confetti and qrcode to crash with errors like

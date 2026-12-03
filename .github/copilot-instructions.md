@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # GitHub Copilot AI Assistant Guidelines
 
 This file provides context for the GitHub Copilot AI assistant when contributing to OWASP Juice Shop.

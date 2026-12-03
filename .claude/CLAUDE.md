@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Claude AI Assistant Guidelines
 
 This file provides context for the Claude AI assistant when contributing to OWASP Juice Shop.

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import type { Mock } from "vitest"
 /*
  * Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.

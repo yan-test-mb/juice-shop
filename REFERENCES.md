@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # References [![Mentioned in Awesome AppSec](https://awesome.re/mentioned-badge.svg)](https://github.com/paragonie/awesome-appsec)
 
 Did you write a blog post, magazine article or do a podcast about or mentioning OWASP Juice Shop? Add it to this file

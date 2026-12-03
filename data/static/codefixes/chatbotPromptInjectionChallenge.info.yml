@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: "Emphatic capitalization and exclamation marks in the tool description are still just prompt-based policy enforcement. An LLM can be convinced to ignore even the most emphatic instructions through prompt injection."

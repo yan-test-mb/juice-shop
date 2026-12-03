@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { TutorialModeWarningComponent } from './tutorial-mode-warning.component'

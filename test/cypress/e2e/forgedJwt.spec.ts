@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/', () => {
   describe('challenge "jwtUnsignedChallenge"', () => {
     it('should accept an unsigned token with email jwtn3d@juice-sh.op in the payload ', () => {

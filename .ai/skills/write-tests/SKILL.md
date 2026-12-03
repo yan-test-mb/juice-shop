@@ -3,6 +3,8 @@ name: write-tests
 description: Instructions for writing automated tests (frontend, server, API, Cypress E2E) that keep code coverage high for new functionality and close existing coverage gaps found in lcov.info files.
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Writing Automated Tests
 
 This skill is the authoritative workflow for authoring automated tests in OWASP Juice Shop. Use it whenever you:

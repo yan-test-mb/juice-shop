@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Checklist: OWASP Juice Shop Release Notes
 
 - [ ] **Disclaimer**: Does the release include `⚡`, `⚠️`, or `📜` changes? If so, is there a disclaimer blockquote at the top?

@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Pattern: API integration tests (`test/api/*.test.ts`)
 
 API tests boot the real Express app against an in-memory database and drive it with **Supertest**. They use the Node.js built-in runner and `node:assert/strict`, and run via `npm run test:api`. Use them when behavior is only observable through an HTTP endpoint, or requires the DB / auth flow.

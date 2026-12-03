@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { safeLoad } from 'js-yaml'

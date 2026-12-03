@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { describe, it, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { type Challenge } from '../../data/types'

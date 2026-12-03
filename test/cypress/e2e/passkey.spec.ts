@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/', () => {
   // Neither exploit payload can be produced by a real or virtual authenticator, so both are sent as raw requests.
 

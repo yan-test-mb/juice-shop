@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { AfterViewChecked,
   Component,
   ElementRef,

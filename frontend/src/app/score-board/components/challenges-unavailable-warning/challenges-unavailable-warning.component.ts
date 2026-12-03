@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, computed, input, model, ChangeDetectionStrategy } from '@angular/core'
 
 import { FilterSetting } from '../../filter-settings/FilterSetting'

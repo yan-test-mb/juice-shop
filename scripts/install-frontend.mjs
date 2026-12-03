@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 

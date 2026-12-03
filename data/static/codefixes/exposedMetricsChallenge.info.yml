@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: "This fix prevents unauthorized access to the metrics route but overshoots the goal by locking out everyone - including administrators."

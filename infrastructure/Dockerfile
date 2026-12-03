@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 FROM node:20.19.2-bookworm-slim AS base
 RUN apt-get update && apt-get install -y --no-install-recommends \
     dumb-init=1.2.5-* \

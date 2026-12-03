@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 # vuln-code-snippet start iacLeakedKeyChallenge
 data "aws_availability_zones" "available" {
   state = "available"

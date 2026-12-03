@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 application:
   domain: juice-b.ox
   name: 'OWASP Juice Box'

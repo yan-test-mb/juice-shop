@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'Using a Terraform variable moves the key out of this file, but if the variable has a default value with the key or is set in a committed .tfvars file, the secret is still exposed in version control.'

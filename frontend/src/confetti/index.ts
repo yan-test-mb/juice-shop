@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import confetti from 'canvas-confetti'
 
 const timeout = (ms: number) => {
