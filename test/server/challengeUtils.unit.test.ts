@@ -232,7 +232,7 @@ void describe('challengeUtils', () => {
       assert.equal(datacache.notifications.length, 0)
     })
 
-    void it('should push notification to datacache and emit via socket.io', (t) => {
+    void it('should push notification to datacache and emit via socket.io', (testContext) => {
       const challenge = {
         key: 'scoreBoardChallenge',
         name: 'Score Board',
@@ -240,7 +240,7 @@ void describe('challengeUtils', () => {
         solved: true
       } as any
 
-      t.mock.method(config, 'get', (key: string) => {
+      testContext.mock.method(config, 'get', (key: string) => {
         if (key === 'challenges.showSolvedNotifications') return true
         if (key === 'challenges.codingChallengesEnabled') return 'always'
         return false
@@ -256,7 +256,7 @@ void describe('challengeUtils', () => {
       assert.equal(io.emit.mock.calls[0].arguments[0], 'challenge solved')
     })
 
-    void it('should handle missing fullChallenge', (t) => {
+    void it('should handle missing fullChallenge', (testContext) => {
       const challenge = {
         key: 'nonExisting',
         name: 'Non Existing',
@@ -270,7 +270,7 @@ void describe('challengeUtils', () => {
       assert.equal(datacache.notifications[0].key, 'nonExisting')
     })
 
-    void it('should respect showSolvedNotifications config', (t) => {
+    void it('should respect showSolvedNotifications config', (testContext) => {
       const challenge = {
         key: 'scoreBoardChallenge',
         name: 'Score Board',
@@ -278,7 +278,7 @@ void describe('challengeUtils', () => {
         solved: true
       } as any
 
-      t.mock.method(config, 'get', (key: string) => {
+      testContext.mock.method(config, 'get', (key: string) => {
         if (key === 'challenges.showSolvedNotifications') return false
         return true
       })
@@ -287,7 +287,7 @@ void describe('challengeUtils', () => {
       assert.equal(datacache.notifications[0].hidden, true)
     })
 
-    void it('should handle codingChallengesEnabled set to "never"', (t) => {
+    void it('should handle codingChallengesEnabled set to "never"', (testContext) => {
       const challenge = {
         key: 'scoreBoardChallenge',
         name: 'Score Board',
@@ -296,7 +296,7 @@ void describe('challengeUtils', () => {
       } as any
       datacache.challenges.scoreBoardChallenge.hasCodingChallenge = true
 
-      t.mock.method(config, 'get', (key: string) => {
+      testContext.mock.method(config, 'get', (key: string) => {
         if (key === 'challenges.codingChallengesEnabled') return 'never'
         return true
       })

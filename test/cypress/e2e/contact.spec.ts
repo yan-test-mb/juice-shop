@@ -57,13 +57,13 @@ describe('/#/contact', () => {
           cy.get('#submitButton').should('not.be.disabled').click()
 
           cy.visit('/#/about')
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
 
           cy.visit('/#/administration')
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
           cy.expectChallengeSolved({ challenge: 'Server-side XSS Protection' })
         }
@@ -179,7 +179,7 @@ describe('/#/contact', () => {
   describe('challenge "captchaBypassChallenge"', () => {
     it('should be possible to post 10 or more customer feedbacks in less than 20 seconds', () => {
       cy.window().then(async () => {
-        for (let i = 0; i < 15; i++) {
+        for (let attempt = 0; attempt < 15; attempt++) {
           const response = await fetch(
             `${Cypress.config('baseUrl')}/rest/captcha/`,
             {
@@ -208,7 +208,7 @@ describe('/#/contact', () => {
               body: JSON.stringify({
                 captchaId: captcha.captchaId,
                 captcha: `${captcha.answer}`,
-                comment: `Spam #${i}`,
+                comment: `Spam #${attempt}`,
                 rating: 3
               })
             })

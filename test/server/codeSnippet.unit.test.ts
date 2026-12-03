@@ -20,7 +20,7 @@ void describe('vulnCodeSnippet', () => {
     res = {
       status: mock.fn(() => res),
       json: mock.fn(),
-      __: mock.fn((s: string) => s)
+      __: mock.fn((text: string) => text)
     }
     next = mock.fn()
     challenges.weakPasswordChallenge = { key: 'weakPasswordChallenge', name: 'Weak Password', codingChallengeStatus: 0 } as any

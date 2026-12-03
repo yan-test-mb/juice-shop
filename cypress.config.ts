@@ -56,9 +56,9 @@ export default defineConfig({
         },
         GetTamperingProductId () {
           const products = config.get<ProductConfig[]>('products')
-          for (let i = 0; i < products.length; i++) {
-            if (products[i].urlForProductTamperingChallenge) {
-              return i + 1
+          for (let productIndex = 0; productIndex < products.length; productIndex++) {
+            if (products[productIndex].urlForProductTamperingChallenge) {
+              return productIndex + 1
             }
           }
         },

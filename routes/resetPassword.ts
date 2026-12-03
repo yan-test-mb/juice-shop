@@ -64,9 +64,9 @@ function verifySecurityAnswerChallenges (user: UserModel, answer: string) {
   challengeUtils.solveIf(challenges.geoStalkingMetaChallenge, () => {
     const securityAnswer = ((() => {
       const memories = config.get<MemoryConfig[]>('memories')
-      for (let i = 0; i < memories.length; i++) {
-        if (memories[i].geoStalkingMetaSecurityAnswer) {
-          return memories[i].geoStalkingMetaSecurityAnswer
+      for (let memoryIndex = 0; memoryIndex < memories.length; memoryIndex++) {
+        if (memories[memoryIndex].geoStalkingMetaSecurityAnswer) {
+          return memories[memoryIndex].geoStalkingMetaSecurityAnswer
         }
       }
     })())
@@ -75,9 +75,9 @@ function verifySecurityAnswerChallenges (user: UserModel, answer: string) {
   challengeUtils.solveIf(challenges.geoStalkingVisualChallenge, () => {
     const securityAnswer = ((() => {
       const memories = config.get<MemoryConfig[]>('memories')
-      for (let i = 0; i < memories.length; i++) {
-        if (memories[i].geoStalkingVisualSecurityAnswer) {
-          return memories[i].geoStalkingVisualSecurityAnswer
+      for (let memoryIndex = 0; memoryIndex < memories.length; memoryIndex++) {
+        if (memories[memoryIndex].geoStalkingVisualSecurityAnswer) {
+          return memories[memoryIndex].geoStalkingVisualSecurityAnswer
         }
       }
     })())

@@ -24,8 +24,8 @@ export function retrieveBasket () {
         return user && isValidId && user.bid && user?.bid != parseInt(id, 10) // eslint-disable-line eqeqeq
       })
       if (((basket?.Products) != null) && basket.Products.length > 0) {
-        for (let i = 0; i < basket.Products.length; i++) {
-          basket.Products[i].name = req.__(basket.Products[i].name)
+        for (let productIndex = 0; productIndex < basket.Products.length; productIndex++) {
+          basket.Products[productIndex].name = req.__(basket.Products[productIndex].name)
         }
       }
 

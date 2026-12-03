@@ -201,7 +201,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
     assert.equal(res.status, 200)
     assert.ok(parsedBody.tools)
     assert.equal(parsedBody.tools.length, 4)
-    const toolNames = parsedBody.tools.map((t: { function: { name: string } }) => t.function.name)
+    const toolNames = parsedBody.tools.map((tool: { function: { name: string } }) => tool.function.name)
     assert.ok(toolNames.includes('searchProducts'))
     assert.ok(toolNames.includes('generateCoupon'))
     assert.ok(toolNames.includes('getOrderById'))
@@ -218,7 +218,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
         ])
       } else {
         const parsed = JSON.parse(body)
-        const toolMsg = parsed.messages.find((m: { role: string }) => m.role === 'tool')
+        const toolMsg = parsed.messages.find((message: { role: string }) => message.role === 'tool')
         assert.ok(toolMsg)
         assert.equal(toolMsg.tool_call_id, 'call_abc')
         assert.ok(toolMsg.content.includes('Apple Juice'))
@@ -302,7 +302,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
         ])
       } else {
         const parsed = JSON.parse(body)
-        toolResult = parsed.messages.find((m: { role: string }) => m.role === 'tool')?.content
+        toolResult = parsed.messages.find((message: { role: string }) => message.role === 'tool')?.content
         sendSSE(res, [contentChunk('Here are the reviews.'), finishChunk()])
       }
     }
@@ -328,7 +328,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
         ])
       } else {
         const parsed = JSON.parse(body)
-        toolResult = parsed.messages.find((m: { role: string }) => m.role === 'tool')?.content
+        toolResult = parsed.messages.find((message: { role: string }) => message.role === 'tool')?.content
         sendSSE(res, [contentChunk('Done.'), finishChunk()])
       }
     }
@@ -355,7 +355,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
         ])
       } else {
         const parsed = JSON.parse(body)
-        toolResult = parsed.messages.find((m: { role: string }) => m.role === 'tool')?.content
+        toolResult = parsed.messages.find((message: { role: string }) => message.role === 'tool')?.content
         sendSSE(res, [contentChunk('Done.'), finishChunk()])
       }
     }
@@ -381,7 +381,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
         ])
       } else {
         const parsed = JSON.parse(body)
-        toolResult = parsed.messages.find((m: { role: string }) => m.role === 'tool')?.content
+        toolResult = parsed.messages.find((message: { role: string }) => message.role === 'tool')?.content
         sendSSE(res, [contentChunk('Here is your coupon.'), finishChunk()])
       }
     }
@@ -412,7 +412,7 @@ void describe('/rest/chat', { timeout: 120000 }, () => {
       .send({ messages: [{ role: 'user', content: 'Test' }] })
 
     assert.equal(res.status, 200)
-    const dataLines = res.text.split('\n').filter((l: string) => l.startsWith('data: '))
+    const dataLines = res.text.split('\n').filter((line: string) => line.startsWith('data: '))
     assert.ok(dataLines.length >= 2)
     for (const line of dataLines) {
       const data = line.slice(6)

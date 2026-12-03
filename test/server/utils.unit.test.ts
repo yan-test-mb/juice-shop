@@ -58,7 +58,7 @@ void describe('utils', () => {
   })
 
   void describe('downloadToFile', () => {
-    void it('uses the HTTPS proxy from the environment', async (t) => {
+    void it('uses the HTTPS proxy from the environment', async (testContext) => {
       const originalProxy = process.env.HTTPS_PROXY
       const originalLowercaseProxy = process.env.https_proxy
       const originalNoProxy = process.env.NO_PROXY
@@ -67,7 +67,7 @@ void describe('utils', () => {
       process.env.https_proxy = 'http://proxy.example:8080'
       process.env.NO_PROXY = ''
       process.env.no_proxy = ''
-      t.after(() => {
+      testContext.after(() => {
         if (originalProxy === undefined) {
           delete process.env.HTTPS_PROXY
         } else {
@@ -89,7 +89,7 @@ void describe('utils', () => {
           process.env.no_proxy = originalLowercaseNoProxy
         }
       })
-      t.mock.method(fs, 'writeFileSync', () => undefined)
+      testContext.mock.method(fs, 'writeFileSync', () => undefined)
 
       let agent: unknown
       const downloaded = await utils.downloadToFile('https://example.com/avatar.png', 'unused', async (_url, options) => {

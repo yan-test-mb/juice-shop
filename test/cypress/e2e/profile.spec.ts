@@ -27,8 +27,8 @@ describe('/profile', () => {
           cy.get('#username').type('<<a|ascript>alert(`xss`)</script>')
           cy.get('#submit').click()
 
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
 
           cy.get('#username').clear()

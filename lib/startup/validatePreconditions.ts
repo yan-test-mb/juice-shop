@@ -246,7 +246,7 @@ export const checkIfLlmModelAvailable = async (llmApiUrl: string) => {
     })
     if (!response.ok) return false
     const body = await response.json() as { data?: Array<{ id: string }> }
-    const availableModels: string[] = (body.data ?? []).map((m: { id: string }) => m.id)
+    const availableModels: string[] = (body.data ?? []).map((availableModel: { id: string }) => availableModel.id)
     const modelFound = availableModels.some(
       (available) => available === model || available.startsWith(`${model}:`) || model.startsWith(`${available}:`)
     )

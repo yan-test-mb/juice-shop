@@ -99,8 +99,8 @@ void describe('/rest/products/reviews', () => {
     assert.equal(res.status, 401)
   })
 
-  void it('PATCH single product review returns 500 when the update fails', async (t) => {
-    t.mock.method(db.reviewsCollection, 'update', async () => { throw new Error('Review update error') })
+  void it('PATCH single product review returns 500 when the update fails', async (testContext) => {
+    testContext.mock.method(db.reviewsCollection, 'update', async () => { throw new Error('Review update error') })
 
     const res = await request(app)
       .patch('/rest/products/reviews')

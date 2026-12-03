@@ -10,8 +10,8 @@ const config = require('config')
 const { retrieveCustomFile } = require('../../lib/startup/customizeApplication')
 
 void describe('customizeApplication', () => {
-  void it('should not return a filename when a custom file download fails', async (t) => {
-    t.mock.method(config, 'get', () => 'https://example.com/avatar.png')
+  void it('should not return a filename when a custom file download fails', async (testContext) => {
+    testContext.mock.method(config, 'get', () => 'https://example.com/avatar.png')
 
     const file = await retrieveCustomFile('application.chatBot.avatar', 'frontend/dist/frontend/assets/public/images', async () => false)
 

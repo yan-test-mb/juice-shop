@@ -91,7 +91,7 @@ void describe('/rest/passkey/login-options', () => {
     assert.equal(res.status, 200)
     assert.equal(typeof res.body.authToken, 'string')
     assert.equal(typeof res.body.options.challenge, 'string')
-    const ids = res.body.options.allowCredentials.map((c: { id: string }) => c.id)
+    const ids = res.body.options.allowCredentials.map((credential: { id: string }) => credential.id)
     assert.ok(ids.includes(victim.credentialID))
   })
 
@@ -275,11 +275,11 @@ void describe('/rest/passkey/login-verify', () => {
     }
   })
 
-  void it('POST returns 401 for an expired authToken', async (t) => {
+  void it('POST returns 401 for an expired authToken', async (testContext) => {
     const { challenge, authToken } = await loginOptions()
     const assertion = sign(victim, challenge)
     mock.timers.enable({ apis: ['Date'], now: Date.now() + 6 * 60 * 1000 })
-    t.after(() => { mock.timers.reset() })
+    testContext.after(() => { mock.timers.reset() })
 
     const res = await loginVerify({ assertion, authToken })
 
@@ -306,7 +306,7 @@ void describe('/rest/passkey/register-options', () => {
       .set(bearer(token))
 
     assert.equal(res.status, 200)
-    assert.deepEqual(res.body.options.pubKeyCredParams.map((p: { alg: number }) => p.alg), [-8, -7, -257]) // EdDSA, ES256, RS256
+    assert.deepEqual(res.body.options.pubKeyCredParams.map((credentialParameter: { alg: number }) => credentialParameter.alg), [-8, -7, -257]) // EdDSA, ES256, RS256
     assert.equal(res.body.options.authenticatorSelection.userVerification, 'preferred')
     assert.equal(res.body.options.rp.id, 'localhost')
   })
@@ -318,7 +318,7 @@ void describe('/rest/passkey/register-options', () => {
       .set(bearer(token))
 
     assert.equal(res.status, 200)
-    const ids = res.body.options.excludeCredentials.map((c: { id: string }) => c.id)
+    const ids = res.body.options.excludeCredentials.map((credential: { id: string }) => credential.id)
     assert.ok(ids.includes(victim.credentialID))
   })
 
@@ -332,10 +332,10 @@ void describe('/rest/passkey/register-options', () => {
 })
 
 void describe('/rest/passkey/register-verify', () => {
-  void it('POST overwrites the victim credential and signing in with the attacker key solves passkeyCredentialOverwriteChallenge', async (t) => {
+  void it('POST overwrites the victim credential and signing in with the attacker key solves passkeyCredentialOverwriteChallenge', async (testContext) => {
     challenges.passkeyCredentialOverwriteChallenge.solved = false
     challenges.passkeySignatureChallenge.solved = false
-    t.after(async () => { await PasskeyModel.update({ publicKey: victim.publicKeyCose }, { where: { credentialID: victim.credentialID } }) })
+    testContext.after(async () => { await PasskeyModel.update({ publicKey: victim.publicKeyCose }, { where: { credentialID: victim.credentialID } }) })
     const { token } = await login(app, JIM)
 
     const { res, publicKey, privateKeyPem } = await registerPasskey(token, victim.credentialID)
@@ -372,7 +372,7 @@ void describe('/rest/passkey/register-verify', () => {
 
     const res = await listCredentials(token)
 
-    const registered = res.body.data.find((c: { credentialID: string }) => c.credentialID === credentialID)
+    const registered = res.body.data.find((credential: { credentialID: string }) => credential.credentialID === credentialID)
     assert.equal(registered.aaguid, aaguid)
     assert.ok(!Number.isNaN(Date.parse(registered.createdAt)))
   })
@@ -445,7 +445,7 @@ void describe('/rest/passkey/credentials', () => {
     const jim = await login(app, JIM)
     const { credentialID } = await registerPasskey(jim.token)
     const victimSession = await login(app, VICTIM)
-    const ids = (res: request.Response) => res.body.data.map((c: { credentialID: string }) => c.credentialID)
+    const ids = (res: request.Response) => res.body.data.map((credential: { credentialID: string }) => credential.credentialID)
 
     const jimRes = await listCredentials(jim.token)
     const victimRes = await listCredentials(victimSession.token)

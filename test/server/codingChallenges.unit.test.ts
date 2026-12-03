@@ -11,7 +11,7 @@ void describe('codingChallenges', () => {
   void it('should find files with code challenges in the project structure', async () => {
     const matches = await codingChallenges.findFilesWithCodeChallenges(['./lib'])
     assert.ok(matches.length > 0)
-    assert.ok(matches.some(m => m.path.includes('insecurity.ts')))
+    assert.ok(matches.some(match => match.path.includes('insecurity.ts')))
   })
 
   void it('should log warning and continue if a path does not exist', async () => {

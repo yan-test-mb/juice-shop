@@ -35,8 +35,8 @@ describe('/api', () => {
           cy.reload()
           cy.get('img[alt="RestXSS"]').click()
 
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
 
           cy.expectChallengeSolved({ challenge: 'API-only XSS' })

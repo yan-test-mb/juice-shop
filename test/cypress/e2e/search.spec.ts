@@ -11,8 +11,8 @@ describe('/#/search', () => {
       cy.get('app-mat-search-bar input')
         .type('<iframe src="javascript:alert(`xss`)">')
         .type('{enter}')
-      cy.on('window:alert', (t) => {
-        expect(t).to.equal('xss')
+      cy.on('window:alert', (alertText) => {
+        expect(alertText).to.equal('xss')
       })
       cy.expectChallengeSolved({ challenge: 'DOM XSS' })
     })

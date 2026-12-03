@@ -317,7 +317,7 @@ async function createRandomFakeUsers () {
     let text = ''
     const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 
-    for (let i = 0; i < length; i++) { text += possible.charAt(Math.floor(Math.random() * possible.length)) }
+    for (let characterIndex = 0; characterIndex < length; characterIndex++) { text += possible.charAt(Math.floor(Math.random() * possible.length)) }
 
     return text
   }

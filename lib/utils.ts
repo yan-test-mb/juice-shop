@@ -226,11 +226,11 @@ export function isChallengeEnabled (challenge: Challenge): boolean {
 export const parseJsonCustom = (jsonString: string) => {
   const parser = clarinet.parser()
   const result: any[] = []
-  parser.onkey = parser.onopenobject = (k: any) => {
-    result.push({ key: k, value: null })
+  parser.onkey = parser.onopenobject = (propertyName: any) => {
+    result.push({ key: propertyName, value: null })
   }
-  parser.onvalue = (v: any) => {
-    result[result.length - 1].value = v
+  parser.onvalue = (propertyValue: any) => {
+    result[result.length - 1].value = propertyValue
   }
   parser.write(jsonString)
   parser.close()
@@ -262,19 +262,19 @@ export const matchesEtcPasswdFile = (text: string) => {
   return match !== null && match.length >= 1
 }
 
-export function diceCoefficient (s1: string, s2: string, n = 2): number {
-  if (s1 === s2) return 1
-  if (s1.length < n || s2.length < n) return 0
+export function diceCoefficient (firstText: string, secondText: string, gramSize = 2): number {
+  if (firstText === secondText) return 1
+  if (firstText.length < gramSize || secondText.length < gramSize) return 0
 
   const nGrams1 = new Map<string, number>()
-  for (let i = 0; i <= s1.length - n; i++) {
-    const nGram = s1.substring(i, i + n)
+  for (let characterIndex = 0; characterIndex <= firstText.length - gramSize; characterIndex++) {
+    const nGram = firstText.substring(characterIndex, characterIndex + gramSize)
     nGrams1.set(nGram, (nGrams1.get(nGram) ?? 0) + 1)
   }
 
   let intersectionSize = 0
-  for (let i = 0; i <= s2.length - n; i++) {
-    const nGram = s2.substring(i, i + n)
+  for (let characterIndex = 0; characterIndex <= secondText.length - gramSize; characterIndex++) {
+    const nGram = secondText.substring(characterIndex, characterIndex + gramSize)
     const count = nGrams1.get(nGram) ?? 0
     if (count > 0) {
       nGrams1.set(nGram, count - 1)
@@ -282,7 +282,7 @@ export function diceCoefficient (s1: string, s2: string, n = 2): number {
     }
   }
 
-  return (2.0 * intersectionSize) / (s1.length + s2.length - 2 * (n - 1))
+  return (2.0 * intersectionSize) / (firstText.length + secondText.length - 2 * (gramSize - 1))
 }
 
 /**

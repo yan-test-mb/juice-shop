@@ -37,9 +37,9 @@ export function showProductReviews () {
       const t1 = new Date().getTime()
       challengeUtils.solveIf(challenges.noSqlCommandChallenge, () => { return (t1 - t0) > 2000 })
       const user = security.authenticatedUsers.from(req)
-      for (let i = 0; i < reviews.length; i++) {
-        if (user === undefined || reviews[i].likedBy.includes(user.data.email)) {
-          reviews[i].liked = true
+      for (let reviewIndex = 0; reviewIndex < reviews.length; reviewIndex++) {
+        if (user === undefined || reviews[reviewIndex].likedBy.includes(user.data.email)) {
+          reviews[reviewIndex].liked = true
         }
       }
       res.json(utils.queryResultToJson(reviews))

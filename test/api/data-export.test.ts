@@ -316,13 +316,13 @@ void describe('/rest/user/data-export', () => {
   })
 
   void describe('error cases', () => {
-    void it('should return 500 if MemoryModel.findAll fails', async (t) => {
+    void it('should return 500 if MemoryModel.findAll fails', async (testContext) => {
       const adminEmail = 'admin@' + config.get<string>('application.domain')
       const { token } = await login(app, { email: adminEmail, password: 'admin123' })
       const authHeader = { Authorization: 'Bearer ' + token, 'content-type': 'application/json' }
 
       const originalFindAll = MemoryModel.findAll
-      t.mock.method(MemoryModel, 'findAll', function (this: any, options: any) {
+      testContext.mock.method(MemoryModel, 'findAll', function (this: any, options: any) {
         if (options?.where && options.where.UserId && !options.where.createdAt && !options.limit) {
           throw new Error('Memory error')
         }
@@ -338,11 +338,11 @@ void describe('/rest/user/data-export', () => {
       assert.match(res.text, /Memory error/)
     })
 
-    void it('should return 500 if ordersCollection.find fails', async (t) => {
+    void it('should return 500 if ordersCollection.find fails', async (testContext) => {
       const adminEmail = 'admin@' + config.get<string>('application.domain')
       const { token } = await login(app, { email: adminEmail, password: 'admin123' })
       const authHeader = { Authorization: 'Bearer ' + token, 'content-type': 'application/json' }
-      t.mock.method(db.ordersCollection, 'find', async () => { throw new Error('Orders error') })
+      testContext.mock.method(db.ordersCollection, 'find', async () => { throw new Error('Orders error') })
 
       const res = await request(app)
         .post('/rest/user/data-export')
@@ -353,11 +353,11 @@ void describe('/rest/user/data-export', () => {
       assert.match(res.text, /Error retrieving orders/)
     })
 
-    void it('should return 500 if reviewsCollection.find fails', async (t) => {
+    void it('should return 500 if reviewsCollection.find fails', async (testContext) => {
       const adminEmail = 'admin@' + config.get<string>('application.domain')
       const { token } = await login(app, { email: adminEmail, password: 'admin123' })
       const authHeader = { Authorization: 'Bearer ' + token, 'content-type': 'application/json' }
-      t.mock.method(db.reviewsCollection, 'find', async () => { throw new Error('Reviews error') })
+      testContext.mock.method(db.reviewsCollection, 'find', async () => { throw new Error('Reviews error') })
 
       const res = await request(app)
         .post('/rest/user/data-export')

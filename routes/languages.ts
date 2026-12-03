@@ -21,8 +21,8 @@ export function getLanguageList () {
       try {
         const backendEnContentStr = await readFile('i18n/en.json', 'utf-8')
         backendEnContent = JSON.parse(backendEnContentStr)
-      } catch (e: unknown) {
-        logger.warn('Backend translations not available, will use frontend-only percentages: ' + utils.getErrorMessage(e))
+      } catch (error: unknown) {
+        logger.warn('Backend translations not available, will use frontend-only percentages: ' + utils.getErrorMessage(error))
       }
 
       const languageFiles = await readdir('frontend/dist/frontend/assets/i18n/')
@@ -32,7 +32,7 @@ export function getLanguageList () {
         const fileContent = JSON.parse(content)
         const frontendPercentage = calcPercentage(fileContent, enContent)
         const key = fileName.substring(0, fileName.indexOf('.'))
-        const locale = locales.find((l) => l.key === key)
+        const locale = locales.find((supportedLocale) => supportedLocale.key === key)
 
         let backendPercentage = 0
         if (backendEnContent !== null) {
@@ -70,7 +70,7 @@ export function getLanguageList () {
       })
 
       languages.push({ key: 'en', icons: ['gb', 'us'], shortKey: 'EN', lang: 'English', percentage: 100, gauge: 'full' })
-      languages.sort((a, b) => a.lang.localeCompare(b.lang))
+      languages.sort((leftLanguage, rightLanguage) => leftLanguage.lang.localeCompare(rightLanguage.lang))
       res.status(200).json(languages)
     } catch (err: any) {
       next(err)

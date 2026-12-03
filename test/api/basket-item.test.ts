@@ -237,14 +237,14 @@ void describe('/api/BasketItems/:id', () => {
     assert.equal(res.status, 500)
   })
 
-  void it('PUT update basket item with failing quantity lookup returns 500', async (t) => {
+  void it('PUT update basket item with failing quantity lookup returns 500', async (testContext) => {
     const createRes = await request(app)
       .post('/api/BasketItems')
       .set(authHeader)
       .send({ BasketId: 2, ProductId: 11, quantity: 2 })
     assert.equal(createRes.status, 200)
 
-    t.mock.method(QuantityModel, 'findOne', () => { throw new Error('Quantity error') })
+    testContext.mock.method(QuantityModel, 'findOne', () => { throw new Error('Quantity error') })
     const res = await request(app)
       .put('/api/BasketItems/' + createRes.body.data.id)
       .set(authHeader)

@@ -23,13 +23,13 @@ export function addBasketItem () {
     const basketIds = []
     const quantities = []
 
-    for (let i = 0; i < result.length; i++) {
-      if (result[i].key === 'ProductId') {
-        productIds.push(result[i].value)
-      } else if (result[i].key === 'BasketId') {
-        basketIds.push(result[i].value)
-      } else if (result[i].key === 'quantity') {
-        quantities.push(result[i].value)
+    for (let resultIndex = 0; resultIndex < result.length; resultIndex++) {
+      if (result[resultIndex].key === 'ProductId') {
+        productIds.push(result[resultIndex].value)
+      } else if (result[resultIndex].key === 'BasketId') {
+        basketIds.push(result[resultIndex].value)
+      } else if (result[resultIndex].key === 'quantity') {
+        quantities.push(result[resultIndex].value)
       }
     }
 

@@ -12,8 +12,8 @@ describe('/#/track-order', () => {
           cy.visit('/#/track-result?id=<iframe src="javascript:alert(`xss`)">')
           cy.reload()
 
-          cy.on('window:alert', (t) => {
-            expect(t).to.equal('xss')
+          cy.on('window:alert', (alertText) => {
+            expect(alertText).to.equal('xss')
           })
 
           cy.expectChallengeSolved({ challenge: 'Reflected XSS' })

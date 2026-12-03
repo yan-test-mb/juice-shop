@@ -136,9 +136,9 @@ void describe('/profile', () => {
     assert.ok(res.text.includes('A49'))
   })
 
-  void it('GET user profile does NOT evaluate SSTI payload in safe mode', async (t) => {
+  void it('GET user profile does NOT evaluate SSTI payload in safe mode', async (testContext) => {
     const originalGet = config.get.bind(config)
-    t.mock.method(config, 'get', (setting: string) => {
+    testContext.mock.method(config, 'get', (setting: string) => {
       if (setting === 'challenges.safetyMode') {
         return 'enabled'
       }

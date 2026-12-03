@@ -72,9 +72,9 @@ const computeDiffs = async (keys: string[]) => {
         const prev = line
         line += part.count
         if (!part.added) continue
-        for (let i = 0; i < part.count; i++) {
-          if (!snippet.vulnLines.includes(prev + i + 1) && !snippet.neutralLines.includes(prev + i + 1)) {
-            data[val].added.push(prev + i + 1)
+        for (let lineOffset = 0; lineOffset < part.count; lineOffset++) {
+          if (!snippet.vulnLines.includes(prev + lineOffset + 1) && !snippet.neutralLines.includes(prev + lineOffset + 1)) {
+            data[val].added.push(prev + lineOffset + 1)
           }
         }
       }
@@ -90,9 +90,9 @@ const computeDiffs = async (keys: string[]) => {
         line += part.count
         if (!part.removed) continue
         let temp = norm
-        for (let i = 0; i < part.count; i++) {
-          if (!snippet.vulnLines.includes(prev + i + 1 - norm) && !snippet.neutralLines.includes(prev + i + 1 - norm)) {
-            data[val].removed.push(prev + i + 1 - norm)
+        for (let lineOffset = 0; lineOffset < part.count; lineOffset++) {
+          if (!snippet.vulnLines.includes(prev + lineOffset + 1 - norm) && !snippet.neutralLines.includes(prev + lineOffset + 1 - norm)) {
+            data[val].removed.push(prev + lineOffset + 1 - norm)
           }
           temp++
         }
@@ -112,15 +112,15 @@ function findChangedFiles (current: CacheData, cached: CacheData): string[] {
       changed.push(key)
       continue
     }
-    const curAdded = [...current[key].added].sort((a, b) => a - b)
-    const cacAdded = [...cached[key].added].sort((a, b) => a - b)
-    const curRemoved = [...current[key].removed].sort((a, b) => a - b)
-    const cacRemoved = [...cached[key].removed].sort((a, b) => a - b)
+    const currentAdded = [...current[key].added].sort((leftPosition, rightPosition) => leftPosition - rightPosition)
+    const cachedAdded = [...cached[key].added].sort((leftPosition, rightPosition) => leftPosition - rightPosition)
+    const currentRemoved = [...current[key].removed].sort((leftPosition, rightPosition) => leftPosition - rightPosition)
+    const cachedRemoved = [...cached[key].removed].sort((leftPosition, rightPosition) => leftPosition - rightPosition)
     if (
-      curAdded.length !== cacAdded.length ||
-      curRemoved.length !== cacRemoved.length ||
-      !curAdded.every((val, i) => cacAdded[i] === val) ||
-      !curRemoved.every((val, i) => cacRemoved[i] === val)
+      currentAdded.length !== cachedAdded.length ||
+      currentRemoved.length !== cachedRemoved.length ||
+      !currentAdded.every((val, lineIndex) => cachedAdded[lineIndex] === val) ||
+      !currentRemoved.every((val, lineIndex) => cachedRemoved[lineIndex] === val)
     ) {
       changed.push(key)
     }
@@ -140,7 +140,7 @@ function getFixExplanation (file: string, info: ChallengeInfo | null): string | 
   const match = file.match(/_(\d+)/)
   if (!match) return null
   const fixId = parseInt(match[1])
-  const fix = info.fixes.find(f => f.id === fixId)
+  const fix = info.fixes.find(variant => variant.id === fixId)
   return fix?.explanation ?? null
 }
 
