@@ -2,6 +2,10 @@ import type { Params } from '@angular/router'
 
 import { DEFAULT_FILTER_SETTING, type FilterSetting } from './FilterSetting'
 
+/**
+ * @param queryParams - Router query parameters to decode.
+ * @returns The score-board filters decoded from the router query parameters.
+ */
 export function fromQueryParams (queryParams: Readonly<Params>): FilterSetting {
   const filterSetting: FilterSetting = { ...structuredClone(DEFAULT_FILTER_SETTING) }
   if (queryParams.searchQuery) {
@@ -29,6 +33,10 @@ export function fromQueryParams (queryParams: Readonly<Params>): FilterSetting {
   return filterSetting
 }
 
+/**
+ * @param filterSetting - Active score-board filter settings.
+ * @returns The router query parameters representing the active score-board filters.
+ */
 export function toQueryParams (filterSetting: Readonly<FilterSetting>): Params {
   return {
     searchQuery: filterSetting.searchQuery ?? undefined,

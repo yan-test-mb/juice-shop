@@ -10,6 +10,10 @@ import { javascript } from '@codemirror/lang-javascript'
 import { json } from '@codemirror/lang-json'
 import { yaml } from '@codemirror/lang-yaml'
 
+/**
+ * @param lang - Source language identifier.
+ * @returns The CodeMirror extension for the requested language.
+ */
 export function getLanguageExtension (lang: string): Extension {
   switch (lang) {
     case 'typescript': return javascript({ typescript: true })
@@ -21,6 +25,7 @@ export function getLanguageExtension (lang: string): Extension {
   }
 }
 
+/** @returns The CodeMirror extensions that disable editing. */
 export function readOnlyExtensions (): Extension[] {
   return [
     EditorView.editable.of(false),
@@ -28,6 +33,10 @@ export function readOnlyExtensions (): Extension[] {
   ]
 }
 
+/**
+ * @param code - Source text to inspect.
+ * @returns The likely source language based on the snippet text.
+ */
 export function detectLanguage (code: string): string {
   if (code.includes('import ') || code.includes('export ') || code.includes(': ')) return 'typescript'
   if (code.trimStart().startsWith('{')) return 'json'

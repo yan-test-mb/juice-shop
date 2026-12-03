@@ -24,6 +24,7 @@ export class FeedbackDetailsComponent implements OnInit {
   public feedback: any
   public id: any
 
+  /** @returns Nothing; sets up the feedback details view. */
   ngOnInit (): void {
     this.feedback = this.dialogData.feedback
     this.id = this.dialogData.id

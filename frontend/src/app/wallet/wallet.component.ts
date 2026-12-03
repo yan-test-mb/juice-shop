@@ -30,6 +30,7 @@ export class WalletComponent implements OnInit {
   public balance: string
   public balanceControl: UntypedFormControl = new UntypedFormControl('', [Validators.required, Validators.min(10), Validators.max(1000)])
 
+  /** @returns Nothing; sets up the wallet view. */
   ngOnInit (): void {
     this.walletService.get().subscribe({
       next: (balance) => {
@@ -41,6 +42,7 @@ export class WalletComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; continues checkout using the wallet. */
   continue () {
     sessionStorage.setItem('walletTotal', this.balanceControl.value)
     this.ngZone.run(async () => await this.router.navigate(['/payment', 'wallet']))

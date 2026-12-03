@@ -16,6 +16,7 @@ export class TagsService {
 
   private readonly hostServer = environment.hostServer
 
+  /** @returns An observable of the challenge tags grouped by category. */
   getTagGroups () {
     return this.http.get<Record<string, string[]>>(`${this.hostServer}/rest/tags`).pipe(catchError((err) => { throw err }))
   }

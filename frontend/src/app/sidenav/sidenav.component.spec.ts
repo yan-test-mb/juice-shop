@@ -25,6 +25,11 @@ import { UserService } from '../Services/user.service'
 import { Location } from '@angular/common'
 
 class MockSocket {
+    /**
+     * @param str - Name of the socket event to observe.
+     * @param callback - Callback invoked when the socket event is received.
+     * @returns Nothing; registers the supplied callback with the mock event source.
+     */
     on(str: string, callback: any) {
         callback(str)
     }

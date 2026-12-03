@@ -25,6 +25,7 @@ export class ErrorPageComponent implements OnInit {
 
   public error: string | null = null
 
+  /** @returns Nothing; sets up the error page view. */
   ngOnInit (): void {
     const errorKey = this.route.snapshot.queryParams.error
     if (errorKey) {

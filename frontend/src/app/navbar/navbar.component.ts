@@ -115,6 +115,7 @@ export class NavbarComponent implements OnInit {
 
   @Output() public sidenavToggle = new EventEmitter()
 
+  /** @returns Nothing; sets up the navbar view. */
   ngOnInit (): void {
     this.getLanguages()
     this.basketService.getItemTotal().subscribe(x => (this.itemTotal = x))
@@ -176,6 +177,7 @@ export class NavbarComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; filters the languages. */
   filterLanguages (): void {
     if (!this.languageSearchQuery) {
       this.filteredLanguages = [...this.languages]
@@ -203,6 +205,7 @@ export class NavbarComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; checks the language. */
   checkLanguage () {
     if (this.cookieService.get('language')) {
       const langKey = this.cookieService.get('language')
@@ -216,6 +219,10 @@ export class NavbarComponent implements OnInit {
     }
   }
 
+  /**
+   * @param value - Value supplied to the search operation.
+   * @returns Nothing; navigates to the results for the current search term.
+   */
   search (value: string) {
     if (value) {
       const queryParams = { queryParams: { q: value } }
@@ -225,6 +232,7 @@ export class NavbarComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; loads the user details. */
   getUserDetails () {
     this.userService.whoAmI().subscribe({
       next: (user: any) => {
@@ -234,10 +242,12 @@ export class NavbarComponent implements OnInit {
     })
   }
 
+  /** @returns The stored authentication token, or null when there is none. */
   isLoggedIn () {
     return localStorage.getItem('token')
   }
 
+  /** @returns Nothing; signs out the navbar. */
   logout () {
     this.userService.saveLastLoginIp().subscribe({ next: () => { this.noop() }, error: (err) => { console.log(err) } })
     localStorage.removeItem('token')
@@ -249,6 +259,10 @@ export class NavbarComponent implements OnInit {
     this.ngZone.run(async () => await this.router.navigate(['/']))
   }
 
+  /**
+   * @param langKey - Lang key supplied to the change language operation.
+   * @returns Nothing; changes the language.
+   */
   changeLanguage (langKey: string) {
     this.translate.use(langKey)
     const expires = new Date()
@@ -268,6 +282,7 @@ export class NavbarComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; loads the score board status. */
   getScoreBoardStatus () {
     this.challengeService.find({ name: 'Score Board' }).subscribe({
       next: (challenges: any) => {
@@ -279,21 +294,26 @@ export class NavbarComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; navigates to profile page. */
   goToProfilePage () {
     window.location.replace(environment.hostServer + '/profile')
   }
 
+  /** @returns Nothing; navigates to data erasure page. */
   goToDataErasurePage () {
     window.location.replace(environment.hostServer + '/dataerasure')
   }
 
+  /** @returns Nothing; handles the toggle sidenav event. */
   onToggleSidenav = () => {
     this.sidenavToggle.emit()
   }
 
 
+  /** @returns Nothing; intentionally leaves state unchanged. */
   noop () { }
 
+  /** @returns Nothing; loads the languages. */
   getLanguages () {
     this.langService.getLanguages().subscribe((res: any[]) => {
       this.languages = res
@@ -302,6 +322,7 @@ export class NavbarComponent implements OnInit {
     })
   }
 
+  /** @returns Whether the signed-in user has the accounting role. */
   isAccounting () {
     const payload = this.loginGuard.tokenDecode()
     return payload?.data && payload.data.role === roles.accounting

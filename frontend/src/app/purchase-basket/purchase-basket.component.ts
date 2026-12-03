@@ -50,6 +50,7 @@ export class PurchaseBasketComponent implements OnInit {
   public userEmail: string
   private guestQuantityInfo = new Map<number, GuestBasketQuantityInfo>()
 
+  /** @returns Nothing; loads the initial purchase basket data. */
   ngOnInit (): void {
     if (this.allowEdit && !this.tableColumns.includes('remove')) {
       this.tableColumns.push('remove')
@@ -73,6 +74,7 @@ export class PurchaseBasketComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; loads the purchase basket. */
   load () {
     if (localStorage.getItem('token') == null) {
       this.loadGuestBasket()
@@ -142,6 +144,10 @@ export class PurchaseBasketComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected purchase basket record.
+   * @returns Nothing; deletes the purchase basket.
+   */
   delete (id) {
     if (localStorage.getItem('token') == null) {
       this.basketService.removeGuestBasketItem(id)
@@ -158,14 +164,27 @@ export class PurchaseBasketComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected purchase basket record.
+   * @returns Nothing; increases the basket item quantity.
+   */
   inc (id) {
     this.addToQuantity(id, 1)
   }
 
+  /**
+   * @param id - Identifier of the selected purchase basket record.
+   * @returns Nothing; decreases the basket item quantity.
+   */
   dec (id) {
     this.addToQuantity(id, -1)
   }
 
+  /**
+   * @param id - Identifier of the selected purchase basket record.
+   * @param value - Value supplied to the add to quantity operation.
+   * @returns Nothing; adds to quantity.
+   */
   addToQuantity (id, value) {
     if (localStorage.getItem('token') == null) {
       const existingGuestItem = this.basketService.getGuestBasketItems().find(item => item.ProductId === id)
@@ -202,11 +221,16 @@ export class PurchaseBasketComponent implements OnInit {
     })
   }
 
+  /**
+   * @param count - Count supplied to the send to parent operation.
+   * @returns Nothing; emits the current basket state to the parent component.
+   */
   sendToParent (count) {
     this.emitTotal.emit([this.itemTotal, this.bonus])
     this.emitProductCount.emit(count)
   }
 
+  /** @returns Whether the signed-in user has Deluxe membership. */
   isDeluxe () {
     return this.deluxeGuard.isDeluxe()
   }

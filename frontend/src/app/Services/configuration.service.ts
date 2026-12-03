@@ -114,6 +114,7 @@ export class ConfigurationService {
   private readonly host = this.hostServer + '/rest/admin'
   private configObservable: any
 
+  /** @returns An observable of the application configuration. */
   getApplicationConfiguration (): Observable<Config> {
     if (this.configObservable) {
       return this.configObservable

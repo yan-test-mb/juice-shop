@@ -30,10 +30,12 @@ export class NFTUnlockComponent implements OnInit {
     link: '<a target="_blank" rel="noopener noreferrer" href="https://testnets.opensea.io/assets/mumbai/0xf4817631372dca68a25a18eb7a0b36d54f3dbcf7/0">Opensea</a>'
   }
 
+  /** @returns Nothing; sets up the NFT unlock view. */
   ngOnInit (): void {
     this.checkChallengeStatus()
   }
 
+  /** @returns Nothing; checks the challenge status. */
   checkChallengeStatus () {
     this.keysService.nftUnlocked().subscribe({
       next:
@@ -48,6 +50,7 @@ export class NFTUnlockComponent implements OnInit {
     )
   }
 
+  /** @returns Nothing; submits the form. */
   submitForm () {
     this.formSubmitted = true
     this.keysService.submitKey(this.privateKey).subscribe({

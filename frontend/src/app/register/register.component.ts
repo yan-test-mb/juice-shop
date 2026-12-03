@@ -83,6 +83,7 @@ export class RegisterComponent implements OnInit {
   public securityQuestions = signal<SecurityQuestion[]>([])
   public error = signal<string | null>(null)
 
+  /** @returns Nothing; sets up the register view. */
   ngOnInit (): void {
     this.securityQuestionService.find(null).subscribe({
       next: (securityQuestions: SecurityQuestion[]) => {
@@ -92,6 +93,7 @@ export class RegisterComponent implements OnInit {
     })
   }
 
+  /** @returns A promise for whether the form submission completed successfully. */
   save () {
     return submit(this.registerForm, async () => {
       const user = {

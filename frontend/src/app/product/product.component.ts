@@ -55,6 +55,10 @@ export class ProductComponent {
     ].join(', ')})`
   })
 
+  /**
+   * @param id - Identifier of the selected product record.
+   * @returns Nothing; adds the selected product to the basket.
+   */
   addToBasket(id?: number) {
     if (id == null) {
       return
@@ -209,6 +213,10 @@ export class ProductComponent {
     })
   }
 
+  /**
+   * @param product - Product to show or add to the basket.
+   * @returns Nothing; shows the detail.
+   */
   showDetail(product: Product) {
     this.dialog.open(ProductDetailsComponent, {
       width: '500px',

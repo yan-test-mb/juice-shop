@@ -28,6 +28,10 @@ export class ChatService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/chat'
 
+  /**
+   * @param messages - Messages to process in order.
+   * @returns An async iterator over response text and tool events.
+   */
   async * streamMessages (messages: { role: string, content: string }[]): AsyncGenerator<ChatChunk> {
     const chunks: ChatChunk[] = []
     let resolve: (() => void) | null = null

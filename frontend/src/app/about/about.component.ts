@@ -63,6 +63,7 @@ export class AboutComponent implements OnInit {
     '<i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>'
   ]
 
+  /** @returns Nothing; loads application settings for the about view. */
   ngOnInit (): void {
     this.galleryRef = this.gallery.ref('feedback-gallery')
     this.populateSlideshowFromFeedbacks()
@@ -102,6 +103,7 @@ export class AboutComponent implements OnInit {
       })
   }
 
+  /** @returns Nothing; populates the slideshow from feedbacks. */
   populateSlideshowFromFeedbacks () {
     this.feedbackService
       .find()

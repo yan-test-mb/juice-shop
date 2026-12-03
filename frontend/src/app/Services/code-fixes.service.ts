@@ -25,10 +25,19 @@ export class CodeFixesService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/snippets/fixes'
 
+  /**
+   * @param key - Stable key of the coding challenge.
+   * @returns An observable of the fix choices for the requested coding challenge.
+   */
   get (key: string): Observable<Fixes> {
     return this.http.get(this.host + `/${key}`).pipe(map((response: Fixes) => response), catchError((error: any) => { throw error }))
   }
 
+  /**
+   * @param key - Stable key of the coding challenge.
+   * @param selectedFix - Index of the selected fix option.
+   * @returns An observable of the verdict for the selected fix.
+   */
   check (key: string, selectedFix: number): any {
     return this.http.post(this.host, {
       key,

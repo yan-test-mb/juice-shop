@@ -24,6 +24,7 @@ export class WelcomeComponent implements OnInit {
 
   private readonly welcomeBannerStatusCookieKey = 'welcomebanner_status'
 
+  /** @returns Nothing; loads application settings for the welcome view. */
   ngOnInit (): void {
     const welcomeBannerStatus = this.cookieService.get(this.welcomeBannerStatusCookieKey)
     if (welcomeBannerStatus !== 'dismiss') {

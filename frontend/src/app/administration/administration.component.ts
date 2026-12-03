@@ -52,12 +52,17 @@ export class AdministrationComponent implements OnInit {
   @ViewChild('paginatorUsers') paginatorUsers: MatPaginator
   @ViewChild('paginatorFeedb') paginatorFeedb: MatPaginator
 
+  /** @returns Nothing; loads the users and feedback for the dashboard. */
   ngOnInit (): void {
     this.findAllUsers()
     this.findAllFeedbacks()
     this.showToolCalls.set(this.cookieService.get('show_tool_calls') === 'true')
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @returns Nothing; toggles the show tool calls.
+   */
   toggleShowToolCalls (event: any) {
     this.showToolCalls.set(event.checked)
     const expires = new Date()
@@ -65,6 +70,7 @@ export class AdministrationComponent implements OnInit {
     this.cookieService.put('show_tool_calls', event.checked.toString(), { expires })
   }
 
+  /** @returns Nothing; loads all users. */
   findAllUsers () {
     this.userService.find().subscribe({
       next: (users) => {
@@ -84,6 +90,7 @@ export class AdministrationComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; loads all feedbacks. */
   findAllFeedbacks () {
     this.feedbackService.find().subscribe({
       next: (feedbacks) => {
@@ -102,6 +109,10 @@ export class AdministrationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected administration record.
+   * @returns Nothing; deletes the feedback.
+   */
   deleteFeedback (id: number) {
     this.feedbackService.del(id).subscribe({
       next: () => {
@@ -114,6 +125,10 @@ export class AdministrationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected administration record.
+   * @returns Nothing; shows the user detail.
+   */
   showUserDetail (id: number) {
     this.dialog.open(UserDetailsComponent, {
       data: {
@@ -122,6 +137,11 @@ export class AdministrationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param feedback - Feedback supplied to the show feedback details operation.
+   * @param id - Identifier of the selected administration record.
+   * @returns Nothing; shows the feedback details.
+   */
   showFeedbackDetails (feedback: any, id: number) {
     this.dialog.open(FeedbackDetailsComponent, {
       data: {
@@ -131,10 +151,18 @@ export class AdministrationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param numberOfTimes - Number of times supplied to the times operation.
+   * @returns An array containing one star for each requested repetition.
+   */
   times (numberOfTimes: number) {
     return Array(numberOfTimes).fill('★')
   }
 
+  /**
+   * @param user - User supplied to the does user have an active session operation.
+   * @returns Whether the last login was recent enough to consider the session active.
+   */
   doesUserHaveAnActiveSession (user: { email: string, lastLoginTime: number }) {
     const SIX_HOURS_IN_SECONDS = 60 * 60 * 6
     return user.lastLoginTime && user.lastLoginTime > ((Date.now() / 1000) - SIX_HOURS_IN_SECONDS)

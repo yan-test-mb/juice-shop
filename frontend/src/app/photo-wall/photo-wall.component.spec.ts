@@ -212,6 +212,7 @@ describe('PhotoWallComponent', () => {
                 if (typeof this.onload === 'function') this.onload()
             })
             public readAsArrayBuffer = vi.fn()
+            /** @returns The initialized fake file reader. */
             constructor () { Object.assign(lastReader, this) }
         }
         ;(window as any).FileReader = FakeFileReader as any

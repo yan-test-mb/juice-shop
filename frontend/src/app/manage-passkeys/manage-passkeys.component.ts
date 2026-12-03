@@ -31,14 +31,20 @@ export class ManagePasskeysComponent implements OnInit {
   public readonly error = signal<string | undefined>(undefined)
   public readonly busy = signal(false)
 
+  /**
+   * @param aaguid - Authenticator model identifier supplied by WebAuthn.
+   * @returns The authenticator provider name, or undefined when the identifier is unknown.
+   */
   providerName (aaguid: string): string | undefined {
     return passkeyProviders[aaguid]
   }
 
+  /** @returns Nothing; sets up the manage passkeys view. */
   ngOnInit (): void {
     void this.loadCredentials()
   }
 
+  /** @returns A promise that resolves once the component loads the credentials. */
   async loadCredentials () {
     try {
       this.credentials.set(await firstValueFrom(this.passkeyService.listCredentials()))
@@ -47,6 +53,7 @@ export class ManagePasskeysComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component adds the passkey. */
   async addPasskey () {
     this.error.set(undefined)
     this.busy.set(true)
@@ -63,6 +70,10 @@ export class ManagePasskeysComponent implements OnInit {
     }
   }
 
+  /**
+   * @param id - Identifier of the selected manage passkeys record.
+   * @returns A promise that resolves once the component removes the passkey.
+   */
   async removePasskey (id: number) {
     this.error.set(undefined)
     try {

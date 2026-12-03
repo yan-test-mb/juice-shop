@@ -41,16 +41,19 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
   searchVisible = false
   private pendingFocus = false
 
+  /** @returns Whether the search input is currently visible. */
   @HostBinding('class.search-expanded') get expanded () {
     return this.searchVisible
   }
 
+  /** @returns Nothing; sets up the mat search bar view. */
   ngOnInit (): void {
     if (this.alwaysOpen()) {
       this.searchVisible = true
     }
   }
 
+  /** @returns Nothing; applies pending search-input focus after the view updates. */
   ngAfterViewChecked (): void {
     const el = this.inputElement()
     if (this.pendingFocus && el) {
@@ -59,6 +62,7 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
     }
   }
 
+  /** @returns Nothing; closes the mat search bar. */
   public close (): void {
     if (!this.alwaysOpen()) {
       this.searchVisible = false
@@ -68,12 +72,17 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
     this.onClose.emit()
   }
 
+  /** @returns Nothing; opens the mat search bar. */
   public open (): void {
     this.searchVisible = true
     this.pendingFocus = true
     this.onOpen.emit()
   }
 
+  /**
+   * @param searchValue - Search value supplied to the on blurring operation.
+   * @returns Nothing; handles the blurring event.
+   */
   onBlurring (searchValue: string) {
     if (!searchValue && !this.alwaysOpen()) {
       this.searchVisible = false
@@ -81,10 +90,18 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
     this.onBlur.emit(searchValue)
   }
 
+  /**
+   * @param searchValue - Search value supplied to the on enterring operation.
+   * @returns Nothing; handles the enterring event.
+   */
   onEnterring (searchValue: string) {
     this.onEnter.emit(searchValue)
   }
 
+  /**
+   * @param searchValue - Search value supplied to the on focussing operation.
+   * @returns Nothing; handles the focussing event.
+   */
   onFocussing (searchValue: string) {
     this.onFocus.emit(searchValue)
   }

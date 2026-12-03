@@ -30,18 +30,22 @@ export class CodingChallengeSectionComponent {
   readonly submitClicked = output<void>()
   readonly shakingDone = output<void>()
 
+  /** @returns The initialized coding challenge section component. */
   constructor () {
     inject(DestroyRef).onDestroy(() => { this.destroyed = true })
   }
 
+  /** @returns Nothing; clears the verdict animation state. */
   onShakingDone (): void {
     if (!this.destroyed) {
       this.shakingDone.emit()
     }
   }
 
+  /** @returns The result-state enum used by the template. */
   get ResultState () { return ResultState }
 
+  /** @returns The icon name for the current verdict. */
   resultIcon (): string {
     switch (this.result()) {
       case ResultState.Right:

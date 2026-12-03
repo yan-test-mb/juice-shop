@@ -33,6 +33,7 @@ export class ChallengeStatusBadgeComponent {
   @Input() public allowRepeatNotifications = false
   @Input() public showChallengeHints = true
 
+  /** @returns Nothing; repeats the notification. */
   repeatNotification () {
     if (this.allowRepeatNotifications) {
       this.challengeService.repeatNotification(encodeURIComponent(this.challenge.name)).subscribe({

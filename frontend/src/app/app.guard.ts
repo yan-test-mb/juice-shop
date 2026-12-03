@@ -14,6 +14,7 @@ export class LoginGuard implements CanActivate {
   private readonly ngZone = inject(NgZone)
 
 
+  /** @returns Whether the browser has an authentication token; redirects when it does not. */
   canActivate () {
     if (localStorage.getItem('token')) {
       return true
@@ -23,6 +24,10 @@ export class LoginGuard implements CanActivate {
     }
   }
 
+  /**
+   * @param error - Error or message to handle.
+   * @returns Nothing; redirects instead of allowing the protected route.
+   */
   forbidRoute (error = 'UNAUTHORIZED_PAGE_ACCESS_ERROR') {
     this.ngZone.run(async () => await this.router.navigate(['403'], {
       skipLocationChange: true,
@@ -30,6 +35,7 @@ export class LoginGuard implements CanActivate {
     }))
   }
 
+  /** @returns The decoded local authentication payload, or null if no valid payload is available. */
   tokenDecode () {
     let payload: any = null
     const token = localStorage.getItem('token')
@@ -49,6 +55,7 @@ export class AdminGuard implements CanActivate {
   private readonly loginGuard = inject(LoginGuard)
 
 
+  /** @returns Whether the current user has the administrator role; redirects other users. */
   canActivate () {
     const payload = this.loginGuard.tokenDecode()
     if (payload?.data && payload.data.role === roles.admin) {
@@ -65,6 +72,7 @@ export class AccountingGuard implements CanActivate {
   private readonly loginGuard = inject(LoginGuard)
 
 
+  /** @returns Whether the current user has the accounting role; redirects other users. */
   canActivate () {
     const payload = this.loginGuard.tokenDecode()
     if (payload?.data && payload.data.role === roles.accounting) {
@@ -81,6 +89,7 @@ export class DeluxeGuard {
   private readonly loginGuard = inject(LoginGuard)
 
 
+  /** @returns Whether the signed-in user has Deluxe membership. */
   isDeluxe () {
     const payload = this.loginGuard.tokenDecode()
     return payload?.data && payload.data.role === roles.deluxe

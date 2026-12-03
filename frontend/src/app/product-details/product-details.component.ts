@@ -60,6 +60,7 @@ export class ProductDetailsComponent implements OnInit {
 
   public readonly reviewForm = form(this.reviewModel, reviewFormSchema)
 
+  /** @returns Nothing; sets up the product details view. */
   ngOnInit (): void {
     this.data.productData.points = Math.round(this.data.productData.price / 10)
     this.reloadReviews$
@@ -86,6 +87,7 @@ export class ProductDetailsComponent implements OnInit {
     this.reloadReviews$.next()
   }
 
+  /** @returns A promise for whether the form submission completed successfully. */
   addReview () {
     return submit(this.reviewForm, async () => {
       const review = { message: this.reviewModel().message, author: this.author() }
@@ -100,6 +102,10 @@ export class ProductDetailsComponent implements OnInit {
     })
   }
 
+  /**
+   * @param review - Product review to act on.
+   * @returns Nothing; edits the review.
+   */
   editReview (review: Review) {
     this.dialog.open(ProductReviewEditComponent, {
       width: '500px',
@@ -110,6 +116,10 @@ export class ProductDetailsComponent implements OnInit {
     }).afterClosed().subscribe(() => this.loadReviews())
   }
 
+  /**
+   * @param review - Product review to act on.
+   * @returns Nothing; likes the review.
+   */
   likeReview (review: Review) {
     if (this.isLikePending(review._id)) {
       return
@@ -127,10 +137,18 @@ export class ProductDetailsComponent implements OnInit {
       })
   }
 
+  /**
+   * @param review - Product review to act on.
+   * @returns Whether the signed-in user authored the supplied review.
+   */
   isOwnReview (review: Review): boolean {
     return !!this.isLoggedIn() && this.author() !== 'Anonymous' && review.author === this.author()
   }
 
+  /**
+   * @param reviewId - Identifier of the product review.
+   * @returns Whether a request to like this review is in flight.
+   */
   isLikePending (reviewId: string): boolean {
     return this.pendingLikeIds().includes(reviewId)
   }
@@ -154,6 +172,7 @@ export class ProductDetailsComponent implements OnInit {
     this.likedReviewId.set(reviewId)
   }
 
+  /** @returns The stored authentication token, or null when there is none. */
   isLoggedIn () {
     return localStorage.getItem('token')
   }

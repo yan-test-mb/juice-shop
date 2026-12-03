@@ -16,6 +16,7 @@ export class ImageCaptchaService {
 
   private readonly hostServer = environment.hostServer
 
+  /** @returns An observable of the new CAPTCHA challenge. */
   getCaptcha () {
     return this.http.get(this.hostServer + '/rest/image-captcha/').pipe(catchError((err) => { throw err }))
   }

@@ -72,6 +72,7 @@ export class LoginComponent implements OnInit {
   public testingUsername = 'testing@juice-sh.op'
   public testingPassword = 'IamUsedForTesting'
 
+  /** @returns Nothing; sets up the login view. */
   ngOnInit (): void {
     const email = localStorage.getItem('email')
     this.loginModel.update((model) => ({ ...model, rememberMe: !!email }))
@@ -95,6 +96,7 @@ export class LoginComponent implements OnInit {
     })
   }
 
+  /** @returns A promise for whether the form submission completed successfully. */
   login () {
     return submit(this.loginForm, async () => {
       const user = {
@@ -130,6 +132,7 @@ export class LoginComponent implements OnInit {
     })
   }
 
+  /** @returns A promise that resolves once the component attempts passkey sign-in. */
   async passkeyLogin () {
     try {
       const { options, authToken } = await firstValueFrom(this.passkeyService.loginOptions(this.loginModel().email || undefined))
@@ -169,6 +172,7 @@ export class LoginComponent implements OnInit {
     return this.router.navigateByUrl(redirectUrl)
   }
 
+  /** @returns Nothing; starts sign-in through the Google provider. */
   googleLogin () {
     this.windowRefService.nativeWindow.location.replace(`${oauthProviderUrl}?client_id=${this.clientId}&response_type=token&scope=email&redirect_uri=${this.redirectUri}`)
   }

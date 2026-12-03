@@ -6,6 +6,10 @@
 import { type AbstractControl } from '@angular/forms'
 import { Observable, type Observer, of } from 'rxjs'
 
+/**
+ * @param control - Angular form control containing the uploaded file.
+ * @returns A promise for the image MIME-type validation error, or null for an accepted value.
+ */
 export const mimeType = (
   control: AbstractControl
 ): Promise<Record<string, any>> | Observable<Record<string, any>> => {

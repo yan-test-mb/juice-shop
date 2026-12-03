@@ -28,6 +28,7 @@ export class BasketComponent {
   public productCount = 0
   public bonus = 0
 
+  /** @returns Nothing; starts checkout for the current basket. */
   checkout (): void {
     if (localStorage.getItem('token') == null) {
       this.ngZone.run(async () => await this.router.navigate(['/login'], {
@@ -41,10 +42,18 @@ export class BasketComponent {
     this.ngZone.run(async () => await this.router.navigate(['/address/select']))
   }
 
+  /**
+   * @param total - Total reported by the child view.
+   * @returns Nothing; updates the displayed count of basket items.
+   */
   getProductCount (total: number): void {
     this.productCount = total
   }
 
+  /**
+   * @param total - Total reported by the child view.
+   * @returns Nothing; updates the displayed reward information for the basket.
+   */
   getBonusPoints (total: [number, number]): void {
     sessionStorage.setItem('itemTotal', total[0].toString())
     this.bonus = total[1]

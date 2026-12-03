@@ -17,6 +17,10 @@ export class SecurityAnswerService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/SecurityAnswers'
 
+  /**
+   * @param params - Request fields for the security answer operation.
+   * @returns An observable of the saved security answer.
+   */
   save (params: any) {
     return this.http.post(this.host + '/', params).pipe(
       map((response: any) => response.data),

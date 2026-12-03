@@ -18,11 +18,19 @@ export class DataSubjectService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/user'
 
+  /**
+   * @param params - Request fields for the data subject operation.
+   * @returns An observable of the data-erasure request result.
+   */
   erase (params: any) {
     return this.http.post(this.host + '/erasure-request', params).pipe(catchError((error: Error) => { throw error })
     )
   }
 
+  /**
+   * @param params - Request fields for the data subject operation.
+   * @returns An observable of the data export for the current user.
+   */
   dataExport (params: any) {
     return this.http.post(this.host + '/data-export', params).pipe(catchError((err) => { throw err }))
   }

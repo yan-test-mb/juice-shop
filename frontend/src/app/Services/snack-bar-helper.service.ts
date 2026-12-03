@@ -16,6 +16,11 @@ export class SnackBarHelperService {
   private readonly snackBar = inject(MatSnackBar)
 
 
+  /**
+   * @param message - Message to send or display.
+   * @param cssClass - CSS class to apply to the notification.
+   * @returns Nothing; opens the snack bar helper.
+   */
   open (message: string, cssClass?: string) {
     this.translateService.get(message).subscribe({
       next: (translatedMessage) => {
@@ -27,6 +32,10 @@ export class SnackBarHelperService {
     })
   }
 
+  /**
+   * @param violation - Violation supplied to the open basket quantity violation operation.
+   * @returns Nothing; opens the basket quantity violation.
+   */
   openBasketQuantityViolation (violation: GuestBasketQuantityViolation) {
     if (violation.type === 'limit') {
       this.translateService.get('BASKET_ADD_PRODUCT_LIMIT', { quantity: violation.limitPerUser }).subscribe({

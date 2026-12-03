@@ -45,6 +45,7 @@ export class DeliveryMethodComponent implements OnInit {
   public deliveryMethodId: number = undefined
   selection = new SelectionModel<DeliveryMethod>(false, [])
 
+  /** @returns Nothing; sets up the delivery method view. */
   ngOnInit (): void {
     this.addressService.getById(sessionStorage.getItem('addressId')).subscribe({
       next: (address) => {
@@ -62,6 +63,10 @@ export class DeliveryMethodComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected delivery method record.
+   * @returns Nothing; selects the method.
+   */
   selectMethod (id) {
     if (this.selection.hasValue() || id) {
       this.deliveryMethodId = id
@@ -70,10 +75,12 @@ export class DeliveryMethodComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; navigates back to the previous view. */
   routeToPreviousUrl () {
     this.location.back()
   }
 
+  /** @returns Nothing; confirms the selected delivery method. */
   chooseDeliveryMethod () {
     sessionStorage.setItem('deliveryMethodId', this.deliveryMethodId.toString())
     this.ngZone.run(async () => await this.router.navigate(['/payment', 'shop']))

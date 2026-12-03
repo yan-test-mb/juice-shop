@@ -27,6 +27,7 @@ export class CtfSystemWideNotificationComponent implements OnInit, OnDestroy {
   private dismissedAt: string | null = null
   private subscription: Subscription | null = null
 
+  /** @returns Nothing; loads application settings for the CTF system wide notification view. */
   ngOnInit (): void {
     this.configurationService.getApplicationConfiguration().subscribe((config) => {
       const url = config?.ctf?.systemWideNotifications?.url
@@ -51,10 +52,12 @@ export class CtfSystemWideNotificationComponent implements OnInit, OnDestroy {
     })
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy (): void {
     this.subscription?.unsubscribe()
   }
 
+  /** @returns Nothing; dismisses the CTF system wide notification. */
   dismiss (): void {
     if (this.notification) {
       this.dismissedAt = this.notification.updatedAt

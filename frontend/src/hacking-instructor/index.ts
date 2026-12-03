@@ -173,6 +173,10 @@ async function waitForCancel (element: HTMLElement) {
   })
 }
 
+/**
+ * @param challengeName - Name of the challenge.
+ * @returns Whether the instructor has a tutorial for the named challenge.
+ */
 export function hasInstructions (challengeName: string): boolean {
   return challengeInstructions.find(({ name }) => name === challengeName) !== undefined
 }
@@ -187,6 +191,10 @@ function isElementInViewport (el: HTMLElement): boolean {
   )
 }
 
+/**
+ * @param challengeName - Name of the challenge.
+ * @returns A promise that resolves after starting the tutorial for the named challenge.
+ */
 export async function startHackingInstructorFor (challengeName: string): Promise<void> {
   const challengeInstruction = challengeInstructions.find(({ name }) => name === challengeName) ?? TutorialUnavailableInstruction
 

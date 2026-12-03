@@ -17,12 +17,20 @@ export class RecycleService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Recycles'
 
+  /**
+   * @param params - Query parameters used to filter the records.
+   * @returns An observable of matching recycling requests.
+   */
   find (params?: any) {
     return this.http.get(this.host + '/', {
       params
     }).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param params - Request fields for the recycle operation.
+   * @returns An observable of the saved recycling request.
+   */
   save (params: any) {
     return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }

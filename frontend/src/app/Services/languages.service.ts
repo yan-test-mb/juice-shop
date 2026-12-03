@@ -16,6 +16,7 @@ export class LanguagesService {
 
   private readonly hostServer = environment.hostServer
 
+  /** @returns An observable of the languages. */
   getLanguages () {
     return this.http.get(`${this.hostServer}/rest/languages`).pipe(catchError((err) => { throw err }))
   }

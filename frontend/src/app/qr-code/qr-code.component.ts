@@ -29,6 +29,7 @@ export class QrCodeComponent implements OnInit {
   public address!: string
   public data!: string
 
+  /** @returns Nothing; sets up the QR code view. */
   ngOnInit (): void {
     this.title = this.dialogData.title
     this.url = this.dialogData.url

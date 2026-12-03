@@ -17,6 +17,7 @@ export class CaptchaService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/captcha'
 
+  /** @returns An observable of the new CAPTCHA challenge. */
   getCaptcha () {
     return this.http.get(this.host + '/').pipe(catchError((err) => { throw err }))
   }

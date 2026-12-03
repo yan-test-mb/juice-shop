@@ -38,6 +38,7 @@ export class Web3SandboxModule {
   configurationService = inject(ConfigurationService)
   overlayContainer = inject(OverlayContainer)
 
+  /** @returns The initialized Web3 sandbox module. */
   constructor () {
     const configurationService = this.configurationService
     const overlayContainer = this.overlayContainer

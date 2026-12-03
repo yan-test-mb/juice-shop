@@ -19,10 +19,16 @@ export class HintService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Hints'
 
+  /** @returns An observable of the available challenge hints. */
   getAll (): Observable<Hint[]> {
     return this.http.get(this.host + '/').pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected hint record.
+   * @param params - Request fields for the hint operation.
+   * @returns An observable of the updated hint.
+   */
   put (id: number, params): Observable<Hint> {
     return this.http.put(`${this.host}/${id}`, params).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }

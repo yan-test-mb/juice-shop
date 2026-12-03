@@ -55,6 +55,7 @@ export class AddressComponent implements OnInit {
     return this.allowEdit() ? [...columns, 'Edit', 'Remove'] : ['Selection', ...columns]
   })
 
+  /** @returns Nothing; sets up the address view. */
   ngOnInit (): void {
     this.reloadAddresses$
       .pipe(
@@ -71,10 +72,15 @@ export class AddressComponent implements OnInit {
     this.load()
   }
 
+  /** @returns Nothing; loads the address. */
   load () {
     this.reloadAddresses$.next()
   }
 
+  /**
+   * @param id - Identifier of the selected address record.
+   * @returns Nothing; emits the selected record identifier to the parent component.
+   */
   emitSelectionToParent (id: number) {
     if (this.selection.hasValue()) {
       this.emitSelection.emit(id)
@@ -85,11 +91,16 @@ export class AddressComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; confirms the selected address. */
   chooseAddress () {
     sessionStorage.setItem('addressId', String(this.addressId()))
     this.ngZone.run(async () => await this.router.navigate(['/delivery-method']))
   }
 
+  /**
+   * @param id - Identifier of the selected address record.
+   * @returns Nothing; deletes the address.
+   */
   deleteAddress (id: number) {
     this.addressService.del(id).subscribe({
       next: () => {

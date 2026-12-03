@@ -39,11 +39,13 @@ export class DataExportComponent implements OnInit {
   public lastSuccessfulTry: any
   public presenceOfCaptcha = false
   public userData: any
+  /** @returns Nothing; sets up the data export view. */
   ngOnInit (): void {
     this.needCaptcha()
     this.dataRequest = {}
   }
 
+  /** @returns Nothing; loads the configuration that determines whether a CAPTCHA is required. */
   needCaptcha () {
     const nowTime = new Date()
     const timeOfCaptcha = localStorage.getItem('lstdtxprt') ? new Date(JSON.parse(String(localStorage.getItem('lstdtxprt')))) : new Date(0)
@@ -53,12 +55,14 @@ export class DataExportComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; requests a new CAPTCHA challenge. */
   getNewCaptcha () {
     this.imageCaptchaService.getCaptcha().subscribe((data: any) => {
       this.captcha = this.sanitizer.bypassSecurityTrustHtml(data.image)
     })
   }
 
+  /** @returns Nothing; requests an export of the current user’s data. */
   save () {
     if (this.presenceOfCaptcha) {
       this.dataRequest.answer = this.captchaControl.value
@@ -83,6 +87,7 @@ export class DataExportComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.captchaControl.markAsUntouched()
     this.captchaControl.markAsPristine()
@@ -92,6 +97,7 @@ export class DataExportComponent implements OnInit {
     this.formatControl.setValue('')
   }
 
+  /** @returns Nothing; clears the displayed form error. */
   resetFormError () {
     this.captchaControl.markAsUntouched()
     this.captchaControl.markAsPristine()

@@ -20,11 +20,19 @@ export class ChatWelcomePageComponent {
   private readonly router = inject(Router)
   private readonly conversationStorage = inject(ConversationStorageService)
 
+  /**
+   * @param message - Message to send or display.
+   * @returns Nothing; handles the message sent event.
+   */
   onMessageSent (message: string) {
     const id = this.conversationStorage.generateId()
     void this.router.navigate(['/chatbot/conversation', id], { queryParams: { initialMessage: message } })
   }
 
+  /**
+   * @param id - Identifier of the selected chat welcome page record.
+   * @returns Nothing; handles the conversation selected event.
+   */
   onConversationSelected (id: string) {
     void this.router.navigate(['/chatbot/conversation', id])
   }

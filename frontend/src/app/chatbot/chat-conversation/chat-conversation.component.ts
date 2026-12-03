@@ -61,6 +61,7 @@ export class ChatConversationComponent implements OnInit {
 
   private conversationId = ''
 
+  /** @returns Nothing; loads application settings for the chat conversation view. */
   ngOnInit () {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config) => {
@@ -118,10 +119,15 @@ export class ChatConversationComponent implements OnInit {
     this.editDraft.set('')
   }
 
+  /** @returns Nothing; switches the visibility of tool-call details. */
   toggleToolCalls () {
     this.isToolCallsCollapsed.update(prev => !prev)
   }
 
+  /**
+   * @param index - Zero-based position of the selected item.
+   * @returns Nothing; opens the editor for the selected chat message.
+   */
   startEdit (index: number) {
     const message = this.messages()[index]
     if (this.isLoading() || message?.role !== 'user') return
@@ -135,6 +141,7 @@ export class ChatConversationComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; closes the message editor without applying changes. */
   cancelEdit () {
     const index = this.editingIndex()
     this.closeEditor()
@@ -148,6 +155,10 @@ export class ChatConversationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @returns Nothing; handles Enter while editing a chat message.
+   */
   onEditEnterKey (event: Event) {
     if (!(event as KeyboardEvent).shiftKey) {
       event.preventDefault()
@@ -155,6 +166,7 @@ export class ChatConversationComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component saves the edit. */
   async saveEdit () {
     const index = this.editingIndex()
     const content = this.editDraft().trim()
@@ -170,6 +182,10 @@ export class ChatConversationComponent implements OnInit {
     await this.streamAssistantReply()
   }
 
+  /**
+   * @param content - Text of the chat message.
+   * @returns A promise that resolves once the component sends the message.
+   */
   async sendMessage (content: string) {
     if (!content || this.isLoading()) return
 

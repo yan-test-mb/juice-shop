@@ -17,10 +17,16 @@ export class QuantityService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Quantitys'
 
+  /** @returns An observable of the stock-quantity records. */
   getAll () {
     return this.http.get(this.host + '/').pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected quantity record.
+   * @param params - Request fields for the quantity operation.
+   * @returns An observable of the updated stock quantity.
+   */
   put (id: number, params) {
     return this.http.put(`${this.host}/${id}`, params).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }

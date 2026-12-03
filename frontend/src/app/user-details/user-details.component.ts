@@ -29,6 +29,7 @@ export class UserDetailsComponent implements OnInit {
 
   public user: any
 
+  /** @returns Nothing; sets up the user details view. */
   ngOnInit (): void {
     this.userService.get(this.dialogData.id).subscribe({
       next: (user) => {

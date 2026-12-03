@@ -61,6 +61,7 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
   public countryMap?: any
   public codingChallengesEnabled = "solved"
 
+  /** @returns Nothing; sets up the challenge solved notification view. */
   ngOnInit (): void {
     this.ngZone.runOutsideAngular(() => {
       this.io.socket().on('challenge solved', (data: ChallengeSolvedMessage) => {
@@ -107,6 +108,11 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param index - Zero-based position of the selected item.
+   * @param shiftKey - Whether the Shift key was held.
+   * @returns Nothing; closes the notification.
+   */
   closeNotification (index: number, shiftKey = false) {
     if (shiftKey) {
       this.ngZone.runOutsideAngular(() => {
@@ -119,6 +125,10 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
     this.ref.detectChanges()
   }
 
+  /**
+   * @param challenge - Challenge record for the row.
+   * @returns Nothing; shows the notification.
+   */
   showNotification (challenge: ChallengeSolvedMessage) {
     firstValueFrom(this.translate.get('CHALLENGE_SOLVED', { challenge: challenge.challenge }))
       .then((message) => {
@@ -138,6 +148,7 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
       })
   }
 
+  /** @returns Nothing; saves the progress. */
   saveProgress () {
     this.challengeService.continueCode().subscribe({
       next: (continueCode) => {
@@ -152,6 +163,10 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
     })
   }
 
+  /**
+   * @param text - Text to process.
+   * @returns Nothing; copies the supplied text to the clipboard.
+   */
   copyToClipboard (text: string) {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
@@ -160,6 +175,10 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
     }
   }
 
+  /**
+   * @param challengeKey - Stable key of the challenge.
+   * @returns Nothing; opens the score board at the selected challenge.
+   */
   navigateToChallenge(challengeKey: string) {
     if (!challengeKey) {
       return

@@ -46,6 +46,7 @@ export class TwoFactorAuthEnterComponent {
 
   public errored = false
 
+  /** @returns Nothing; verifies the two factor auth enter. */
   verify () {
     const fields: TokenEnterFormFields = this.twoFactorForm.value
 

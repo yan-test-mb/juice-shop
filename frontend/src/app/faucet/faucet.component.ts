@@ -61,6 +61,7 @@ export class FaucetComponent implements OnInit {
   errorMessage = ''
   metamaskAddress = ''
 
+  /** @returns Nothing; initializes the wallet connection and listens for changes. */
   ngOnInit (): void {
     this.translateService.get('NFT_MINT_TEXT_INTRO').subscribe((translatedString: string) => {
       this.nftMintText = translatedString
@@ -71,6 +72,7 @@ export class FaucetComponent implements OnInit {
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
   }
 
+  /** @returns Nothing; registers a listener for collectible mint notifications. */
   nftMintListener () {
     this.keysService.nftMintListen().subscribe({
       next:
@@ -84,6 +86,7 @@ export class FaucetComponent implements OnInit {
     )
   }
 
+  /** @returns Nothing; checks whether the collectible has already been minted. */
   checkNftMinted () {
     this.keysService.checkNftMinted().subscribe({
       next:
@@ -106,6 +109,7 @@ export class FaucetComponent implements OnInit {
     )
   }
 
+  /** @returns A promise that resolves once the component loads the connected user’s BEE balance. */
   async fetchMyBeeBalance () {
     try {
       const provider = new ethers.providers.Web3Provider(window.ethereum)
@@ -133,6 +137,7 @@ export class FaucetComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component fetches the BEE balance. */
   async fetchBeeBalance () {
     try {
       const provider = new ethers.providers.Web3Provider(window.ethereum)
@@ -151,10 +156,12 @@ export class FaucetComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component refreshes the wallet connection after a chain change. */
   async handleChainChanged () {
     await this.handleAuth()
   }
 
+  /** @returns A promise that resolves once the component refreshes the connected wallet and account state. */
   async handleAuth () {
     try {
       const { isConnected } = getAccount()
@@ -209,6 +216,10 @@ export class FaucetComponent implements OnInit {
     }
   }
 
+  /**
+   * @param amount - Amount supplied to the extract BEE tokens operation.
+   * @returns A promise that resolves once the component withdraws the BEE tokens.
+   */
   async extractBEETokens (amount = this.withdrawAmount) {
     if (!this.session) {
       this.snackBarHelperService.open('PLEASE_CONNECT_WEB3_WALLET', 'errorBar')
@@ -245,6 +256,7 @@ export class FaucetComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component mints the NFT. */
   async mintNFT () {
     if (!this.session) {
       this.snackBarHelperService.open('PLEASE_CONNECT_WEB3_WALLET', 'errorBar')
@@ -310,6 +322,7 @@ export class FaucetComponent implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component signs out. */
   async signOut () {
     await disconnect()
     this.session = false

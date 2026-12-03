@@ -114,10 +114,12 @@ export class ChangePasswordComponent {
     }
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.changePasswordForm().reset({ ...this.initialModel })
   }
 
+  /** @returns Nothing; clears the displayed form error. */
   resetErrorForm () {
     this.changePasswordForm.currentPassword().reset()
     this.changePasswordForm.newPassword().reset('')

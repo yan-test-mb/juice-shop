@@ -28,6 +28,7 @@ export class TokenSaleComponent implements OnInit {
 
   public altcoinName = 'Juicycoin'
 
+  /** @returns Nothing; loads application settings for the token sale view. */
   ngOnInit (): void {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config: any) => {

@@ -52,6 +52,7 @@ export class SidenavComponent implements OnInit {
   public offerScoreBoardTutorial = false
   @Output() public sidenavToggle = new EventEmitter()
 
+  /** @returns Nothing; sets up the sidenav view. */
   ngOnInit (): void {
     this.administrationService.getApplicationVersion().subscribe({
       next: (version: any) => {
@@ -87,10 +88,12 @@ export class SidenavComponent implements OnInit {
     })
   }
 
+  /** @returns The stored authentication token, or null when there is none. */
   isLoggedIn () {
     return localStorage.getItem('token')
   }
 
+  /** @returns Nothing; signs out the sidenav. */
   logout () {
     this.userService.saveLastLoginIp().subscribe({ next: () => { this.noop() }, error: (err) => { console.log(err) } })
     localStorage.removeItem('token')
@@ -102,17 +105,21 @@ export class SidenavComponent implements OnInit {
     this.ngZone.run(async () => await this.router.navigate(['/']))
   }
 
+  /** @returns Nothing; navigates to profile page. */
   goToProfilePage () {
     window.location.replace(environment.hostServer + '/profile')
   }
 
+  /** @returns Nothing; navigates to data erasure page. */
   goToDataErasurePage () {
     window.location.replace(environment.hostServer + '/dataerasure')
   }
 
 
+  /** @returns Nothing; intentionally leaves state unchanged. */
   noop () { }
 
+  /** @returns Nothing; loads the score board status. */
   getScoreBoardStatus () {
     this.challengeService.find({ name: 'Score Board' }).subscribe({
       next: (challenges: any) => {
@@ -124,6 +131,7 @@ export class SidenavComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; loads the user details. */
   getUserDetails () {
     this.userService.whoAmI(['email']).subscribe({
       next: (user: any) => {
@@ -133,10 +141,12 @@ export class SidenavComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; handles the toggle sidenav event. */
   onToggleSidenav = () => {
     this.sidenavToggle.emit()
   }
 
+  /** @returns Nothing; loads the application details. */
   getApplicationDetails () {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config: any) => {
@@ -154,11 +164,13 @@ export class SidenavComponent implements OnInit {
     })
   }
 
+  /** @returns Whether the signed-in user has the accounting role. */
   isAccounting () {
     const payload = this.loginGuard.tokenDecode()
     return payload?.data?.role === roles.accounting
   }
 
+  /** @returns Nothing; starts the hacking instructor. */
   startHackingInstructor () {
     this.onToggleSidenav()
     console.log('Starting instructions for challenge "Score Board"')

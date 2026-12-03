@@ -52,6 +52,7 @@ export class DeluxeUserComponent implements OnInit {
     }
   ] as const
 
+  /** @returns Nothing; loads application settings for the deluxe user view. */
   ngOnInit (): void {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config) => {
@@ -87,6 +88,7 @@ export class DeluxeUserComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; submits the selected payment for the Deluxe upgrade. */
   upgradeToDeluxe () {
     this.ngZone.run(async () => await this.router.navigate(['/payment', 'deluxe']))
   }

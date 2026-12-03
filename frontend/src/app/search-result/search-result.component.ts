@@ -116,6 +116,7 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
 
   // vuln-code-snippet end restfulXssChallenge
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy () {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe()
@@ -197,6 +198,10 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
     this.paginator.pageSizeOptions = this.pageSizeOptions
   }
 
+  /**
+   * @param challengeName - Name of the challenge.
+   * @returns Nothing; starts the hacking instructor.
+   */
   startHackingInstructor (challengeName: string) {
     console.log(`Starting instructions for challenge "${challengeName}"`)
     import('../../hacking-instructor').then(module => {
@@ -204,10 +209,12 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
     })
   }
 
+  /** @returns Whether an authentication token is present. */
   isLoggedIn (): boolean {
     return localStorage.getItem('token') !== null
   }
 
+  /** @returns Whether the signed-in user has Deluxe membership. */
   isDeluxe () {
     return this.deluxeGuard.isDeluxe()
   }

@@ -8,6 +8,10 @@ import { type ChallengeService } from '../../Services/challenge.service'
 import { type CookieService } from 'ngy-cookie'
 import { ResultState } from '../coding-challenge.types'
 
+/**
+ * @param config - Configuration and associated callbacks for the operation.
+ * @returns Nothing; handles the verdict.
+ */
 export function handleVerdict (config: {
   verdict: boolean
   variant: 'FindIt' | 'FixIt'

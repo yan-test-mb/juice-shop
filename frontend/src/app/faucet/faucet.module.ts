@@ -38,6 +38,7 @@ export class FaucetModule {
   configurationService = inject(ConfigurationService)
   overlayContainer = inject(OverlayContainer)
 
+  /** @returns The initialized faucet module. */
   constructor () {
     const configurationService = this.configurationService
     const overlayContainer = this.overlayContainer

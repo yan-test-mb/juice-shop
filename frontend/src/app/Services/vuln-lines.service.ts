@@ -17,6 +17,11 @@ export class VulnLinesService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/snippets/verdict'
 
+  /**
+   * @param key - Stable key of the coding challenge.
+   * @param selectedLines - Line numbers submitted for grading.
+   * @returns An observable of the verdict for the selected lines.
+   */
   check (key: string, selectedLines: number[]): any {
     return this.http.post(this.host, {
       key,

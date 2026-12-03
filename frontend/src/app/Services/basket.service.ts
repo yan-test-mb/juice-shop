@@ -41,34 +41,67 @@ export class BasketService {
   private readonly host = this.hostServer + '/api/BasketItems'
   private readonly guestBasketKey = 'guestBasket'
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @returns An observable of matching basket items.
+   */
   find (id?: number) {
     return this.http.get(`${this.hostServer}/rest/basket/${id}`).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @returns An observable of the requested basket and its items.
+   */
   get (id: number) {
     return this.http.get(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @param params - Request fields for the basket operation.
+   * @returns An observable of the updated basket item.
+   */
   put (id: number, params: any) {
     return this.http.put(`${this.host}/${id}`, params).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @returns An observable of the basket item removal result.
+   */
   del (id: number) {
     return this.http.delete(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param params - Request fields for the basket operation.
+   * @returns An observable of the new basket item.
+   */
   save (params?: any) {
     return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @param couponData - Coupon data supplied to the checkout operation.
+   * @param orderDetails - Order details supplied to the checkout operation.
+   * @returns An observable of the checkout result.
+   */
   checkout (id?: number, couponData?: string, orderDetails?: OrderDetail) {
     return this.http.post(`${this.hostServer}/rest/basket/${id}/checkout`, { couponData, orderDetails }).pipe(map((response: any) => response.orderConfirmation), catchError((error) => { throw error }))
   }
 
+  /**
+   * @param id - Identifier of the selected basket record.
+   * @param coupon - Coupon supplied to the apply coupon operation.
+   * @returns An observable of the applied coupon result.
+   */
   applyCoupon (id?: number, coupon?: string) {
     return this.http.put(`${this.hostServer}/rest/basket/${id}/coupon/${coupon}`, {}).pipe(map((response: any) => response.discount), catchError((error) => { throw error }))
   }
 
+  /** @returns Nothing; updates the number of cart items. */
   updateNumberOfCartItems () {
     if (localStorage.getItem('token')) {
       this.find(parseInt(sessionStorage.getItem('bid'), 10)).subscribe({
@@ -84,10 +117,12 @@ export class BasketService {
     this.itemTotal.next(guestBasketItems.reduce((itemTotal, item) => itemTotal + item.quantity, 0))
   }
 
+  /** @returns An observable of the total item quantity for the current basket. */
   getItemTotal (): Observable<any> {
     return this.itemTotal.asObservable()
   }
 
+  /** @returns Guest basket items stored for this browser session. */
   getGuestBasketItems (): GuestBasketItem[] {
     const rawGuestBasket = sessionStorage.getItem(this.guestBasketKey)
     if (rawGuestBasket == null) {
@@ -117,6 +152,11 @@ export class BasketService {
     }
   }
 
+  /**
+   * @param productId - Identifier of the product.
+   * @param quantity - Number of units requested.
+   * @returns Nothing; adds to guest basket.
+   */
   addToGuestBasket (productId: number, quantity = 1): void {
     const guestBasketItems = this.getGuestBasketItems()
     const existingGuestItem = guestBasketItems.find(item => item.ProductId === productId)
@@ -131,6 +171,11 @@ export class BasketService {
     this.updateNumberOfCartItems()
   }
 
+  /**
+   * @param productId - Identifier of the product.
+   * @param quantity - Number of units requested.
+   * @returns Nothing; updates the guest basket item quantity.
+   */
   updateGuestBasketItemQuantity (productId: number, quantity: number): void {
     const guestBasketItems = this.getGuestBasketItems()
     const guestItemToUpdate = guestBasketItems.find(item => item.ProductId === productId)
@@ -143,6 +188,12 @@ export class BasketService {
     this.updateNumberOfCartItems()
   }
 
+  /**
+   * @param quantity - Number of units requested.
+   * @param quantityInfo - Quantity info supplied to the get guest basket quantity violation operation.
+   * @param isDeluxe - Whether Deluxe member limits apply.
+   * @returns The quantity violation for the requested total, or null if that total is allowed.
+   */
   getGuestBasketQuantityViolation (quantity: number, quantityInfo?: GuestBasketQuantityInfo, isDeluxe = false): GuestBasketQuantityViolation | null {
     if (quantityInfo == null) {
       return null
@@ -159,17 +210,26 @@ export class BasketService {
     return null
   }
 
+  /**
+   * @param productId - Identifier of the product.
+   * @returns Nothing; removes the guest basket item.
+   */
   removeGuestBasketItem (productId: number): void {
     const guestBasketItems = this.getGuestBasketItems().filter(item => item.ProductId !== productId)
     sessionStorage.setItem(this.guestBasketKey, JSON.stringify(guestBasketItems))
     this.updateNumberOfCartItems()
   }
 
+  /** @returns Nothing; clears the guest basket. */
   clearGuestBasket (): void {
     sessionStorage.removeItem(this.guestBasketKey)
     this.updateNumberOfCartItems()
   }
 
+  /**
+   * @param targetBasketId - Target basket ID supplied to the merge guest basket into user basket operation.
+   * @returns An observable that reports completion after merging guest items into the signed-in basket.
+   */
   mergeGuestBasketIntoUserBasket (targetBasketId: number): Observable<void> {
     const mergedGuestBasketItems = this.getGuestBasketItems().reduce((basketMap, item) => {
       basketMap.set(item.ProductId, (basketMap.get(item.ProductId) ?? 0) + item.quantity)

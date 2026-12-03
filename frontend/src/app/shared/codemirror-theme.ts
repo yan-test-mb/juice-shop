@@ -83,6 +83,7 @@ const juiceShopHighlightStyle = HighlightStyle.define([
   { tag: tags.invalid, color: '#ffffff', backgroundColor: '#e06c75' }
 ])
 
+/** @returns The CodeMirror theme and syntax-highlighting extensions. */
 export function juiceShopTheme () {
   return [juiceShopEditorTheme, syntaxHighlighting(juiceShopHighlightStyle)]
 }

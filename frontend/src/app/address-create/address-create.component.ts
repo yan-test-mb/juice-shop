@@ -60,6 +60,7 @@ export class AddressCreateComponent implements OnInit {
   public mode = 'create'
   private addressId: string = undefined
 
+  /** @returns Nothing; sets up the address create view. */
   ngOnInit (): void {
     this.activatedRoute.paramMap
       .pipe(
@@ -87,6 +88,7 @@ export class AddressCreateComponent implements OnInit {
       })
   }
 
+  /** @returns A promise that resolves after the address is created or updated. */
   async save () {
     const address = { ...this.addressModel() }
     const confirmationKey = this.mode === 'edit' ? 'ADDRESS_UPDATED' : 'ADDRESS_ADDED'
@@ -102,6 +104,10 @@ export class AddressCreateComponent implements OnInit {
     }
   }
 
+  /**
+   * @param address - Address supplied to the initialize form operation.
+   * @returns Nothing; initializes the form.
+   */
   initializeForm (address) {
     this.addressModel.set({
       country: address.country ?? '',
@@ -114,10 +120,12 @@ export class AddressCreateComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; navigates back to the previous view. */
   routeToPreviousUrl () {
     this.location.back()
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.addressForm().reset({ ...this.initialModel })
   }
