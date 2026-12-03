@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type Request, type Response } from 'express'
 import * as challengeUtils from '../lib/challengeUtils'
 import * as utils from '../lib/utils'

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import type { Params } from '@angular/router'
 
 import { DEFAULT_FILTER_SETTING, type FilterSetting } from './FilterSetting'

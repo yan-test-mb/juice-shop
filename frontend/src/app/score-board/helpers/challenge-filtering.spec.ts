@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type EnrichedChallenge } from '../types/EnrichedChallenge'
 import { DEFAULT_FILTER_SETTING } from '../filter-settings/FilterSetting'
 import { filterChallenges, EXTERNAL_DEPENDENCY_TAG } from './challenge-filtering'

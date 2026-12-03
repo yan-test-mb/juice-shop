@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 // from https://github.com/jonschlinkert/is-windows MIT Licensed
 // inlined to avoid import problems in cypress
 

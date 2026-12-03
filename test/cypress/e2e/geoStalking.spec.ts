@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/photo-wall', () => {
   beforeEach(() => {
     cy.visit('/#/forgot-password')

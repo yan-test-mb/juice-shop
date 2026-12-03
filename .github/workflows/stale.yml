@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 name: 'Close stale issues and PR'
 on:
   schedule:

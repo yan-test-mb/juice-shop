@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Type: Pod- & Webcasts
 
 ## Format

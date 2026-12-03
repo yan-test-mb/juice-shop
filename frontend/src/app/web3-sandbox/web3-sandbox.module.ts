@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { ReactiveFormsModule, FormsModule } from '@angular/forms'

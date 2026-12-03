@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type EnrichedChallenge } from '../types/EnrichedChallenge'
 import { sortChallenges } from './challenge-sorting'
 

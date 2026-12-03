@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'This code change will check if a role is already defined on the user entity. If so, it will keep it. If not, it will set "customer" as a fallback role. This still allows anyone to pick their own prefered role, though.'

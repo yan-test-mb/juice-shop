@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Solutions
 
 Did you write a guide specifically on hacking OWASP Juice Shop or record a hacking session of your own? Add it to this

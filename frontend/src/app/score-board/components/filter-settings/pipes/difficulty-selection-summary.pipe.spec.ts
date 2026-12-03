@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { DifficultySelectionSummaryPipe } from './difficulty-selection-summary.pipe'
 
 describe('DifficultySelectionSummaryPipe', () => {

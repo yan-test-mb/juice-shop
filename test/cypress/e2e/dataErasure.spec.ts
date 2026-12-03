@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/dataerasure', () => {
   beforeEach(() => {
     cy.login({ email: 'admin', password: 'admin123' })

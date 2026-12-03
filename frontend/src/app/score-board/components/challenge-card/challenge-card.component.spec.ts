@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideZoneChangeDetection } from '@angular/core'
 import { provideRouter } from '@angular/router'

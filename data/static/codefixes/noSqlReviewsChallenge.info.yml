@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'Removing the option to update multiple documents at once combined with avoiding a "not-equal"-based injection is insufficient against any attacker with at least moderate MongoDB query knowledge.'

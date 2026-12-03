@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'Allowing transfers to the zero address actually weakens the Soulbound Token by permitting burning. This does not address the predictable token ID vulnerability at all.'

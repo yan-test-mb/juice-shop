@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, input, viewChild, inject, effect, ChangeDetectionStrategy } from '@angular/core'
 import { EnrichedChallenge } from '../../types/EnrichedChallenge'
 import { Config } from '../../../../app/Services/configuration.service'

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { readFiles, computeDiffs, getDataFromFile, findChangedFiles, computeChallengeDiff } from './rsnUtil'
 import { printSuccess, printChangeSummary, printChallengeDiff, printUpdateInstructions } from './rsnOutput'
 

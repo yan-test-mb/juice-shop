@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'There should generally be no good reason to expose server logs through a web URL of the server itself, epecially not when that server is Internet-facing.'

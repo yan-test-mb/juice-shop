@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Security Policy
 
 OWASP Juice Shop is an _intentionally vulnerable_ web application, but we still do not want to be suprised by zero day

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type EnrichedChallenge } from '../types/EnrichedChallenge'
 import { type FilterSetting, type SolvedStatus } from '../filter-settings/FilterSetting'
 

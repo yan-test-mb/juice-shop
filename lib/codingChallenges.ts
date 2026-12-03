@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import logger from './logger'

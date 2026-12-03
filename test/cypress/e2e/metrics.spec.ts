@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/metrics/', () => {
   describe('challenge "exposedMetricsChallenge"', () => {
     it('Challenge is solved on accessing the /metrics route', () => {

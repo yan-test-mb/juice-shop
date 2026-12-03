@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/privacy-security/data-export', () => {
   describe('challenge "dataExportChallenge"', () => {
     beforeEach(() => {

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/b2b/v2/order', () => {
   describe('challenge "rceChallenge"', () => {
     it('an infinite loop deserialization payload should not bring down the server', () => {

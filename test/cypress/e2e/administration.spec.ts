@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/administration', () => {
   beforeEach(() => {
     cy.login({

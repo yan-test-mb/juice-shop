@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Template: Patch/Hotfix Release
 
 Use this template for releases containing only bugfixes or hotfixes.

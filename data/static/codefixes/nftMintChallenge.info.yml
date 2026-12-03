@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'These arithmetic inversions just break the logic of the contract by gradually reducing the available supply.'

@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Type: Usage in Tools & Products
 
 ## Format

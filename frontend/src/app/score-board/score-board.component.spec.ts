@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { type ComponentFixture, TestBed } from '@angular/core/testing'

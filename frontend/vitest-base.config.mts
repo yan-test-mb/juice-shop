@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import process from 'node:process'
 import { defineConfig } from 'vitest/config'
 

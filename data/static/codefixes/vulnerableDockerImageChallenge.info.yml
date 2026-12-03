@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'Updating to MongoDB 6.0 is insufficient as this version is already long past its End-of-Life (July 2025).'

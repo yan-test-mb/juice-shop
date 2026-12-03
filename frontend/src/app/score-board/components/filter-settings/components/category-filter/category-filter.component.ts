@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, EventEmitter, Input, type OnChanges, type OnInit, Output, ChangeDetectionStrategy } from '@angular/core'
 import { type EnrichedChallenge } from '../../../../types/EnrichedChallenge'
 import { DEFAULT_FILTER_SETTING } from '../../../../filter-settings/FilterSetting'

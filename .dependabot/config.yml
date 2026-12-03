@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 version: 1
 update_configs:
   - package_manager: "javascript"

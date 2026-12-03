@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: "This fix removes one deprecated crypto currency address from the allow list but forgets to deal with two other ones."

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type Sequelize } from 'sequelize'
 import { AddressModel } from './address'
 import { PasskeyModel } from './passkey'

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 // SPDX-License-Identifier: MIT
 // vuln-code-snippet start nftUnlockChallenge
 pragma solidity ^0.8.4;

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: "Moving user-controlled data out of the system prompt is a legitimate prompt injection hardening technique, but it does not enforce a maximum discount value. The LLM can still be convinced to pass any discount percentage to the generateCoupon tool."

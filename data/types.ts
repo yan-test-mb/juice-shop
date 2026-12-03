@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import type { AddressModel } from '@juice-shop/models/address'
 import type { BasketModel } from '@juice-shop/models/basket'
 import type { BasketItemModel } from '@juice-shop/models/basketitem'

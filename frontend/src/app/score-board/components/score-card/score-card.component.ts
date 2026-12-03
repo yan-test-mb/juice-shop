@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, input, ChangeDetectionStrategy } from '@angular/core'
 import { DecimalPipe } from '@angular/common'
 

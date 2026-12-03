@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { readFiles, computeDiffs, writeToFile } from './rsnUtil'
 import colors from '../lib/colors'
 

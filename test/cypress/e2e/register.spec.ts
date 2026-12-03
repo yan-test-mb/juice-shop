@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/register', () => {
   beforeEach(() => {
     cy.visit('/#/register')

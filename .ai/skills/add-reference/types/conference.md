@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Type: Conference and Meetup Appearances
 
 ## Format

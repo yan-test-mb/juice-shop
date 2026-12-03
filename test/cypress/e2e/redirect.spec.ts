@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/redirect', () => {
   describe('challenge "redirectChallenge"', () => {
     it('should show error page when supplying an unrecognized target URL', () => {

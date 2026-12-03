@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Pattern: Frontend unit tests (`frontend/src/**/*.spec.ts`)
 
 Frontend tests run on **Vitest** through the Angular builder (`@angular/build:unit-test`) and use the Angular **`TestBed`** API with Jasmine-style globals (`describe`, `it`, `expect`, `beforeEach`). The spec file lives **next to** the file under test (`foo.service.ts` → `foo.service.spec.ts`). Run with `npm run test:frontend`; coverage with `npm run test:frontend:coverage` (→ `frontend/coverage/lcov.info`, `lcovonly` reporter).

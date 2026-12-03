@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/tokensale-ico-ea', () => {
   describe('challenge "tokenSaleChallenge"', () => {
     it('should be possible to access token sale section even when not authenticated', () => {

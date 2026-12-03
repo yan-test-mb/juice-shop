@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 export interface FilterSetting {
   // categories to display. if empty, all categories are displayed
   categories: string[]

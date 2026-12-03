@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Pipe, type PipeTransform } from '@angular/core'
 
 import sortBy from 'lodash-es/sortBy'

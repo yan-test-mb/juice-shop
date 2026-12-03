@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type Product } from '../../../data/types'
 
 describe('/#/search', () => {

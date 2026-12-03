@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 // Credit for the implementation in JS: https://github.com/daviddossantos/sequelize-notupdate-attributes
 import { type Model, type ModelStatic } from 'sequelize'
 import { type ValidationOptions } from 'sequelize/types/instance-validator'

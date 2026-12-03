@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/deluxe-membership', () => {
   describe('challenge "svgInjectionChallenge"', () => {
     it('should be possible to pass in a forgotten test parameter abusing the redirect-endpoint to load an external image', () => {

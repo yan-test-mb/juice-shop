@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/', () => {
   describe('challenge "easterEggLevelTwoChallenge"', () => {
     it('should be able to access "secret" url for easter egg', () => {

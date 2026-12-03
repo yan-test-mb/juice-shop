@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core'
 import { type EnrichedChallenge } from '../../types/EnrichedChallenge'
 import { TranslateModule } from '@ngx-translate/core'

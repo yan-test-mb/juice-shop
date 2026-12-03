@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Continue.dev AI Assistant Guidelines
 
 This file provides context for the Continue.dev AI assistant when contributing to OWASP Juice Shop.

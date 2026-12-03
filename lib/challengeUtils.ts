@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import config from 'config'
 import { Op } from 'sequelize'
 import colors from './colors'

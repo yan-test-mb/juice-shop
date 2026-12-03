@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import type { Product as ProductConfig } from '../../../lib/config.schema'
 
 describe('/#/contact', () => {

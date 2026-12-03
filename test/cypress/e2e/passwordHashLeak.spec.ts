@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('challenge "passwordHashLeakChallenge"', () => {
   beforeEach(() => {
     cy.login({ email: 'admin@juice-sh.op', password: 'admin123' })

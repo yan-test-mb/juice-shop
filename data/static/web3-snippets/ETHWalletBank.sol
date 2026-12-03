@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 // SPDX-License-Identifier: MIT
 // vuln-code-snippet start web3WalletChallenge
 pragma solidity ^0.6.12;

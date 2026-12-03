@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import colors from '../lib/colors'
 import type { ChallengeDiff } from './rsnUtil'
 

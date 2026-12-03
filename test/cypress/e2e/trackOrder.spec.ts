@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/track-order', () => {
   describe('challenge "reflectedXssChallenge"', () => {
     // Cypress alert bug

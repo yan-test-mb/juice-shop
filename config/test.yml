@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 # Use 'default' configuration during automated test execution
 application:
   chatBot:

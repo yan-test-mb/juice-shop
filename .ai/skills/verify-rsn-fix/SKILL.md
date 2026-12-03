@@ -3,6 +3,8 @@ name: verify-rsn-fix
 description: Instructions for identifying and fixing broken RSN (Refactoring Safety Net) caused by code changes in vulnerability snippets.
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Verifying and fixing RSN breaks
 
 This skill provides instructions for identifying and fixing RSN (Refactoring Safety Net) breaks that occur when code is modified inside a `// vuln-code-snippet` block.

@@ -3,6 +3,8 @@ name: generate-shop-customization
 description: Instructions for generating a new Juice Shop customization YAML config in /config from one or more public product-source URLs plus business/branding context (shop name, social handles, favicon, etc.), minimizing the need for manual fine-tuning afterward.
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Generating a Juice Shop Customization Config
 
 This skill produces a ready-to-run customization file in `/config/<name>.yml` that re-skins OWASP Juice Shop as a fictional/branded shop, sourcing product data (names, descriptions, prices, images) by crawling one or more user-supplied public URLs, and applying the business context (name, domain, social handles, contact emails, favicon, avatars) the user provides.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 variable "aws_region" {
   description = "AWS region for deployment"
   type        = string

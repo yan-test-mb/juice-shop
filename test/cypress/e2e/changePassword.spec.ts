@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/privacy-security/change-password', () => {
   describe('as Morty', () => {
     beforeEach(() => {

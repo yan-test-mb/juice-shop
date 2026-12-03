@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # Junie AI Assistant Guidelines
 
 This file provides context for the Junie AI assistant (JetBrains) when contributing to OWASP Juice Shop.

@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 // from https://github.com/sindresorhus/is-heroku/tree/main MIT Licensed
 // inlined to avoid import problems in cypress
 

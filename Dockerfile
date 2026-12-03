@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 FROM node:24 AS installer
 COPY . /juice-shop
 WORKDIR /juice-shop

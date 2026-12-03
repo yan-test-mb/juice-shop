@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Cass -->
+
 # OWASP Juice Shop Code of Conduct
 
 ## Overview

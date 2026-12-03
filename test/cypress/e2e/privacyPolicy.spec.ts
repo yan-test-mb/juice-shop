@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 describe('/#/privacy-security/privacy-policy', () => {
   describe('challenge "privacyPolicyChallenge"', () => {
     it('should be possible to access privacy policy', () => {

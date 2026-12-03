@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { type ControlValueAccessor } from '@angular/forms'
 
 export abstract class AbstractControlValueAccessor

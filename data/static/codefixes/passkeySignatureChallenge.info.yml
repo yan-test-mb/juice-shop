@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: 'Rejecting assertions without a signature only checks that one is present, not that it is valid. An attacker simply sends a forged or tampered signature, and the session is still issued regardless of what the verification returned.'

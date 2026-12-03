@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Cass
+
 fixes:
   - id: 1
     explanation: "This solution would reassign an updated review to the last editor, but it would not prevent to change other user's reviews in the first place."

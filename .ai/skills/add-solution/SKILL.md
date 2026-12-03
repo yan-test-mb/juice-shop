@@ -3,6 +3,8 @@ name: add-solution
 description: Instructions for adding new hacking guides, videos, or tools to SOLUTIONS.md
 ---
 
+<!-- Copyright (c) 2026 Cass -->
+
 # Skill: Adding a new Solution or Tool to SOLUTIONS.md
 
 This skill provides instructions for analyzing a new hacking guide, video, or tool, determining if it belongs in `SOLUTIONS.md` or `REFERENCES.md`, collecting necessary metadata, and adding it to the correct section of `SOLUTIONS.md` following the existing format.

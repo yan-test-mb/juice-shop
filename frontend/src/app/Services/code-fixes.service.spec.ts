@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Cass */
+
 import { TestBed } from '@angular/core/testing'
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { CodeFixesService } from './code-fixes.service'
