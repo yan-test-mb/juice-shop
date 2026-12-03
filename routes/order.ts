@@ -29,6 +29,7 @@ interface Product {
   bonus: number
 }
 
+/** @returns An Express handler that checks out a basket and reports the new order. */
 export function placeOrder () {
   return (req: Request, res: Response, next: NextFunction) => {
     const id = req.params.id

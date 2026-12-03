@@ -22,6 +22,10 @@ InferCreationAttributes<BasketItem>
   declare quantity: number
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for basket items.
+ */
 const BasketItemModelInit = (sequelize: Sequelize) => {
   BasketItem.init(
     {

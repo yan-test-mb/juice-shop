@@ -8,6 +8,7 @@ import { RecycleModel } from '../models/recycle'
 
 import * as utils from '../lib/utils'
 
+/** @returns An Express handler that looks up the requested recycling item. */
 export const getRecycleItem = () => (req: Request, res: Response) => {
   RecycleModel.findAll({
     where: {
@@ -20,6 +21,7 @@ export const getRecycleItem = () => (req: Request, res: Response) => {
   })
 }
 
+/** @returns An Express handler that denies the request to access or modify recycling items. */
 export const blockRecycleItems = () => (req: Request, res: Response) => {
   const errMsg = { err: 'Sorry, this endpoint is not supported.' }
   return res.send(utils.queryResultToJson(errMsg))

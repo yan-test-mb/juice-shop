@@ -9,6 +9,7 @@ import { type Request, type Response } from 'express'
 import * as db from '../data/mongodb'
 import { challenges } from '../data/datacache'
 
+/** @returns An Express handler that returns tracking information for the requested order. */
 export function trackOrder () {
   return (req: Request, res: Response) => {
     // Truncate id to avoid unintentional RCE

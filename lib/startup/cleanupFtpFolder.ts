@@ -8,6 +8,7 @@ import { readdir, rm } from 'node:fs/promises'
 import logger from '../logger'
 import * as utils from '../utils'
 
+/** @returns A promise that resolves after removing transient files from the FTP directory. */
 const cleanupFtpFolder = async () => {
   try {
     const files = (await readdir('ftp')).filter((filename) => filename.endsWith('.pdf'))

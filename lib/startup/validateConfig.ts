@@ -23,6 +23,10 @@ const specialMemories = [
   { name: '"Visual Geo Stalking" challenge memory', user: 'emma', keys: ['geoStalkingVisualSecurityQuestion', 'geoStalkingVisualSecurityAnswer'] }
 ] as const
 
+/**
+ * @param options - Overrides for product and memory definitions and whether to exit on failure.
+ * @returns A promise for whether the configuration passes validation; the process exits on failure when requested.
+ */
 const validateConfig = async ({ products, memories, exitOnFailure = true }: { products?: ProductConfig[], memories?: MemoryConfig[], exitOnFailure: boolean }) => {
   products = products ?? config.get('products') ?? []
   memories = memories ?? config.get('memories') ?? []
@@ -51,6 +55,10 @@ const validateConfig = async ({ products, memories, exitOnFailure = true }: { pr
   return success
 }
 
+/**
+ * @param configuration - Configuration to validate; defaults to the active application configuration.
+ * @returns Whether the configuration satisfies the application schema.
+ */
 export const checkConfigSchema = (configuration = config.util.toObject()): boolean => {
   const result = ValidationSchema.safeParse(configuration)
   if (!result.success) {
@@ -64,6 +72,10 @@ export const checkConfigSchema = (configuration = config.util.toObject()): boole
   return true
 }
 
+/**
+ * @param products - Product definitions from the configuration.
+ * @returns Whether at least four products are configured.
+ */
 export const checkMinimumRequiredNumberOfProducts = (products: ProductConfig[]) => {
   let success = true
   if (products.length < 4) {
@@ -73,6 +85,10 @@ export const checkMinimumRequiredNumberOfProducts = (products: ProductConfig[]) 
   return success
 }
 
+/**
+ * @param products - Product definitions from the configuration.
+ * @returns Whether exactly one product is configured for each required special role.
+ */
 export const checkUnambiguousMandatorySpecialProducts = (products: ProductConfig[]) => {
   let success = true
   specialProducts.forEach(({ name, key }) => {
@@ -88,6 +104,10 @@ export const checkUnambiguousMandatorySpecialProducts = (products: ProductConfig
   return success
 }
 
+/**
+ * @param products - Product definitions from the configuration.
+ * @returns Whether each uniquely configured special product has its required extra properties.
+ */
 export const checkNecessaryExtraKeysOnSpecialProducts = (products: ProductConfig[]) => {
   let success = true
   specialProducts.forEach(({ name, key, extra = {} }) => {
@@ -100,6 +120,10 @@ export const checkNecessaryExtraKeysOnSpecialProducts = (products: ProductConfig
   return success
 }
 
+/**
+ * @param products - Product definitions from the configuration.
+ * @returns Whether no product is configured for more than one special role.
+ */
 export const checkUniqueSpecialOnProducts = (products: ProductConfig[]) => {
   let success = true
   products.forEach((product) => {
@@ -112,6 +136,10 @@ export const checkUniqueSpecialOnProducts = (products: ProductConfig[]) => {
   return success
 }
 
+/**
+ * @param memories - Memory definitions from the configuration.
+ * @returns Whether at least two memories are configured.
+ */
 export const checkMinimumRequiredNumberOfMemories = (memories: MemoryConfig[]) => {
   let success = true
   if (memories.length < 2) {
@@ -121,6 +149,10 @@ export const checkMinimumRequiredNumberOfMemories = (memories: MemoryConfig[]) =
   return success
 }
 
+/**
+ * @param memories - Memory definitions from the configuration.
+ * @returns Whether exactly one memory is configured for each required special role.
+ */
 export const checkUnambiguousMandatorySpecialMemories = (memories: MemoryConfig[]) => {
   let success = true
   specialMemories.forEach(({ name, keys }) => {
@@ -136,6 +168,10 @@ export const checkUnambiguousMandatorySpecialMemories = (memories: MemoryConfig[
   return success
 }
 
+/**
+ * @param memories - Memory definitions from the configuration.
+ * @returns Whether special memories are unassigned or linked to the configured user for their role.
+ */
 export const checkSpecialMemoriesHaveNoUserAssociated = (memories: MemoryConfig[]) => {
   let success = true
   specialMemories.forEach(({ name, user, keys }) => {
@@ -148,6 +184,10 @@ export const checkSpecialMemoriesHaveNoUserAssociated = (memories: MemoryConfig[
   return success
 }
 
+/**
+ * @param memories - Memory definitions from the configuration.
+ * @returns Whether no memory is configured for more than one special role.
+ */
 export const checkUniqueSpecialOnMemories = (memories: MemoryConfig[]) => {
   let success = true
   memories.forEach((memory) => {
@@ -160,6 +200,10 @@ export const checkUniqueSpecialOnMemories = (memories: MemoryConfig[]) => {
   return success
 }
 
+/**
+ * @param configuration - Configuration to check; defaults to the active application configuration.
+ * @returns Whether the interdependent settings are consistent.
+ */
 export const checkForIllogicalCombos = (configuration = config.util.toObject()) => {
   let success = true
   if (configuration.challenges?.restrictToTutorialsFirst && !configuration.hackingInstructor?.isEnabled) {

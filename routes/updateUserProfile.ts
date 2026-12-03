@@ -12,6 +12,7 @@ import { UserModel } from '../models/user'
 import * as utils from '../lib/utils'
 import config from 'config'
 
+/** @returns An Express handler that processes a profile update for the signed-in user. */
 export function updateUserProfile () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const loggedInUser = security.authenticatedUsers.get(req.cookies.token)

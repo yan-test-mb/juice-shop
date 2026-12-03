@@ -8,6 +8,7 @@ import { type Request, type Response } from 'express'
 import { challenges } from '../data/datacache'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that returns the current user's account information. */
 export function retrieveLoggedInUser () {
   return (req: Request, res: Response) => {
     let user

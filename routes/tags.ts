@@ -7,6 +7,7 @@ import { type Request, type Response, type NextFunction } from 'express'
 
 import { loadStaticTagGroupsData } from '../data/staticData'
 
+/** @returns An Express handler that returns the configured challenge tag groups. */
 export function getTagGroups () {
   return async (_req: Request, res: Response, next: NextFunction) => {
     try {

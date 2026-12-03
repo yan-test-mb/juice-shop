@@ -8,6 +8,7 @@ import { type Request, type Response } from 'express'
 import { challenges } from '../data/datacache'
 import * as challengeUtils from '../lib/challengeUtils'
 
+/** @returns An Express handler that responds to the privacy policy proof request. */
 export function servePrivacyPolicyProof () {
   return (req: Request, res: Response) => {
     challengeUtils.solveIf(challenges.privacyPolicyProofChallenge, () => { return true })

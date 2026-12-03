@@ -811,6 +811,10 @@ export function close (exitCode: number | undefined) {
 }
 // vuln-code-snippet end exposedMetricsChallenge
 
+/**
+ * @param options - Options controlling whether to use an in-memory database.
+ * @returns A promise for the configured Express app and its seeded Sequelize instance.
+ */
 export async function createApp (options?: { inMemoryDb?: boolean }) {
   const seq = options?.inMemoryDb ? createSequelize({ inMemory: true }) : sequelize
   if (options?.inMemoryDb) {

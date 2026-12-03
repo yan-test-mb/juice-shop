@@ -15,6 +15,7 @@ interface displayCard {
   expYear: number
 }
 
+/** @returns An Express handler that lists the signed-in user's saved payment methods. */
 export function getPaymentMethods () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const displayableCards: displayCard[] = []
@@ -36,6 +37,7 @@ export function getPaymentMethods () {
   }
 }
 
+/** @returns An Express handler that returns the saved payment method identified in the request. */
 export function getPaymentMethodById () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const card = await CardModel.findOne({ where: { id: req.params.id, UserId: req.body.UserId } })
@@ -65,6 +67,7 @@ export function getPaymentMethodById () {
   }
 }
 
+/** @returns An Express handler that deletes the saved payment method identified in the request. */
 export function delPaymentMethodById () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const card = await CardModel.destroy({ where: { id: req.params.id, UserId: req.body.UserId } })

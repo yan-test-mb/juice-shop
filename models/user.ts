@@ -33,6 +33,10 @@ InferCreationAttributes<User>
   declare isActive: CreationOptional<boolean>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for user accounts.
+ */
 const UserModelInit = (sequelize: Sequelize) => { // vuln-code-snippet start weakPasswordChallenge
   User.init(
     { // vuln-code-snippet hide-start

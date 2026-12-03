@@ -10,6 +10,7 @@ const nftAddress = '0x41427790c94E7a592B17ad694eD9c06A02bb9C39'
 const addressesMinted = new Set()
 let isEventListenerCreated = false
 
+/** @returns An Express handler that records a collectible mint notification. */
 export function nftMintListener () {
   return async (req: Request, res: Response) => {
     try {
@@ -35,6 +36,7 @@ export function nftMintListener () {
   }
 }
 
+/** @returns An Express handler that verifies a wallet's collectible against the requested challenge. */
 export function walletNFTVerify () {
   return (req: Request, res: Response) => {
     try {

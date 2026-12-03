@@ -6,6 +6,7 @@
 import config from 'config'
 import * as utils from '../utils'
 
+/** @returns A promise that resolves after applying the configured Easter egg customization. */
 const customizeEasterEgg = async () => {
   if (config.has('application.easterEggPlanet.overlayMap')) {
     let overlay: string = config.get('application.easterEggPlanet.overlayMap')

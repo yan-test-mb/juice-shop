@@ -49,6 +49,10 @@ export const preconditionsReady = new Promise<void>((resolve) => {
   resolvePreconditionsReady = resolve
 })
 
+/**
+ * @param options - Options controlling whether failed required checks exit the process.
+ * @returns A promise for whether the runtime checks passed; failed preconditions can also exit the process.
+ */
 const validatePreconditions = async ({ exitOnFailure = true } = {}) => {
   let success = true
   success = checkIfRunningOnSupportedNodeVersion(process.version) && success
@@ -111,6 +115,10 @@ const validatePreconditions = async ({ exitOnFailure = true } = {}) => {
   return success
 }
 
+/**
+ * @param runningVersion - Node.js version to check.
+ * @returns Whether the version satisfies the supported Node.js range.
+ */
 export const checkIfRunningOnSupportedNodeVersion = (runningVersion: string) => {
   const supportedVersion = pjson.engines.node
   const effectiveVersionRange = semver.validRange(supportedVersion)
@@ -126,6 +134,10 @@ export const checkIfRunningOnSupportedNodeVersion = (runningVersion: string) => 
   return true
 }
 
+/**
+ * @param runningOS - Node.js platform identifier to check.
+ * @returns Whether the platform is supported.
+ */
 export const checkIfRunningOnSupportedOS = (runningOS: string) => {
   const supportedOS = pjson.os
   if (!supportedOS.includes(runningOS)) {
@@ -136,6 +148,10 @@ export const checkIfRunningOnSupportedOS = (runningOS: string) => {
   return true
 }
 
+/**
+ * @param runningArch - Node.js CPU architecture identifier to check.
+ * @returns Whether the architecture is supported.
+ */
 export const checkIfRunningOnSupportedCPU = (runningArch: string) => {
   const supportedArch = pjson.cpu
   if (!supportedArch.includes(runningArch)) {
@@ -146,6 +162,10 @@ export const checkIfRunningOnSupportedCPU = (runningArch: string) => {
   return true
 }
 
+/**
+ * @param varName - Environment variable name to look up.
+ * @returns Whether the named environment variable is set.
+ */
 export const checkIfEnvironmentVariableExists = (varName: string) => {
   if (process.env[varName]) {
     logger.info(`Environment variable ${colors.bold(varName)} is present (${colors.green('SUCCESS')})`)
@@ -160,6 +180,10 @@ export const checkIfEnvironmentVariableExists = (varName: string) => {
   return false
 }
 
+/**
+ * @param domain - Domain name to check.
+ * @returns A promise for whether the domain can be reached.
+ */
 export const checkIfDomainReachable = async (domain: string) => {
   try {
     await fetch(domain, { signal: AbortSignal.timeout(5000) })
@@ -174,6 +198,10 @@ export const checkIfDomainReachable = async (domain: string) => {
   }
 }
 
+/**
+ * @param port - Port number or numeric port string to check.
+ * @returns A promise for whether the process can listen on the given port.
+ */
 export const checkIfPortIsAvailable = async (port: number | string) => {
   const portNumber = parseInt(port.toString())
   const isOpen = await new Promise<boolean>((resolve) => {
@@ -196,6 +224,10 @@ export const checkIfPortIsAvailable = async (port: number | string) => {
   return true
 }
 
+/**
+ * @param pathRelativeToProjectRoot - File path relative to the project root.
+ * @returns A promise for whether the file can be accessed.
+ */
 export const checkIfRequiredFileExists = async (pathRelativeToProjectRoot: string) => {
   const fileName = path.basename(pathRelativeToProjectRoot)
 
@@ -208,6 +240,11 @@ export const checkIfRequiredFileExists = async (pathRelativeToProjectRoot: strin
   })
 }
 
+/**
+ * @param directory - Directory to search.
+ * @param pattern - Regular expression to match against entry names.
+ * @returns A promise for whether a directory entry matches the pattern.
+ */
 export const checkIfRequiredFilePatternExists = async (directory: string, pattern: RegExp) => {
   try {
     const files = await readdir(path.resolve(directory))
@@ -224,6 +261,10 @@ export const checkIfRequiredFilePatternExists = async (directory: string, patter
   }
 }
 
+/**
+ * @param url - Candidate endpoint URL.
+ * @returns Whether the parsed URL looks like an Ollama endpoint.
+ */
 export const isOllamaUrl = (url: string): boolean => {
   try {
     const parsed = new URL(url)
@@ -233,6 +274,10 @@ export const isOllamaUrl = (url: string): boolean => {
   }
 }
 
+/**
+ * @param llmApiUrl - Base URL of the model provider API.
+ * @returns A promise for whether the configured language model is available.
+ */
 export const checkIfLlmModelAvailable = async (llmApiUrl: string) => {
   const model = config.get<string>('application.chatBot.model')
   try {

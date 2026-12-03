@@ -6,6 +6,7 @@
 import * as challengeUtils from '../lib/challengeUtils'
 import { type Request, type Response } from 'express'
 
+/** @returns An Express handler that repeats a previously recorded challenge notification. */
 export function repeatNotification () {
   return ({ query }: Request, res: Response) => {
     const challengeName: string = decodeURIComponent(query.challenge as string)

@@ -10,6 +10,7 @@ import { copyFileSync, existsSync, readdirSync } from 'node:fs'
 
 let restorationPromise: Promise<void> | null = null
 
+/** @returns A promise that resolves after any backed-up application files have been restored. */
 const restoreOverwrittenFilesWithOriginals = async () => {
   if (restorationPromise !== null) {
     return await restorationPromise

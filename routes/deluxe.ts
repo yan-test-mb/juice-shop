@@ -13,6 +13,7 @@ import { UserModel } from '../models/user'
 import { CardModel } from '../models/card'
 import * as utils from '../lib/utils'
 
+/** @returns An Express handler that processes a Deluxe membership purchase. */
 export function upgradeToDeluxe () {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -57,6 +58,7 @@ export function upgradeToDeluxe () {
   }
 }
 
+/** @returns An Express handler that reports the current user's Deluxe membership status. */
 export function deluxeMembershipStatus () {
   return (req: Request, res: Response, next: NextFunction) => {
     if (security.isCustomer(req)) {

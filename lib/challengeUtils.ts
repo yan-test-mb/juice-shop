@@ -20,12 +20,25 @@ const globalWithSocketIO = global as typeof globalThis & {
   io: Server
 }
 
+/**
+ * @param challenge - Challenge to mark solved.
+ * @param criteria - Predicate that determines whether the solve condition is met.
+ * @param isRestore - Whether previously saved progress is being restored.
+ * @param isCheating - Whether to flag the solve as cheating.
+ * @returns Nothing; triggers the solve when the challenge is unsolved and the predicate passes.
+ */
 export const solveIf = function (challenge: any, criteria: () => any, isRestore: boolean = false, isCheating = false) {
   if (notSolved(challenge) && criteria()) {
     solve(challenge, isRestore, isCheating)
   }
 }
 
+/**
+ * @param challenge - Challenge to mark solved.
+ * @param isRestore - Whether previously saved progress is being restored.
+ * @param isCheating - Whether to flag the solve as cheating.
+ * @returns A promise that resolves after saving the solve and recording applicable notifications and scoring.
+ */
 export const solve = async function (challenge: ChallengeModel, isRestore = false, isCheating = false) {
   challenge.solved = true
   const solvedChallenge = await challenge.save()
@@ -44,6 +57,11 @@ export const solve = async function (challenge: ChallengeModel, isRestore = fals
   }
 }
 
+/**
+ * @param challenge - Solved challenge to announce.
+ * @param isRestore - Whether the notification comes from restored progress.
+ * @returns Nothing; queues the solve notification and emits it when applicable.
+ */
 export const sendNotification = function (challenge: ChallengeModel, isRestore: boolean) {
   if (notSolved(challenge)) {
     return
@@ -76,6 +94,10 @@ export const sendNotification = function (challenge: ChallengeModel, isRestore: 
   }
 }
 
+/**
+ * @param challenge - Challenge key and current coding-challenge status.
+ * @returns Nothing; emits a notification when a client is connected and a phase is solved.
+ */
 export const sendCodingChallengeNotification = function (challenge: { key: string, codingChallengeStatus: 0 | 1 | 2 }) {
   if (challenge.codingChallengeStatus > 0) {
     const notification = {
@@ -88,8 +110,16 @@ export const sendCodingChallengeNotification = function (challenge: { key: strin
   }
 }
 
+/**
+ * @param challenge - Challenge to inspect.
+ * @returns Whether the challenge exists and is not solved.
+ */
 export const notSolved = (challenge: ChallengeModel) => challenge && !challenge.solved
 
+/**
+ * @param challengeName - Exact challenge name to look up.
+ * @returns The matching challenge, or undefined if its name is not registered.
+ */
 export const findChallengeByName = (challengeName: string) => {
   for (const challenge of Object.values(challenges)) {
     if (challenge.name === challengeName) {
@@ -99,6 +129,10 @@ export const findChallengeByName = (challengeName: string) => {
   logger.warn('Missing challenge with name: ' + challengeName)
 }
 
+/**
+ * @param challengeId - Numeric challenge ID to look up.
+ * @returns The matching challenge, or undefined if its ID is not registered.
+ */
 export const findChallengeById = (challengeId: number) => {
   for (const challenge of Object.values(challenges)) {
     if (challenge.id === challengeId) {
@@ -108,6 +142,11 @@ export const findChallengeById = (challengeId: number) => {
   logger.warn('Missing challenge with id: ' + challengeId)
 }
 
+/**
+ * @param key - Stable key of the coding challenge.
+ * @param isRestore - Whether previously saved progress is being restored.
+ * @returns A promise that resolves after recording Find It completion without downgrading a Fix It solve.
+ */
 export const solveFindIt = async function (key: ChallengeKey, isRestore: boolean = false) {
   const solvedChallenge = challenges[key]
   await ChallengeModel.update({ codingChallengeStatus: 1 }, { where: { key, codingChallengeStatus: { [Op.lt]: 2 } } })
@@ -120,6 +159,11 @@ export const solveFindIt = async function (key: ChallengeKey, isRestore: boolean
   }
 }
 
+/**
+ * @param key - Stable key of the coding challenge.
+ * @param isRestore - Whether previously saved progress is being restored.
+ * @returns A promise that resolves after recording Fix It completion.
+ */
 export const solveFixIt = async function (key: ChallengeKey, isRestore: boolean = false) {
   const solvedChallenge = challenges[key]
   await ChallengeModel.update({ codingChallengeStatus: 2 }, { where: { key } })

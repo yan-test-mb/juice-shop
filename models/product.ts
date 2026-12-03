@@ -39,6 +39,10 @@ InferCreationAttributes<Product>
   declare BasketItem?: CreationOptional<BasketItemModel> // Note this is optional since it's only populated when explicitly requested in code
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for products.
+ */
 const ProductModelInit = (sequelize: Sequelize) => {
   Product.init(
     {

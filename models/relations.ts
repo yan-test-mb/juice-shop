@@ -22,6 +22,10 @@ import { UserModel } from './user'
 import { WalletModel } from './wallet'
 import { makeKeyNonUpdatable } from '../lib/noUpdate'
 
+/**
+ * @param _sequelize - Sequelize instance passed by model initialization; not used directly.
+ * @returns Nothing; registers associations on the already initialized models.
+ */
 const relationsInit = (_sequelize: Sequelize) => {
   AddressModel.belongsTo(UserModel, {
     constraints: true,

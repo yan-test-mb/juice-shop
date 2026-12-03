@@ -28,6 +28,10 @@ const findDependencyErrors = async (packageDir: string) => {
   return errors
 }
 
+/**
+ * @param options - Options identifying the package directory; defaults to the current directory.
+ * @returns A promise for whether the installed dependencies satisfy the package manifest.
+ */
 const validateDependencies = async ({ packageDir = '.' } = {}) => {
   let errors: string[]
   try {

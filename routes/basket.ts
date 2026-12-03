@@ -12,6 +12,7 @@ import * as utils from '../lib/utils'
 import * as security from '../lib/insecurity'
 import { challenges } from '../data/datacache'
 
+/** @returns An Express handler that fetches the basket identified in the request with its items. */
 export function retrieveBasket () {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {

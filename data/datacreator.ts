@@ -39,6 +39,7 @@ import { variableDependencies, domainDependencies, preconditionResults } from '.
 
 const entities = new Entities()
 
+/** @returns A promise that resolves after the seed data and filesystem are prepared. */
 export default async () => {
   const creators = [
     createSecurityQuestions,

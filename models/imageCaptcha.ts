@@ -23,6 +23,10 @@ InferCreationAttributes<ImageCaptcha>
   declare createdAt: CreationOptional<Date>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for image CAPTCHA records.
+ */
 const ImageCaptchaModelInit = (sequelize: Sequelize) => {
   ImageCaptcha.init(
     {

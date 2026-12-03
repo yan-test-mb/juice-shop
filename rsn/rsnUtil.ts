@@ -29,26 +29,40 @@ interface ChallengeDiff {
   lines: DiffLine[]
 }
 
+/** @returns The codefix variant filenames, excluding their metadata and editor configuration. */
 function readFiles () {
   const files = fs.readdirSync(fixesPath)
   const keys = files.filter((file: string) => !file.endsWith('.info.yml') && !file.endsWith('.editorconfig'))
   return keys
 }
 
+/**
+ * @param json - Diff baseline keyed by codefix variant filename.
+ * @returns Nothing; serializes the supplied baseline to the RSN cache.
+ */
 function writeToFile (json: CacheData) {
   fs.writeFileSync(cacheFile, JSON.stringify(json, null, '\t'))
 }
 
+/** @returns The parsed RSN baseline keyed by codefix variant filename. */
 function getDataFromFile () {
   const data = fs.readFileSync(cacheFile).toString()
   return JSON.parse(data)
 }
 
+/**
+ * @param text - Text to normalize for the diff.
+ * @returns The text with carriage returns removed so line endings compare consistently.
+ */
 function filterString (text: string) {
   text = text.replace(/\r/g, '')
   return text
 }
 
+/**
+ * @param keys - Codefix variant filenames to compare against their challenge snippets.
+ * @returns A promise for the recorded added and removed line positions for each variant.
+ */
 const computeDiffs = async (keys: string[]) => {
   const data: CacheData = keys.reduce<CacheData>((prev, curr) => {
     return {
@@ -105,6 +119,11 @@ const computeDiffs = async (keys: string[]) => {
   return data
 }
 
+/**
+ * @param current - Freshly computed variant differences.
+ * @param cached - Previously recorded variant differences.
+ * @returns The filenames whose diff positions differ from the baseline or have no baseline.
+ */
 function findChangedFiles (current: CacheData, cached: CacheData): string[] {
   const changed: string[] = []
   for (const key in current) {
@@ -128,6 +147,10 @@ function findChangedFiles (current: CacheData, cached: CacheData): string[] {
   return changed
 }
 
+/**
+ * @param challengeName - Stable key of the coding challenge.
+ * @returns The parsed challenge metadata, or null if its metadata file is absent.
+ */
 function loadChallengeInfo (challengeName: string): ChallengeInfo | null {
   const infoPath = `${fixesPath}/${challengeName}.info.yml`
   if (!fs.existsSync(infoPath)) return null
@@ -135,6 +158,11 @@ function loadChallengeInfo (challengeName: string): ChallengeInfo | null {
   return yaml.load(content) as ChallengeInfo
 }
 
+/**
+ * @param file - Codefix filename containing the variant number.
+ * @param info - Metadata for the challenge, when available.
+ * @returns The explanation for the variant, or null if it cannot be found.
+ */
 function getFixExplanation (file: string, info: ChallengeInfo | null): string | null {
   if (!info) return null
   const match = file.match(/_(\d+)/)
@@ -144,6 +172,10 @@ function getFixExplanation (file: string, info: ChallengeInfo | null): string | 
   return fix?.explanation ?? null
 }
 
+/**
+ * @param file - Codefix variant filename to compare.
+ * @returns A promise for the annotated diff, or null when no source snippet exists.
+ */
 async function computeChallengeDiff (file: string): Promise<ChallengeDiff | null> {
   const challengeName = file.split('_')[0]
   const info = loadChallengeInfo(challengeName)

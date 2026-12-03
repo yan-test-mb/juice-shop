@@ -13,6 +13,11 @@ interface ExtendedModel extends Model {
   _previousDataValues: Record<string, null>
 }
 
+/**
+ * @param model - Sequelize model that owns the column.
+ * @param column - Column to remove from updates.
+ * @returns Nothing; installs an update hook on the model.
+ */
 export const makeKeyNonUpdatable = (model: ModelStatic<Model>, column: string) => {
   model.addHook('beforeValidate', (instance: ExtendedModel, options: ExtendedValidationOptions) => {
     if (!options.validate) return

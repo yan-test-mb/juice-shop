@@ -7,6 +7,7 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { MemoryModel } from '../models/memory'
 import { UserModel } from '../models/user'
 
+/** @returns An Express handler that records a photo-wall memory. */
 export function addMemory () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const record = {
@@ -19,6 +20,7 @@ export function addMemory () {
   }
 }
 
+/** @returns An Express handler that lists visible photo-wall memories. */
 export function getMemories () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const memories = await MemoryModel.findAll({ include: [UserModel] })

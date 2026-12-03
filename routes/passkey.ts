@@ -70,6 +70,9 @@ async function issuePasskeySession (user: UserModel, res: Response) {
 
 /**
  * Start registering a new passkey for the logged-in user.
+ * @param req - Request identifying the signed-in user.
+ * @param res - Response used to send registration options or an error.
+ * @returns A promise that resolves after sending passkey registration options or an error.
  */
 export async function registerOptions (req: Request, res: Response) {
   const data = security.authenticatedUsers.from(req)
@@ -154,6 +157,9 @@ export async function registerVerify (req: Request, res: Response) {
 
 /**
  * Start a passkey sign-in, either usernameless (discoverable credentials) or username-first.
+ * @param req - Request for passkey sign-in options.
+ * @param res - Response used to send authentication options or an error.
+ * @returns A promise that resolves after sending passkey authentication options.
  */
 export async function loginOptions (req: Request, res: Response) {
   const { email } = req.body
@@ -237,6 +243,9 @@ async function solvePasskeyHijack (user: UserModel, passkey: PasskeyModel, verif
 
 /**
  * List the logged-in user's passkeys (for the Manage Passkeys page).
+ * @param req - Request identifying the signed-in user.
+ * @param res - Response used to send passkey metadata or an error.
+ * @returns A promise that resolves after sending the signed-in user's passkey list.
  */
 export async function listCredentials (req: Request, res: Response) {
   const data = security.authenticatedUsers.from(req)
@@ -258,6 +267,9 @@ export async function listCredentials (req: Request, res: Response) {
 
 /**
  * Remove one of the logged-in user's passkeys.
+ * @param req - Request identifying the signed-in user and the credential to remove.
+ * @param res - Response used to report removal or an error.
+ * @returns A promise that resolves after sending the passkey removal result.
  */
 export async function deleteCredential (req: Request, res: Response) {
   const data = security.authenticatedUsers.from(req)
@@ -272,6 +284,9 @@ export async function deleteCredential (req: Request, res: Response) {
 /**
  * Passkey Endpoints well-known URL (https://w3c.github.io/webappsec-passkey-endpoints/) so password
  * managers can deep-link users to passkey enrollment and management.
+ * @param req - Express request for passkey endpoint discovery.
+ * @param res - Response used to send the endpoint URLs.
+ * @returns Nothing; sends the configured passkey endpoint URLs.
  */
 export function passkeyEndpoints (req: Request, res: Response) {
   const url = `${relyingParty(req).origin}/#/privacy-security/passkeys`

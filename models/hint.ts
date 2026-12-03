@@ -23,6 +23,10 @@ InferCreationAttributes<Hint>
   declare unlocked: boolean
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for challenge hints.
+ */
 const HintModelInit = (sequelize: Sequelize) => {
   Hint.init(
     {

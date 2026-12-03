@@ -154,6 +154,10 @@ InferCreationAttributes<Challenge>
   declare hasCodingChallenge: boolean
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for challenges.
+ */
 const ChallengeModelInit = (sequelize: Sequelize) => {
   Challenge.init(
     {

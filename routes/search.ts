@@ -15,6 +15,7 @@ class ErrorWithParent extends Error {
   parent: Error | undefined
 }
 
+/** @returns An Express handler that searches the product catalog using the request's query. */
 // vuln-code-snippet start unionSqlInjectionChallenge dbSchemaChallenge
 export function searchProducts () {
   return (req: Request, res: Response, next: NextFunction) => {

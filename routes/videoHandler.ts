@@ -15,6 +15,7 @@ import * as utils from '../lib/utils'
 
 const entities = new Entities()
 
+/** @returns An Express handler that streams the promotion video, honoring a requested byte range. */
 export const getVideo = () => {
   return (req: Request, res: Response) => {
     const path = videoPath()
@@ -47,6 +48,7 @@ export const getVideo = () => {
   }
 }
 
+/** @returns An Express handler that serves the promotion video page with its subtitles. */
 export const promotionVideo = () => {
   return (req: Request, res: Response) => {
     fs.readFile('views/promotionVideo.pug', async function (err, buf) {

@@ -6,6 +6,7 @@
 import { type Request, type Response, type NextFunction } from 'express'
 import { CaptchaModel } from '../models/captcha'
 
+/** @returns An Express handler that creates and returns a CAPTCHA challenge. */
 export function captchas () {
   return async (req: Request, res: Response) => {
     const captchaId = req.app.locals.captchaId++
@@ -32,6 +33,7 @@ export function captchas () {
   }
 }
 
+/** @returns Express middleware that checks the submitted CAPTCHA answer. */
 export const verifyCaptcha = () => async (req: Request, res: Response, next: NextFunction) => {
   try {
     const captcha = await CaptchaModel.findOne({ where: { captchaId: req.body.captchaId } })

@@ -13,6 +13,7 @@ const hashidsAlphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ123
 const hashidRegexp = /^[a-zA-Z0-9]+$/
 const invalidContinueCode = 'Invalid continue code.'
 
+/** @returns An Express handler that restores challenge progress from the submitted continue code. */
 export function restoreProgress () {
   return ({ params }: Request, res: Response) => {
     const hashids = new Hashids('this is my salt', 60, hashidsAlphabet)
@@ -37,6 +38,7 @@ export function restoreProgress () {
   }
 }
 
+/** @returns An Express handler that restores Find It progress from the submitted continue code. */
 export function restoreProgressFindIt () {
   return async ({ params }: Request, res: Response) => {
     const hashids = new Hashids('this is the salt for findIt challenges', 60, hashidsAlphabet)
@@ -58,6 +60,7 @@ export function restoreProgressFindIt () {
   }
 }
 
+/** @returns An Express handler that restores Fix It progress from the submitted continue code. */
 export function restoreProgressFixIt () {
   const hashids = new Hashids('yet another salt for the fixIt challenges', 60, hashidsAlphabet)
   return async ({ params }: Request, res: Response) => {

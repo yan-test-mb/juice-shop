@@ -34,4 +34,5 @@ async function retrieveUserList (req: Request, res: Response, next: NextFunction
   }
 }
 
+/** @returns An Express handler that returns the known authenticated users. */
 export default () => retrieveUserList

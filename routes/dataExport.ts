@@ -12,6 +12,7 @@ import { challenges } from '../data/datacache'
 import * as security from '../lib/insecurity'
 import * as db from '../data/mongodb'
 
+/** @returns An Express handler that builds and returns the signed-in user's data export. */
 export function dataExport () {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {

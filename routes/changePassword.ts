@@ -9,6 +9,7 @@ import { challenges } from '../data/datacache'
 import { UserModel } from '../models/user'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that processes a request to change the signed-in user's password. */
 export function changePassword () {
   return async ({ query, headers, connection }: Request, res: Response, next: NextFunction) => {
     const currentPassword = query.current as string

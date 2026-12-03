@@ -30,6 +30,10 @@ import { Sequelize, Transaction } from 'sequelize'
 
 let sequelize = createSequelize()
 
+/**
+ * @param options - Options controlling whether the database is kept in memory.
+ * @returns A SQLite-backed Sequelize instance using the requested storage mode.
+ */
 function createSequelize (options?: { inMemory?: boolean }) {
   return new Sequelize('database', 'username', 'password', {
     dialect: 'sqlite',
@@ -44,6 +48,10 @@ function createSequelize (options?: { inMemory?: boolean }) {
   })
 }
 
+/**
+ * @param seq - Sequelize instance to register the models with.
+ * @returns Nothing; initializes the application models and their associations.
+ */
 function initModels (seq: Sequelize) {
   AddressModelInit(seq)
   PasskeyModelInit(seq)
@@ -70,6 +78,10 @@ function initModels (seq: Sequelize) {
   relationsInit(seq)
 }
 
+/**
+ * @param seq - Sequelize instance to expose to consumers.
+ * @returns Nothing; replaces the shared Sequelize instance.
+ */
 function setSequelize (seq: Sequelize) {
   sequelize = seq
 }

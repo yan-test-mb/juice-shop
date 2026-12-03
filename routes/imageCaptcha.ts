@@ -9,6 +9,7 @@ import { Op } from 'sequelize'
 import { ImageCaptchaModel } from '../models/imageCaptcha'
 import * as security from '../lib/insecurity'
 
+/** @returns An Express handler that issues an image CAPTCHA and its identifier. */
 export function imageCaptchas () {
   return async (req: Request, res: Response) => {
     try {
@@ -35,6 +36,7 @@ export function imageCaptchas () {
   }
 }
 
+/** @returns Express middleware that checks the submitted image CAPTCHA answer. */
 export const verifyImageCaptcha = () => async (req: Request, res: Response, next: NextFunction) => {
   try {
     const user = security.authenticatedUsers.from(req)

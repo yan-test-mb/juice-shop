@@ -10,34 +10,59 @@ const solves: Record<string, { 'find it': boolean, 'fix it': boolean, attempts: 
 
 type Phase = 'find it' | 'fix it'
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @param verdict - Whether the submitted answer was correct.
+ * @returns Nothing; records the Find It attempt.
+ */
 export const storeFindItVerdict = (challengeKey: ChallengeKey, verdict: boolean) => {
   storeVerdict(challengeKey, 'find it', verdict)
 }
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @param verdict - Whether the submitted answer was correct.
+ * @returns Nothing; records the Fix It attempt.
+ */
 export const storeFixItVerdict = (challengeKey: ChallengeKey, verdict: boolean) => {
   storeVerdict(challengeKey, 'fix it', verdict)
 }
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @returns The recorded Find It accuracy for the challenge.
+ */
 export const calculateFindItAccuracy = (challengeKey: ChallengeKey) => {
   return calculateAccuracy(challengeKey, 'find it')
 }
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @returns The recorded Fix It accuracy for the challenge.
+ */
 export const calculateFixItAccuracy = (challengeKey: ChallengeKey) => {
   return calculateAccuracy(challengeKey, 'fix it')
 }
 
+/** @returns The overall accuracy across recorded Find It attempts. */
 export const totalFindItAccuracy = () => {
   return totalAccuracy('find it')
 }
 
+/** @returns The overall accuracy across recorded Fix It attempts. */
 export const totalFixItAccuracy = () => {
   return totalAccuracy('fix it')
 }
 
+/**
+ * @param challengeKey - Stable key of the coding challenge.
+ * @returns The number of recorded Find It attempts, or zero if none exist.
+ */
 export const getFindItAttempts = (challengeKey: ChallengeKey) => {
   return solves[challengeKey] ? solves[challengeKey].attempts['find it'] : 0
 }
 
+/** @returns Nothing; clears the recorded coding-challenge attempts. */
 export const reset = () => {
   Object.keys(solves).forEach(key => delete solves[key])
 }

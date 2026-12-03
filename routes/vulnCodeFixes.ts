@@ -18,6 +18,10 @@ type cache = Record<string, codeFix>
 
 const CodeFixes: cache = {}
 
+/**
+ * @param key - Stable key of the coding challenge.
+ * @returns The cached or loaded proposed fixes and the index of the correct variant.
+ */
 export const readFixes = (key: string) => {
   if (CodeFixes[key]) {
     return CodeFixes[key]
@@ -55,6 +59,7 @@ interface VerdictRequestBody {
   selectedFix: number
 }
 
+/** @returns An Express handler that sends the fix choices for the requested coding challenge. */
 export const serveCodeFixes = () => (req: Request<FixesRequestParams, Record<string, unknown>, Record<string, unknown>>, res: Response, next: NextFunction) => {
   const key = req.params.key
   const fixData = readFixes(key)
@@ -69,6 +74,7 @@ export const serveCodeFixes = () => (req: Request<FixesRequestParams, Record<str
   })
 }
 
+/** @returns An Express handler that evaluates a Fix It submission and sends its verdict. */
 export const checkCorrectFix = () => async (req: Request<Record<string, unknown>, Record<string, unknown>, VerdictRequestBody>, res: Response, next: NextFunction) => {
   const key = req.body.key
   const selectedFix = req.body.selectedFix

@@ -30,6 +30,7 @@ function hasDockerMountInfo () {
   }
 }
 
+/** @returns Whether the current process appears to be running inside Docker. */
 export default function isDocker () {
   isDockerCached ??= hasDockerEnv() || hasDockerCGroup() || hasDockerMountInfo()
   return isDockerCached

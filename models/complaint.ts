@@ -22,6 +22,10 @@ InferCreationAttributes<Complaint>
   declare file: CreationOptional<string>
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for customer complaints.
+ */
 const ComplaintModelInit = (sequelize: Sequelize) => {
   Complaint.init(
     {

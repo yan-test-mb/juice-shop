@@ -9,6 +9,7 @@ import { ChallengeModel } from '../models/challenge'
 import { challenges } from '../data/datacache'
 import { Op } from 'sequelize'
 
+/** @returns An Express handler that returns a code for the current challenge progress. */
 export function continueCode () {
   const hashids = new Hashids('this is my salt', 60, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890')
   return (req: Request, res: Response) => {
@@ -21,6 +22,7 @@ export function continueCode () {
   }
 }
 
+/** @returns An Express handler that returns a code for current Find It progress. */
 export function continueCodeFindIt () {
   const hashids = new Hashids('this is the salt for findIt challenges', 60, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890')
   return async (req: Request, res: Response) => {
@@ -34,6 +36,7 @@ export function continueCodeFindIt () {
   }
 }
 
+/** @returns An Express handler that returns a code for current Fix It progress. */
 export function continueCodeFixIt () {
   const hashids = new Hashids('yet another salt for the fixIt challenges', 60, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890')
   return async (req: Request, res: Response) => {

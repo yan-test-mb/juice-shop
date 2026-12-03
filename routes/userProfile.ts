@@ -21,6 +21,7 @@ function favicon () {
   return utils.extractFilename(config.get('application.favicon'))
 }
 
+/** @returns An Express handler that renders the signed-in user's profile page. */
 export function getUserProfile () {
   return async (req: Request, res: Response, next: NextFunction) => {
     let template: string

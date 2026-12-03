@@ -24,6 +24,10 @@ InferCreationAttributes<Recycle>
   declare date: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for recycling requests.
+ */
 const RecycleModelInit = (sequelize: Sequelize) => {
   Recycle.init(
     {

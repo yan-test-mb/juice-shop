@@ -23,6 +23,10 @@ InferCreationAttributes<SecurityAnswer>
   declare answer: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for security answers.
+ */
 const SecurityAnswerModelInit = (sequelize: Sequelize) => {
   SecurityAnswer.init(
     {

@@ -24,6 +24,10 @@ InferCreationAttributes<Delivery>
   declare icon: string
 }
 
+/**
+ * @param sequelize - Sequelize instance to register the model with.
+ * @returns Nothing; initializes the model for delivery methods.
+ */
 const DeliveryModelInit = (sequelize: Sequelize) => {
   Delivery.init(
     {
