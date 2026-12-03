@@ -42,7 +42,7 @@ describe('ComplaintService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.save({ foo: 'bar' }).subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.save({ foo: 'bar' }).subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Complaints/')
         req.flush(null, { status: 400, statusText: 'Bad Request' })
         expect(capturedError).toBeTruthy()

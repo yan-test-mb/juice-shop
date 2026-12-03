@@ -36,7 +36,7 @@ describe('VulnLinesService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.check('key', [3, 4]).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.check('key', [3, 4]).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/snippets/verdict')
         req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
         expect(capturedError.status).toBe(400)

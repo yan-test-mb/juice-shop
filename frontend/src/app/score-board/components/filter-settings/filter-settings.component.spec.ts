@@ -291,10 +291,10 @@ describe('FilterSettingsComponent', () => {
         fixture.detectChanges()
 
         const tooltips = fixture.debugElement.queryAll(By.directive(MatTooltip))
-        const messages = tooltips.map((t) => t.injector.get(MatTooltip).message)
+        const messages = tooltips.map((tooltip) => tooltip.injector.get(MatTooltip).message)
         expect(messages).toContain('Danger Zone Description')
 
-        const optionTooltip = tooltips.find((t) => t.injector.get(MatTooltip).message === 'Danger Zone Description')
+        const optionTooltip = tooltips.find((tooltip) => tooltip.injector.get(MatTooltip).message === 'Danger Zone Description')
         expect(optionTooltip).toBeTruthy()
         expect(optionTooltip!.injector.get(MatTooltip).showDelay).toBe(500)
 

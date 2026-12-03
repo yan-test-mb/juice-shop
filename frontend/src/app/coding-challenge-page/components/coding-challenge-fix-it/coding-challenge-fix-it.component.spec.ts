@@ -169,7 +169,7 @@ describe('CodingChallengeFixItComponent', () => {
 
     it('should preserve all fix indices after shuffle', () => {
         component.shuffle()
-        const indices = component.randomFixes.map(f => f.index).sort()
+        const indices = component.randomFixes.map(fix => fix.index).sort()
         expect(indices).toEqual([0, 1, 2])
     })
 

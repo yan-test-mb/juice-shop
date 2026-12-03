@@ -113,7 +113,7 @@ describe('ContactComponent', () => {
 
     it('feedback should not be more than 160 characters', () => {
         let str = ''
-        for (let i = 0; i < 161; ++i) {
+        for (let characterIndex = 0; characterIndex < 161; ++characterIndex) {
             str += 'a'
         }
         component.feedbackControl.setValue(str)

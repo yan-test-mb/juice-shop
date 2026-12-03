@@ -57,7 +57,7 @@ describe('SecurityQuestionService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.findBy('e@x.ample').subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.findBy('e@x.ample').subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/user/security-question?email=e@x.ample')
         req.error(new ErrorEvent('Request failed'), { status: 404, statusText: 'Not Found' })
         expect(capturedError.status).toBe(404)

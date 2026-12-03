@@ -19,7 +19,7 @@ export async function isChallengeSolved (challengeName: string): Promise<boolean
     const res = await fetch('/api/Challenges/')
     const json = await res.json()
     const challenges: { name: string, solved: boolean }[] = json.data || []
-    return challenges.some(c => c.name === challengeName && c.solved)
+    return challenges.some(challenge => challenge.name === challengeName && challenge.solved)
   } catch {
     return false
   }

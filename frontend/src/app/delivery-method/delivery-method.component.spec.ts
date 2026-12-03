@@ -130,24 +130,24 @@ describe('DeliveryMethodComponent', () => {
         const renderWith = (methods: any[], address: any = null) => {
             deliveryService.get.mockReturnValue(of(methods))
             addressService.getById.mockReturnValue(address ? of(address) : of([]))
-            const f = TestBed.createComponent(DeliveryMethodComponent)
-            f.detectChanges()
-            return f
+            const renderedFixture = TestBed.createComponent(DeliveryMethodComponent)
+            renderedFixture.detectChanges()
+            return renderedFixture
         }
 
         it('should not render the delivery address section when there is no address', () => {
             addressService.getById.mockReturnValue(of(null))
-            const f = TestBed.createComponent(DeliveryMethodComponent)
-            f.detectChanges()
-            expect(f.nativeElement.querySelector('.addressCont')).toBeNull()
+            const renderedFixture = TestBed.createComponent(DeliveryMethodComponent)
+            renderedFixture.detectChanges()
+            expect(renderedFixture.nativeElement.querySelector('.addressCont')).toBeNull()
         })
 
         it('should render the delivery address section with all address fields when an address is loaded', () => {
-            const f = renderWith([], {
+            const renderedFixture = renderWith([], {
                 fullName: 'Alice', streetAddress: 'Main 1', city: 'C', state: 'ST', zipCode: 'Z', country: 'CO', mobileNum: '12345'
             })
-            const text = (f.nativeElement as HTMLElement).textContent ?? ''
-            expect(f.nativeElement.querySelector('.addressCont')).toBeTruthy()
+            const text = (renderedFixture.nativeElement as HTMLElement).textContent ?? ''
+            expect(renderedFixture.nativeElement.querySelector('.addressCont')).toBeTruthy()
             expect(text).toContain('Alice')
             expect(text).toContain('Main 1')
             expect(text).toContain('CO')
@@ -155,11 +155,11 @@ describe('DeliveryMethodComponent', () => {
         })
 
         it('should render one delivery row per delivery method with price formatted with two decimals', () => {
-            const f = renderWith([
+            const renderedFixture = renderWith([
                 { id: 1, name: 'Standard', price: 1, eta: 3, icon: 'i1' },
                 { id: 2, name: 'Express', price: 5.5, eta: 1, icon: 'i2' }
             ])
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelectorAll('mat-row').length).toBe(2)
             const text = compiled.textContent ?? ''
             expect(text).toContain('Standard')
@@ -169,24 +169,24 @@ describe('DeliveryMethodComponent', () => {
         })
 
         it('should disable the continue button when no delivery method is selected and enable it after a selection', () => {
-            const f = renderWith([{ id: 1, name: 'Standard', price: 1, eta: 3, icon: 'i1' }])
-            const next = f.nativeElement.querySelector('button.nextButton') as HTMLButtonElement
+            const renderedFixture = renderWith([{ id: 1, name: 'Standard', price: 1, eta: 3, icon: 'i1' }])
+            const next = renderedFixture.nativeElement.querySelector('button.nextButton') as HTMLButtonElement
             expect(next.disabled).toBe(true)
 
-            f.componentInstance.deliveryMethodId = 1
-            f.detectChanges()
-            expect((f.nativeElement.querySelector('button.nextButton') as HTMLButtonElement).disabled).toBe(false)
+            renderedFixture.componentInstance.deliveryMethodId = 1
+            renderedFixture.detectChanges()
+            expect((renderedFixture.nativeElement.querySelector('button.nextButton') as HTMLButtonElement).disabled).toBe(false)
         })
 
         it('should wire the back and continue buttons to their respective component methods', () => {
-            const f = renderWith([{ id: 1, name: 'Standard', price: 1, eta: 3, icon: 'i1' }])
-            f.componentInstance.deliveryMethodId = 1
-            f.detectChanges()
-            const backSpy = vi.spyOn(f.componentInstance, 'routeToPreviousUrl').mockImplementation(() => { })
-            const chooseSpy = vi.spyOn(f.componentInstance, 'chooseDeliveryMethod').mockImplementation(() => { })
+            const renderedFixture = renderWith([{ id: 1, name: 'Standard', price: 1, eta: 3, icon: 'i1' }])
+            renderedFixture.componentInstance.deliveryMethodId = 1
+            renderedFixture.detectChanges()
+            const backSpy = vi.spyOn(renderedFixture.componentInstance, 'routeToPreviousUrl').mockImplementation(() => { })
+            const chooseSpy = vi.spyOn(renderedFixture.componentInstance, 'chooseDeliveryMethod').mockImplementation(() => { })
 
-            ;(f.nativeElement.querySelector('button.btn-return') as HTMLButtonElement).click()
-            ;(f.nativeElement.querySelector('button.nextButton') as HTMLButtonElement).click()
+            ;(renderedFixture.nativeElement.querySelector('button.btn-return') as HTMLButtonElement).click()
+            ;(renderedFixture.nativeElement.querySelector('button.nextButton') as HTMLButtonElement).click()
 
             expect(backSpy).toHaveBeenCalled()
             expect(chooseSpy).toHaveBeenCalled()

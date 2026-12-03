@@ -224,7 +224,7 @@ describe('ForgotPasswordComponent', () => {
     it('should show the mandatory error when an empty form is submitted', async () => {
         fixture.detectChanges()
         await submitForm()
-        const errors = Array.from(fixture.nativeElement.querySelectorAll('mat-error')).map((e: any) => e.textContent.trim())
+        const errors = Array.from(fixture.nativeElement.querySelectorAll('mat-error')).map((element: any) => element.textContent.trim())
         expect(errors).toEqual(['MANDATORY_EMAIL'])
     })
 

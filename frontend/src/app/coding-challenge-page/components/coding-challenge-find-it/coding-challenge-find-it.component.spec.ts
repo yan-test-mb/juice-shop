@@ -131,7 +131,7 @@ describe('CodingChallengeFindItComponent', () => {
         })
 
         it('should not go past the last line with ArrowDown', () => {
-            for (let i = 0; i < 10; i++) {
+            for (let characterIndex = 0; characterIndex < 10; characterIndex++) {
                 pressKey('ArrowDown')
             }
             expect(component.focusedLine).toBe(5)

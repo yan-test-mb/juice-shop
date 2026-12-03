@@ -193,7 +193,7 @@ describe('AddressCreateComponent', () => {
 
     it('pin code should not be more than 8 characters', () => {
         let str = ''
-        for (let i = 0; i < 9; ++i) {
+        for (let characterIndex = 0; characterIndex < 9; ++characterIndex) {
             str += 'a'
         }
         setModel({ zipCode: str })
@@ -205,7 +205,7 @@ describe('AddressCreateComponent', () => {
 
     it('address should not be more than 160 characters', () => {
         let str = ''
-        for (let i = 0; i < 161; ++i) {
+        for (let characterIndex = 0; characterIndex < 161; ++characterIndex) {
             str += 'a'
         }
         setModel({ streetAddress: str })

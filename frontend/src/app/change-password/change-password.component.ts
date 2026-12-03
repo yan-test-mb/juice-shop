@@ -57,16 +57,16 @@ export class ChangePasswordComponent {
   public readonly error = signal<string | undefined>(undefined)
   public readonly confirmation = signal<string | undefined>(undefined)
 
-  public readonly changePasswordForm = form(this.changePasswordModel, (s) => {
-    required(s.currentPassword)
-    required(s.newPassword)
-    minLength(s.newPassword, 5)
-    maxLength(s.newPassword, 40)
-    required(s.repeatNewPassword)
-    minLength(s.repeatNewPassword, 5)
-    maxLength(s.repeatNewPassword, 40)
-    validate(s.repeatNewPassword, ({ value, valueOf }) => {
-      if (value() !== valueOf(s.newPassword)) {
+  public readonly changePasswordForm = form(this.changePasswordModel, (fields) => {
+    required(fields.currentPassword)
+    required(fields.newPassword)
+    minLength(fields.newPassword, 5)
+    maxLength(fields.newPassword, 40)
+    required(fields.repeatNewPassword)
+    minLength(fields.repeatNewPassword, 5)
+    maxLength(fields.repeatNewPassword, 40)
+    validate(fields.repeatNewPassword, ({ value, valueOf }) => {
+      if (value() !== valueOf(fields.newPassword)) {
         return { kind: 'notSame' }
       }
       return undefined

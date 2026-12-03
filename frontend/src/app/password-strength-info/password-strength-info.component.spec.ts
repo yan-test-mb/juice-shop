@@ -86,7 +86,7 @@ describe('PasswordStrengthInfoComponent', () => {
                 containAtLeastMinChars: true
             }))
             const icons = (fixture.nativeElement as HTMLElement).querySelectorAll('mat-icon')
-            const colors = Array.from(icons).map(i => i.getAttribute('color'))
+            const colors = Array.from(icons).map(icon => icon.getAttribute('color'))
             expect(colors).toEqual(['primary', 'error', 'primary', 'error', 'primary'])
         })
 

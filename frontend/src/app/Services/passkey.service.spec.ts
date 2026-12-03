@@ -110,7 +110,7 @@ describe('PasskeyService', () => {
 
     it('should pass on errors when verifying a login assertion', () => {
         let capturedError: any
-        service.loginVerify({ id: 'cred' } as any, 'authToken').subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.loginVerify({ id: 'cred' } as any, 'authToken').subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
 
         const req = httpMock.expectOne('http://localhost:3000/rest/passkey/login-verify')
         req.error(new ErrorEvent('Unauthorized'), { status: 401, statusText: 'Unauthorized' })
@@ -128,7 +128,7 @@ describe('PasskeyService', () => {
 
     it('should pass on errors when listing credentials', () => {
         let capturedError: any
-        service.listCredentials().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.listCredentials().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
 
         const req = httpMock.expectOne('http://localhost:3000/rest/passkey/credentials')
         req.error(new ErrorEvent('Unauthorized'), { status: 401, statusText: 'Unauthorized' })

@@ -155,7 +155,7 @@ describe('ChangePasswordComponent', () => {
         const changeButton: HTMLButtonElement = fixture.nativeElement.querySelector('#changeButton')
         expect(changeButton.disabled).toBe(true)
         await submitForm()
-        const errors = Array.from(fixture.nativeElement.querySelectorAll('mat-error')).map((e: any) => e.textContent.trim())
+        const errors = Array.from(fixture.nativeElement.querySelectorAll('mat-error')).map((element: any) => element.textContent.trim())
         expect(errors).toContain('MANDATORY_CURRENT_PASSWORD')
         expect(errors).toContain('MANDATORY_NEW_PASSWORD')
         expect(errors).toContain('MANDATORY_PASSWORD_REPEAT')
@@ -205,7 +205,7 @@ describe('ChangePasswordComponent', () => {
     it('should count the characters entered into the new password fields', () => {
         setModel({ newPassword: 'foobar', repeatNewPassword: 'foobar' })
         fixture.detectChanges()
-        const hints = Array.from(fixture.nativeElement.querySelectorAll('.mat-mdc-form-field-hint-end')).map((e: any) => e.textContent.trim())
+        const hints = Array.from(fixture.nativeElement.querySelectorAll('.mat-mdc-form-field-hint-end')).map((element: any) => element.textContent.trim())
         expect(hints).toEqual(['6/40', '6/20'])
     })
 

@@ -55,7 +55,7 @@ const lineHighlightField = StateField.define<DecorationSet>({
     }
     return decorations
   },
-  provide: f => EditorView.decorations.from(f)
+  provide: decorationField => EditorView.decorations.from(decorationField)
 })
 
 const focusedLineField = StateField.define<number>({
@@ -87,7 +87,7 @@ const focusHighlightField = StateField.define<DecorationSet>({
     }
     return Decoration.none
   },
-  provide: f => EditorView.decorations.from(f)
+  provide: decorationField => EditorView.decorations.from(decorationField)
 })
 
 const markedLinesField = StateField.define<Set<number>>({
@@ -302,7 +302,7 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
     })
 
     this.markedLines = view.state.field(markedLinesField)
-    this.selectedLines = Array.from(this.markedLines).sort((a, b) => a - b)
+    this.selectedLines = Array.from(this.markedLines).sort((leftFix, rightFix) => leftFix - rightFix)
     this.cdr.markForCheck()
   }
 
@@ -333,8 +333,8 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
       cookieService: this.cookieService,
       solved: this.solved,
       destroyRef: this.destroyRef,
-      setResult: (r) => { this.result = r },
-      setShaking: (s) => { this.shaking = s }
+      setResult: (verdictResult) => { this.result = verdictResult },
+      setShaking: (shaking) => { this.shaking = shaking }
     })
   }
 }

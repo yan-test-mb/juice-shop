@@ -191,8 +191,8 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
 
   private updatePageSizeOptions () {
     this.pageSizeOptions = []
-    for (let i = 1; i <= Math.ceil(this.dataSource.data.length / this.currentPageSize); i++) {
-      this.pageSizeOptions.push(i * this.currentPageSize)
+    for (let pageNumber = 1; pageNumber <= Math.ceil(this.dataSource.data.length / this.currentPageSize); pageNumber++) {
+      this.pageSizeOptions.push(pageNumber * this.currentPageSize)
     }
     this.paginator.pageSizeOptions = this.pageSizeOptions
   }

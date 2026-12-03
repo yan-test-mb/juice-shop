@@ -55,7 +55,7 @@ describe('DataSubjectService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.erase({ foo: 'bar' }).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.erase({ foo: 'bar' }).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/user/erasure-request')
         req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
         expect(capturedError.status).toBe(400)
@@ -67,7 +67,7 @@ describe('DataSubjectService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.dataExport({ id: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.dataExport({ id: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/user/data-export')
         req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
         expect(capturedError.status).toBe(503)

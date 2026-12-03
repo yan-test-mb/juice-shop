@@ -212,15 +212,15 @@ describe('ScoreBoardComponent', () => {
 
     describe('socket payload handling', () => {
         it('should ignore "challenge solved" websocket messages without a payload', (): void => {
-            const before = component.filteredChallenges.map(c => c.solved)
+            const before = component.filteredChallenges.map(challenge => challenge.solved)
             component.onChallengeSolvedWebsocket(undefined)
-            expect(component.filteredChallenges.map(c => c.solved)).toEqual(before)
+            expect(component.filteredChallenges.map(challenge => challenge.solved)).toEqual(before)
         })
 
         it('should ignore "code challenge solved" websocket messages without a payload', (): void => {
-            const before = component.filteredChallenges.map(c => c.codingChallengeStatus)
+            const before = component.filteredChallenges.map(challenge => challenge.codingChallengeStatus)
             component.onCodeChallengeSolvedWebsocket(undefined)
-            expect(component.filteredChallenges.map(c => c.codingChallengeStatus)).toEqual(before)
+            expect(component.filteredChallenges.map(challenge => challenge.codingChallengeStatus)).toEqual(before)
         })
     })
 
@@ -316,7 +316,7 @@ describe('ScoreBoardComponent', () => {
 
     describe('ngOnDestroy', () => {
         it('should unsubscribe data and route subscriptions and detach the registered socket handlers', () => {
-            const spies = (component as any).subscriptions.map((s: any) => vi.spyOn(s, 'unsubscribe'))
+            const spies = (component as any).subscriptions.map((subscription: any) => vi.spyOn(subscription, 'unsubscribe'))
             component.ngOnDestroy()
             spies.forEach((spy: any) => expect(spy).toHaveBeenCalled())
             expect(socket.off).toHaveBeenCalledTimes(2)

@@ -36,7 +36,7 @@ describe('CodeFixesService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.get('testKey').subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.get('testKey').subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/snippets/fixes/testKey')
         req.flush(null, { status: 500, statusText: 'Server Error' })
         expect(capturedError).toBeTruthy()

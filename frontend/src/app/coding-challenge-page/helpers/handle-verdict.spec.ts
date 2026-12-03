@@ -118,8 +118,8 @@ describe('handleVerdict', () => {
                 try {
                     observer.next(null)
                 }
-                catch (e) {
-                    thrownError = e as Error
+                catch (error) {
+                    thrownError = error as Error
                 }
             }
         })

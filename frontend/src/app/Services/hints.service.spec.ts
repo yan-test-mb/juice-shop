@@ -56,7 +56,7 @@ describe('HintService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getAll().subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.getAll().subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Hints/')
         req.flush(null, { status: 500, statusText: 'Server Error' })
         expect(capturedError).toBeTruthy()
@@ -69,7 +69,7 @@ describe('HintService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.put(42, {}).subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.put(42, {}).subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Hints/42')
         req.flush(null, { status: 400, statusText: 'Bad Request' })
         expect(capturedError).toBeTruthy()

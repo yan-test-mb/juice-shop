@@ -91,7 +91,7 @@ describe('KeysService', () => {
 
   it('should handle error in nftUnlocked', () => {
     let capturedError: any
-    service.nftUnlocked().subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.nftUnlocked().subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/rest/web3/nftUnlocked')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)
@@ -99,7 +99,7 @@ describe('KeysService', () => {
 
   it('should handle error in nftMintListen', () => {
     let capturedError: any
-    service.nftMintListen().subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.nftMintListen().subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/rest/web3/nftMintListen')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)
@@ -107,7 +107,7 @@ describe('KeysService', () => {
 
   it('should handle error in checkNftMinted', () => {
     let capturedError: any
-    service.checkNftMinted().subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.checkNftMinted().subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/api/Challenges/?key=nftMintChallenge')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)
@@ -115,7 +115,7 @@ describe('KeysService', () => {
 
   it('should handle error in submitKey', () => {
     let capturedError: any
-    service.submitKey('privateKey').subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.submitKey('privateKey').subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/rest/web3/submitKey')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)
@@ -123,7 +123,7 @@ describe('KeysService', () => {
 
   it('should handle error in verifyNFTWallet', () => {
     let capturedError: any
-    service.verifyNFTWallet('walletAddress').subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.verifyNFTWallet('walletAddress').subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/rest/web3/walletNFTVerify')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)
@@ -131,7 +131,7 @@ describe('KeysService', () => {
 
   it('should handle error in walletAddressSend', () => {
     let capturedError: any
-    service.walletAddressSend('walletAddress').subscribe({ next: () => expect(true).toBe(false), error: (e) => { capturedError = e } })
+    service.walletAddressSend('walletAddress').subscribe({ next: () => expect(true).toBe(false), error: (error) => { capturedError = error } })
     const req = httpMock.expectOne('http://localhost:3000/rest/web3/walletExploitAddress')
     req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
     expect(capturedError.status).toBe(500)

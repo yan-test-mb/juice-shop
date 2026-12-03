@@ -173,65 +173,65 @@ describe('AccountingComponent', () => {
     describe('template rendering', () => {
         const renderWithOrders = (orders: any[]) => {
             orderHistoryService.get.mockReturnValue(of(orders))
-            const f = TestBed.createComponent(OrderHistoryComponent)
-            f.detectChanges()
-            return f
+            const renderedFixture = TestBed.createComponent(OrderHistoryComponent)
+            renderedFixture.detectChanges()
+            return renderedFixture
         }
 
         it('should render the empty state placeholder when there are no orders', () => {
-            const f = renderWithOrders([])
-            const compiled: HTMLElement = f.nativeElement
+            const renderedFixture = renderWithOrders([])
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('.emptyState')).toBeTruthy()
             expect(compiled.querySelector('img.noResult')).toBeTruthy()
             expect(compiled.querySelector('.orders-container')).toBeNull()
         })
 
         it('should render one orders-container with a row per order when orders are present', () => {
-            const f = renderWithOrders([
+            const renderedFixture = renderWithOrders([
                 { orderId: 'o1', totalPrice: 1.2, bonus: 5, products: [], delivered: true },
                 { orderId: 'o2', totalPrice: 3.45, bonus: 7, products: [], delivered: false }
             ])
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('.emptyState')).toBeNull()
             expect(compiled.querySelectorAll('.table-container').length).toBe(2)
         })
 
         it('should format the total price with two decimals and render the order id and bonus', () => {
-            const f = renderWithOrders([
+            const renderedFixture = renderWithOrders([
                 { orderId: 'order-42', totalPrice: 9.5, bonus: 3, products: [], delivered: true }
             ])
-            const text = (f.nativeElement as HTMLElement).textContent ?? ''
+            const text = (renderedFixture.nativeElement as HTMLElement).textContent ?? ''
             expect(text).toContain('#order-42')
             expect(text).toContain('9.50')
             expect(text).toContain('3')
         })
 
         it('should show the delivered confirmation for delivered orders and not the in-transit marker', () => {
-            const f = renderWithOrders([
+            const renderedFixture = renderWithOrders([
                 { orderId: 'd', totalPrice: 1, bonus: 0, products: [], delivered: true }
             ])
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('.confirmation')).toBeTruthy()
             expect(compiled.querySelector('.error')).toBeNull()
         })
 
         it('should show the in-transit marker for non-delivered orders and not the delivered confirmation', () => {
-            const f = renderWithOrders([
+            const renderedFixture = renderWithOrders([
                 { orderId: 'n', totalPrice: 1, bonus: 0, products: [], delivered: false }
             ])
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('.error')).toBeTruthy()
             expect(compiled.querySelector('.confirmation')).toBeNull()
         })
 
         it('should wire the track and print buttons to their respective component methods', () => {
-            const f = renderWithOrders([
+            const renderedFixture = renderWithOrders([
                 { orderId: 'btn', totalPrice: 1, bonus: 0, products: [], delivered: true }
             ])
-            const comp = f.componentInstance
+            const comp = renderedFixture.componentInstance
             const trackSpy = vi.spyOn(comp, 'trackOrder').mockImplementation(() => { })
             const printSpy = vi.spyOn(comp, 'openConfirmationPDF').mockImplementation(() => { })
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             const trackBtn = compiled.querySelector('button[aria-label="Track Your Order"]') as HTMLButtonElement
             const printBtn = compiled.querySelector('button[aria-label="Print order confirmation"]') as HTMLButtonElement
             expect(trackBtn).toBeTruthy()

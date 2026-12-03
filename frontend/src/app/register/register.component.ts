@@ -57,27 +57,27 @@ export class RegisterComponent implements OnInit {
     securityAnswer: ''
   })
 
-  public readonly registerForm = form(this.registerModel, (s) => {
-    required(s.email)
-    email(s.email)
-    required(s.password)
-    minLength(s.password, 5)
-    maxLength(s.password, 40)
-    required(s.repeatPassword)
-    validate(s.repeatPassword, ({ value, valueOf }) => {
-      if (value() && value() !== valueOf(s.password)) {
+  public readonly registerForm = form(this.registerModel, (fields) => {
+    required(fields.email)
+    email(fields.email)
+    required(fields.password)
+    minLength(fields.password, 5)
+    maxLength(fields.password, 40)
+    required(fields.repeatPassword)
+    validate(fields.repeatPassword, ({ value, valueOf }) => {
+      if (value() && value() !== valueOf(fields.password)) {
         return { kind: 'notSame' }
       }
       return undefined
     })
-    required(s.securityQuestion)
-    validate(s.securityQuestion, ({ value }) => {
+    required(fields.securityQuestion)
+    validate(fields.securityQuestion, ({ value }) => {
       if (!value()) {
         return { kind: 'required' }
       }
       return undefined
     })
-    required(s.securityAnswer)
+    required(fields.securityAnswer)
   })
 
   public securityQuestions = signal<SecurityQuestion[]>([])

@@ -300,8 +300,8 @@ describe('SearchResultComponent', () => {
             component.ngAfterViewInit()
             fixture.detectChanges()
 
-            const apple = component.dataSource.data.find(p => p.id === 1)
-            const orange = component.dataSource.data.find(p => p.id === 2)
+            const apple = component.dataSource.data.find(product => product.id === 1)
+            const orange = component.dataSource.data.find(product => product.id === 2)
             expect(apple?.quantity).toBe(10)
             expect(apple?.limitPerUser).toBe(2)
             expect(orange?.quantity).toBeUndefined()

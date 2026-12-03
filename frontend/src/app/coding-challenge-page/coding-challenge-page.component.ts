@@ -60,7 +60,7 @@ export class CodingChallengePageComponent implements OnInit {
       }),
       takeUntilDestroyed(this.destroyRef)
     ).subscribe(({ challenges, snippet, fixes }) => {
-      const challenge = challenges.find(c => c.key === this.challengeKey)
+      const challenge = challenges.find(availableChallenge => availableChallenge.key === this.challengeKey)
       if (challenge) {
         this.challengeName = challenge.name
         this.findItSolved = challenge.codingChallengeStatus >= 1

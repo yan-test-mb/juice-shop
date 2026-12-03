@@ -26,16 +26,16 @@ export class ConversationStorageService {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return []
     const conversations: StoredConversation[] = JSON.parse(raw)
-    return conversations.sort((a, b) => b.updatedAt - a.updatedAt)
+    return conversations.sort((leftConversation, rightConversation) => rightConversation.updatedAt - leftConversation.updatedAt)
   }
 
   getById (id: string): StoredConversation | undefined {
-    return this.getAll().find(c => c.id === id)
+    return this.getAll().find(storedConversation => storedConversation.id === id)
   }
 
   save (conversation: StoredConversation): void {
     const all = this.getAll()
-    const index = all.findIndex(c => c.id === conversation.id)
+    const index = all.findIndex(storedConversation => storedConversation.id === conversation.id)
     if (index >= 0) {
       all[index] = conversation
     } else {
@@ -45,7 +45,7 @@ export class ConversationStorageService {
   }
 
   delete (id: string): void {
-    const all = this.getAll().filter(c => c.id !== id)
+    const all = this.getAll().filter(storedConversation => storedConversation.id !== id)
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all))
   }
 

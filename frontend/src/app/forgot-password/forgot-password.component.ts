@@ -53,18 +53,18 @@ export class ForgotPasswordComponent {
   public readonly timeoutDuration = 1000
   private timeout: ReturnType<typeof setTimeout> | undefined
 
-  public readonly forgotPasswordForm = form(this.forgotPasswordModel, (s) => {
-    required(s.email)
-    email(s.email)
-    disabled(s.securityQuestion, { when: () => !this.securityQuestion() })
-    required(s.securityQuestion)
-    disabled(s.password, { when: () => !this.securityQuestion() })
-    required(s.password)
-    minLength(s.password, 5)
-    disabled(s.repeatPassword, { when: () => !this.securityQuestion() })
-    required(s.repeatPassword)
-    validate(s.repeatPassword, ({ value, valueOf }) => {
-      if (value() && value() !== valueOf(s.password)) {
+  public readonly forgotPasswordForm = form(this.forgotPasswordModel, (fields) => {
+    required(fields.email)
+    email(fields.email)
+    disabled(fields.securityQuestion, { when: () => !this.securityQuestion() })
+    required(fields.securityQuestion)
+    disabled(fields.password, { when: () => !this.securityQuestion() })
+    required(fields.password)
+    minLength(fields.password, 5)
+    disabled(fields.repeatPassword, { when: () => !this.securityQuestion() })
+    required(fields.repeatPassword)
+    validate(fields.repeatPassword, ({ value, valueOf }) => {
+      if (value() && value() !== valueOf(fields.password)) {
         return { kind: 'notSame' }
       }
       return undefined

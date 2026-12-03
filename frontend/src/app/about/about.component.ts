@@ -112,18 +112,18 @@ export class AboutComponent implements OnInit {
         })
       )
       .subscribe((feedbacks) => {
-        for (let i = 0; i < feedbacks.length; i++) {
+        for (let feedbackIndex = 0; feedbackIndex < feedbacks.length; feedbackIndex++) {
 
-          feedbacks[i].comment = `<figcaption><p class="feedback-comment">${
-            feedbacks[i].comment
-          }</p><div class="feedback-stars">(${this.stars[feedbacks[i].rating]})</div></figcaption>`
-          feedbacks[i].comment = this.sanitizer.bypassSecurityTrustHtml(
-            feedbacks[i].comment
+          feedbacks[feedbackIndex].comment = `<figcaption><p class="feedback-comment">${
+            feedbacks[feedbackIndex].comment
+          }</p><div class="feedback-stars">(${this.stars[feedbacks[feedbackIndex].rating]})</div></figcaption>`
+          feedbacks[feedbackIndex].comment = this.sanitizer.bypassSecurityTrustHtml(
+            feedbacks[feedbackIndex].comment
           )
 
           this.galleryRef.addImage({
-            src: this.images[i % this.images.length],
-            args: feedbacks[i].comment
+            src: this.images[feedbackIndex % this.images.length],
+            args: feedbacks[feedbackIndex].comment
           })
         }
       })

@@ -58,10 +58,10 @@ export class LoginComponent implements OnInit {
     rememberMe: false
   })
 
-  public readonly loginForm = form(this.loginModel, (s) => {
-    required(s.email)
-    required(s.password)
-    minLength(s.password, 1)
+  public readonly loginForm = form(this.loginModel, (fields) => {
+    required(fields.email)
+    required(fields.password)
+    minLength(fields.password, 1)
   })
 
   public hide = true
@@ -81,7 +81,7 @@ export class LoginComponent implements OnInit {
       next: (config) => {
         if (config?.application?.googleOauth) {
           this.clientId = config.application.googleOauth.clientId
-          const authorizedRedirect = config.application.googleOauth.authorizedRedirects.find(r => r.uri === this.redirectUri)
+          const authorizedRedirect = config.application.googleOauth.authorizedRedirects.find(redirect => redirect.uri === this.redirectUri)
           if (authorizedRedirect) {
             this.oauthUnavailable = false
             this.redirectUri = authorizedRedirect.proxy ? authorizedRedirect.proxy : authorizedRedirect.uri

@@ -201,8 +201,8 @@ describe('ConversationStorageService', () => {
 
             const remaining = service.getAll()
             expect(remaining.length).toBe(2)
-            expect(remaining.find(c => c.id === 'conv_1')).toBeDefined()
-            expect(remaining.find(c => c.id === 'conv_3')).toBeDefined()
+            expect(remaining.find(storedConversation => storedConversation.id === 'conv_1')).toBeDefined()
+            expect(remaining.find(storedConversation => storedConversation.id === 'conv_3')).toBeDefined()
         })
 
         it('should result in empty storage when the only conversation is deleted', () => {

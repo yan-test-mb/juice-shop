@@ -19,7 +19,7 @@ export class CodingChallengeProgressScoreCardComponent {
   )
 
   readonly solvedCodingChallenges = computed(() =>
-    this.codingChallenges().map(c => c.codingChallengeStatus).reduce((a, b) => a + b, 0)
+    this.codingChallenges().map(challenge => challenge.codingChallengeStatus).reduce((phaseTotal, challengeStatus) => phaseTotal + challengeStatus, 0)
   )
 
   // multiply by 2 because each coding challenge has 2 parts (find it and fix it)

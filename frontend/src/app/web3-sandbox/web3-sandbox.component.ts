@@ -253,7 +253,7 @@ contract HelloWorld {
         console.log('hello')
         const outputValue = transaction[0].toString()
         const updatedFunc = this.contractFunctions.find(
-          (f) => f.name === func.name
+          (contractFunction) => contractFunction.name === func.name
         )
         if (updatedFunc) {
           updatedFunc.outputValue = outputValue
@@ -268,7 +268,7 @@ contract HelloWorld {
     } catch (error) {
       console.error('Error invoking function', error)
       const updatedFunc = this.contractFunctions.find(
-        (f) => f.name === func.name
+        (contractFunction) => contractFunction.name === func.name
       )
       if (updatedFunc) {
         updatedFunc.outputValue = error.message

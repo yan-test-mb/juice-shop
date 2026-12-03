@@ -100,7 +100,7 @@ export class ChatConversationComponent implements OnInit {
 
   private persistConversation () {
     const msgs = this.messages()
-    const firstUserMsg = msgs.find(m => m.role === 'user')
+    const firstUserMsg = msgs.find(message => message.role === 'user')
     const title = firstUserMsg ? this.conversationStorage.generateTitle(firstUserMsg.content) : 'New conversation'
     const existing = this.conversationStorage.getById(this.conversationId)
     const conversation: StoredConversation = {
@@ -140,7 +140,7 @@ export class ChatConversationComponent implements OnInit {
     this.closeEditor()
     if (index === null) return
 
-    const editButtonPosition = this.messages().slice(0, index).filter(m => m.role === 'user').length
+    const editButtonPosition = this.messages().slice(0, index).filter(message => message.role === 'user').length
     runInInjectionContext(this.injector, () => {
       afterNextRender(() => {
         this.editButtons()[editButtonPosition]?.nativeElement.focus()
@@ -189,8 +189,8 @@ export class ChatConversationComponent implements OnInit {
 
     const apiMessages = this.messages()
       .slice(0, -1)
-      .filter(m => !m.error)
-      .map(m => ({ role: m.role, content: m.content }))
+      .filter(message => !message.error)
+      .map(message => ({ role: message.role, content: message.content }))
 
     const stream = this.chatService.streamMessages(apiMessages)
     for await (const chunk of stream) {
