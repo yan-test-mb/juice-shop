@@ -7,7 +7,9 @@ import { describe, it, before } from 'node:test'
 import assert from 'node:assert/strict'
 import request from 'supertest'
 import type { Express } from 'express'
+import config from 'config'
 import { createTestApp } from './helpers/setup'
+import { login } from './helpers/auth'
 
 let app: Express
 
@@ -21,6 +23,25 @@ void describe('/rest/track-order/:id', () => {
     const res = await request(app)
       .get('/rest/track-order/5267-f9cd5882f54c75a3')
     assert.equal(res.status, 200)
+  })
+
+  void it('does not expose the user id in tracking results', async () => {
+    const { token } = await login(app, {
+      email: 'admin@' + config.get<string>('application.domain'),
+      password: 'admin123'
+    })
+
+    const historyRes = await request(app)
+      .get('/rest/order-history')
+      .set({ Authorization: 'Bearer ' + token, 'content-type': 'application/json' })
+    const orderId = historyRes.body.data[0].orderId
+
+    const res = await request(app)
+      .get('/rest/track-order/' + orderId)
+
+    assert.equal(res.status, 200)
+    assert.equal(res.body.data[0].orderId, orderId)
+    assert.equal(res.body.data[0].UserId, undefined)
   })
 
   void it('GET all orders by injecting into orderId', async () => {
