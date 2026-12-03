@@ -92,7 +92,7 @@ describe('AddressService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getById(1).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.getById(1).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Addresss/1')
         req.error(new ErrorEvent('Not Found'), { status: 404, statusText: 'Not Found' })
         expect(capturedError.status).toBe(404)
@@ -104,7 +104,7 @@ describe('AddressService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.get().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.get().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Addresss')
         req.error(new ErrorEvent('Internal Server Error'), { status: 500, statusText: 'Internal Server Error' })
         expect(capturedError.status).toBe(500)

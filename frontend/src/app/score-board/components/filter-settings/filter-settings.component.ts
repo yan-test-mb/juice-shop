@@ -81,7 +81,7 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
         displayTags.add(tag)
       }
     }
-    this.tags = [...displayTags].sort((a, b) => a.localeCompare(b))
+    this.tags = [...displayTags].sort((leftTag, rightTag) => leftTag.localeCompare(rightTag))
 
     const groupsMap = new Map<string, string[]>()
     for (const tag of displayTags) {
@@ -95,9 +95,9 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
     this.tagGroups = [...groupsMap.entries()]
       .map(([name, tags]) => ({
         name,
-        tags: tags.sort((a, b) => a.localeCompare(b))
+        tags: tags.sort((leftTag, rightTag) => leftTag.localeCompare(rightTag))
       }))
-      .sort((a, b) => a.name.localeCompare(b.name))
+      .sort((leftTag, rightTag) => leftTag.name.localeCompare(rightTag.name))
   }
 
   onDifficultyFilterChange (difficulties: (1 | 2 | 3 | 4 | 5 | 6)[]) {

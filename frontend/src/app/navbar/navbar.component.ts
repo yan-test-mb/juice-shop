@@ -117,7 +117,7 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit (): void {
     this.getLanguages()
-    this.basketService.getItemTotal().subscribe(x => (this.itemTotal = x))
+    this.basketService.getItemTotal().subscribe(itemCount => (this.itemTotal = itemCount))
     this.basketService.updateNumberOfCartItems()
     this.administrationService.getApplicationVersion().subscribe({
       next: (version: any) => {
@@ -207,12 +207,12 @@ export class NavbarComponent implements OnInit {
     if (this.cookieService.get('language')) {
       const langKey = this.cookieService.get('language')
       this.translate.use(langKey)
-      this.selectedLanguage = this.languages.find((y: { key: string }) => y.key === langKey)
-      this.shortKeyLang = this.languages.find((y: { key: string }) => y.key === langKey).shortKey
+      this.selectedLanguage = this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === langKey)
+      this.shortKeyLang = this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === langKey).shortKey
     } else {
       this.changeLanguage('en')
-      this.selectedLanguage = this.languages.find((y: { key: string }) => y.key === 'en')
-      this.shortKeyLang = this.languages.find((y: { key: string }) => y.key === 'en').shortKey
+      this.selectedLanguage = this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === 'en')
+      this.shortKeyLang = this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === 'en').shortKey
     }
   }
 
@@ -254,8 +254,8 @@ export class NavbarComponent implements OnInit {
     const expires = new Date()
     expires.setFullYear(expires.getFullYear() + 1)
     this.cookieService.put('language', langKey, { expires })
-    if (this.languages.find((y: { key: string }) => y.key === langKey)) {
-      const language = this.languages.find((y: { key: string }) => y.key === langKey)
+    if (this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === langKey)) {
+      const language = this.languages.find((availableLanguage: { key: string }) => availableLanguage.key === langKey)
       this.shortKeyLang = language.shortKey
 
       const snackBarRef = this.snackBar.open(`Language has been changed to ${language.lang}`, 'Force page reload', {

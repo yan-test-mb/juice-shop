@@ -41,7 +41,7 @@ describe('LanguagesService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getLanguages().subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.getLanguages().subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/languages')
         req.flush(null, { status: 503, statusText: 'Service Unavailable' })
         expect(capturedError).toBeTruthy()

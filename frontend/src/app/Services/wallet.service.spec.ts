@@ -53,7 +53,7 @@ describe('WalletService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.get().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.get().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/wallet/balance')
         req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
         expect(capturedError.status).toBe(500)
@@ -65,7 +65,7 @@ describe('WalletService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.put({ amount: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.put({ amount: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/wallet/balance')
         req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
         expect(capturedError.status).toBe(400)

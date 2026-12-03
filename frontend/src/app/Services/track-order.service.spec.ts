@@ -41,7 +41,7 @@ describe('TrackOrderService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.find('5267-invalid').subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.find('5267-invalid').subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/track-order/5267-invalid')
         req.flush(null, { status: 404, statusText: 'Not Found' })
         expect(capturedError).toBeTruthy()

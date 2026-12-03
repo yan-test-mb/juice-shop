@@ -177,21 +177,21 @@ describe('AddressComponent', () => {
     describe('template rendering', () => {
         const renderWith = (addresses: any[], inputs: Record<string, unknown> = {}) => {
             addressService.get.mockReturnValue(of(addresses))
-            const f = TestBed.createComponent(AddressComponent)
+            const renderedFixture = TestBed.createComponent(AddressComponent)
             for (const [name, value] of Object.entries(inputs)) {
-                f.componentRef.setInput(name, value)
+                renderedFixture.componentRef.setInput(name, value)
             }
-            f.detectChanges()
-            return f
+            renderedFixture.detectChanges()
+            return renderedFixture
         }
 
         it('should render the saved-addresses title by default and the select title when showNextButton is true', () => {
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('h1')).toBeTruthy()
 
-            const f = renderWith([], { showNextButton: true })
-            expect(f.nativeElement.querySelector('h1')).toBeTruthy()
-            expect(f.nativeElement.querySelector('button.btn-next')).toBeTruthy()
+            const renderedFixture = renderWith([], { showNextButton: true })
+            expect(renderedFixture.nativeElement.querySelector('h1')).toBeTruthy()
+            expect(renderedFixture.nativeElement.querySelector('button.btn-next')).toBeTruthy()
         })
 
         it('should not render the address table when there are no stored addresses', () => {
@@ -200,11 +200,11 @@ describe('AddressComponent', () => {
         })
 
         it('should render the address table with a row per stored address when addresses exist', () => {
-            const f = renderWith([
+            const renderedFixture = renderWith([
                 { id: 1, fullName: 'Alice', streetAddress: 'S1', city: 'C1', state: 'ST', zipCode: 'Z1', country: 'CO' },
                 { id: 2, fullName: 'Bob', streetAddress: 'S2', city: 'C2', state: 'ST', zipCode: 'Z2', country: 'CO' }
             ])
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('table.address-table')).toBeTruthy()
             expect(compiled.querySelectorAll('tr.mat-mdc-row').length).toBe(2)
             expect(compiled.textContent).toContain('Alice')
@@ -215,36 +215,36 @@ describe('AddressComponent', () => {
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('button.btn-new-address')).toBeTruthy()
 
-            const f = renderWith([], { addNewAddressDiv: false })
-            expect(f.nativeElement.querySelector('button.btn-new-address')).toBeNull()
+            const renderedFixture = renderWith([], { addNewAddressDiv: false })
+            expect(renderedFixture.nativeElement.querySelector('button.btn-new-address')).toBeNull()
         })
 
         it('should disable the next button when no address is selected and enable it when an address id is set', () => {
-            const f = renderWith([], { showNextButton: true })
-            const next = f.nativeElement.querySelector('button.btn-next') as HTMLButtonElement
+            const renderedFixture = renderWith([], { showNextButton: true })
+            const next = renderedFixture.nativeElement.querySelector('button.btn-next') as HTMLButtonElement
             expect(next.disabled).toBe(true)
 
-            f.componentInstance.addressId.set(5)
-            f.detectChanges()
-            expect((f.nativeElement.querySelector('button.btn-next') as HTMLButtonElement).disabled).toBe(false)
+            renderedFixture.componentInstance.addressId.set(5)
+            renderedFixture.detectChanges()
+            expect((renderedFixture.nativeElement.querySelector('button.btn-next') as HTMLButtonElement).disabled).toBe(false)
         })
 
         it('should invoke chooseAddress when the next button is clicked', () => {
-            const f = renderWith([], { showNextButton: true })
-            f.componentInstance.addressId.set(1)
-            f.detectChanges()
-            const spy = vi.spyOn(f.componentInstance, 'chooseAddress').mockImplementation(() => { })
-            const next = f.nativeElement.querySelector('button.btn-next') as HTMLButtonElement
+            const renderedFixture = renderWith([], { showNextButton: true })
+            renderedFixture.componentInstance.addressId.set(1)
+            renderedFixture.detectChanges()
+            const spy = vi.spyOn(renderedFixture.componentInstance, 'chooseAddress').mockImplementation(() => { })
+            const next = renderedFixture.nativeElement.querySelector('button.btn-next') as HTMLButtonElement
             next.click()
             expect(spy).toHaveBeenCalled()
         })
 
         it('should render edit and remove buttons per row only when allowEdit is true', () => {
-            const f = renderWith(
+            const renderedFixture = renderWith(
                 [{ id: 1, fullName: 'Alice', streetAddress: 'S1', city: 'C1', state: 'ST', zipCode: 'Z1', country: 'CO' }],
                 { allowEdit: true }
             )
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelector('button [class*="fa-edit"]')).toBeTruthy()
             expect(compiled.querySelector('button [class*="fa-trash-alt"]')).toBeTruthy()
         })

@@ -42,7 +42,7 @@ describe('SecurityAnswerService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.save({ a: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.save({ a: 1 }).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/SecurityAnswers/')
         req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
         expect(capturedError.status).toBe(400)

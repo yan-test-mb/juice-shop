@@ -41,7 +41,7 @@ describe('CaptchaService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getCaptcha().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.getCaptcha().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/captcha/')
         req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
         expect(capturedError.status).toBe(500)

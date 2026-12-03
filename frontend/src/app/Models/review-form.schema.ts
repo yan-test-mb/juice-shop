@@ -11,8 +11,8 @@ export interface ReviewFormModel {
   message: string
 }
 
-export const reviewFormSchema = schema<ReviewFormModel>((s) => {
-  required(s.message)
-  pattern(s.message, /\S/)
-  maxLength(s.message, MAX_REVIEW_LENGTH)
+export const reviewFormSchema = schema<ReviewFormModel>((fields) => {
+  required(fields.message)
+  pattern(fields.message, /\S/)
+  maxLength(fields.message, MAX_REVIEW_LENGTH)
 })

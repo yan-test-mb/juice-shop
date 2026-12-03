@@ -56,7 +56,7 @@ describe('RecycleService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.find().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.find().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Recycles/')
         req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
         expect(capturedError.status).toBe(503)

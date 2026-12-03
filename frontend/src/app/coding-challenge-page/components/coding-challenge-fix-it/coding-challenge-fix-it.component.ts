@@ -118,7 +118,7 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
   shuffle (): void {
     this.randomFixes = this.fixes()
       .map((fix, index) => ({ fix, index, sort: Math.random() }))
-      .sort((a, b) => a.sort - b.sort)
+      .sort((leftFix, rightFix) => leftFix.sort - rightFix.sort)
       .map(({ fix, index }) => ({ fix, index }))
   }
 
@@ -142,8 +142,8 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
       cookieService: this.cookieService,
       solved: this.solved,
       destroyRef: this.destroyRef,
-      setResult: (r) => { this.result = r },
-      setShaking: (s) => { this.shaking = s }
+      setResult: (verdictResult) => { this.result = verdictResult },
+      setShaking: (shaking) => { this.shaking = shaking }
     })
   }
 }

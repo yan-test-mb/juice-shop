@@ -288,7 +288,7 @@ describe('ChallengeCard', () => {
             fixture.componentRef.setInput('challenge', { ...defaultChallenge, disabledEnv: 'docker' })
             fixture.detectChanges()
             const badges = (fixture.nativeElement as HTMLElement).querySelectorAll('.badge-group .badge')
-            const infoBadge = Array.from(badges).find((b) => b.querySelector('mat-icon')?.textContent?.includes('info_outline'))
+            const infoBadge = Array.from(badges).find((badge) => badge.querySelector('mat-icon')?.textContent?.includes('info_outline'))
             expect(infoBadge).toBeTruthy()
         })
 
@@ -397,7 +397,7 @@ describe('ChallengeCard', () => {
             })
             fixture.detectChanges()
             const hintBadge = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.badge'))
-                .find((b) => b.textContent?.includes('1/3'))
+                .find((badge) => badge.textContent?.includes('1/3'))
             expect(hintBadge).toBeTruthy()
             expect(hintBadge?.querySelector('mat-icon')?.textContent).toContain('lightbulb_outlined')
         })
@@ -413,7 +413,7 @@ describe('ChallengeCard', () => {
             })
             fixture.detectChanges()
             const hintBadge = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.badge'))
-                .find((b) => b.textContent?.includes('3/3')) as HTMLButtonElement | undefined
+                .find((badge) => badge.textContent?.includes('3/3')) as HTMLButtonElement | undefined
             expect(hintBadge).toBeTruthy()
             expect(hintBadge?.disabled).toBe(true)
             expect(hintBadge?.querySelector('mat-icon')?.textContent?.trim()).toBe('lightbulb')

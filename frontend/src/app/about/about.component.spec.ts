@@ -208,9 +208,9 @@ describe('AboutComponent', () => {
     describe('template rendering', () => {
         const renderWithSocial = (social: Record<string, string> = {}) => {
             configurationService.getApplicationConfiguration.mockReturnValue(of({ application: { social } }))
-            const f = TestBed.createComponent(AboutComponent)
-            f.detectChanges()
-            return f
+            const renderedFixture = TestBed.createComponent(AboutComponent)
+            renderedFixture.detectChanges()
+            return renderedFixture
         }
 
         it('should render the corporate history section with terms of use link', () => {
@@ -236,26 +236,26 @@ describe('AboutComponent', () => {
         })
 
         it('should render social navigation only with links for the configured social URLs', () => {
-            const f = renderWithSocial({ twitterUrl: 'https://twitter.example', slackUrl: 'https://slack.example' })
-            const compiled: HTMLElement = f.nativeElement
+            const renderedFixture = renderWithSocial({ twitterUrl: 'https://twitter.example', slackUrl: 'https://slack.example' })
+            const compiled: HTMLElement = renderedFixture.nativeElement
 
             const nav = compiled.querySelector('nav.social-nav')
             expect(nav).toBeTruthy()
             const items = compiled.querySelectorAll('ul.social > li')
             expect(items.length).toBe(2)
 
-            const hrefs = Array.from(compiled.querySelectorAll('ul.social a')).map(a => a.getAttribute('href'))
+            const hrefs = Array.from(compiled.querySelectorAll('ul.social a')).map(link => link.getAttribute('href'))
             expect(hrefs).toContain('https://twitter.example')
             expect(hrefs).toContain('https://slack.example')
             expect(hrefs).not.toContain(null)
         })
 
         it('should render a link for every social URL when all are configured', () => {
-            const f = renderWithSocial({
+            const renderedFixture = renderWithSocial({
                 blueSkyUrl: 'B', mastodonUrl: 'M', twitterUrl: 'T', facebookUrl: 'F',
                 slackUrl: 'S', redditUrl: 'R', pressKitUrl: 'P', nftUrl: 'N'
             })
-            const compiled: HTMLElement = f.nativeElement
+            const compiled: HTMLElement = renderedFixture.nativeElement
             expect(compiled.querySelectorAll('ul.social > li').length).toBe(8)
             for (const url of ['B', 'M', 'T', 'F', 'S', 'R', 'P', 'N']) {
                 expect(compiled.querySelector(`ul.social a[href="${url}"]`)).toBeTruthy()
@@ -263,8 +263,8 @@ describe('AboutComponent', () => {
         })
 
         it('should mark every social link to open in a new tab with safe rel attribute', () => {
-            const f = renderWithSocial({ twitterUrl: 'https://twitter.example' })
-            const link = f.nativeElement.querySelector('ul.social a') as HTMLAnchorElement
+            const renderedFixture = renderWithSocial({ twitterUrl: 'https://twitter.example' })
+            const link = renderedFixture.nativeElement.querySelector('ul.social a') as HTMLAnchorElement
             expect(link.getAttribute('target')).toBe('_blank')
             expect(link.getAttribute('rel')).toBe('noopener noreferrer')
             expect(link.getAttribute('aria-label')).toBe('Visit our Twitter page')

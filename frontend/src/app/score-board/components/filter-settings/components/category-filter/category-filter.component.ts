@@ -38,7 +38,7 @@ export class CategoryFilterComponent implements OnInit, OnChanges {
 
   public toggleCategorySelected (category: string) {
     if (this.isCategorySelected(category)) {
-      this.categories = this.categories.filter((c) => c !== category)
+      this.categories = this.categories.filter((categoryToCheck) => categoryToCheck !== category)
     } else {
       this.categories.push(category)
     }

@@ -9,8 +9,8 @@
   <div class="controls-row">
     <mat-button-toggle-group [value]="selectedFix" (change)="setFix($event.value)" class="fix-toggles"
       aria-label="Select a code fix to review">
-      @for (fix of randomFixes; track fix; let i = $index) {
-      <mat-button-toggle [value]="i">Fix {{ i+1 }}</mat-button-toggle>
+      @for (fix of randomFixes; track fix; let fixIndex = $index) {
+      <mat-button-toggle [value]="fixIndex">Fix {{ fixIndex+1 }}</mat-button-toggle>
       }
     </mat-button-toggle-group>
     <mat-checkbox [(ngModel)]="onlyChangedLines" (change)="toggleOnlyChangedLines()" class="changed-lines-toggle">

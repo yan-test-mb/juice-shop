@@ -103,11 +103,11 @@ export class ProductComponent {
       next: (basket) => {
         const productsInBasket: any = basket.Products
         let found = false
-        for (let i = 0; i < productsInBasket.length; i++) {
-          if (productsInBasket[i].id === id) {
+        for (let productIndex = 0; productIndex < productsInBasket.length; productIndex++) {
+          if (productsInBasket[productIndex].id === id) {
             found = true
             this.basketService
-              .get(productsInBasket[i].BasketItem.id)
+              .get(productsInBasket[productIndex].BasketItem.id)
               .subscribe({
                 next: (existingBasketItem) => {
                   const newQuantity = existingBasketItem.quantity + 1

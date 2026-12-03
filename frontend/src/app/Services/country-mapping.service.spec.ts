@@ -44,7 +44,7 @@ describe('CountryMappingService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getCountryMapping().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.getCountryMapping().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
 
         const req = httpMock.expectOne('http://localhost:3000/rest/country-mapping')
         req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })

@@ -114,7 +114,7 @@ describe('RegisterComponent', () => {
 
     it('password should not be more than 20 characters', () => {
         let password = ''
-        for (let i = 0; i < 41; i++) {
+        for (let characterIndex = 0; characterIndex < 41; characterIndex++) {
             password += 'a'
         }
         component.registerModel.update((model) => ({ ...model, password }))

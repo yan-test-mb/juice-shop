@@ -20,15 +20,15 @@ export interface AddressFormModel {
   state: string
 }
 
-export const addressFormSchema = schema<AddressFormModel>((s) => {
-  required(s.country)
-  required(s.fullName)
-  required(s.mobileNum)
-  min(s.mobileNum, MIN_MOBILE_NUMBER)
-  max(s.mobileNum, MAX_MOBILE_NUMBER)
-  required(s.zipCode)
-  maxLength(s.zipCode, MAX_ZIP_CODE_LENGTH)
-  required(s.streetAddress)
-  maxLength(s.streetAddress, MAX_STREET_ADDRESS_LENGTH)
-  required(s.city)
+export const addressFormSchema = schema<AddressFormModel>((fields) => {
+  required(fields.country)
+  required(fields.fullName)
+  required(fields.mobileNum)
+  min(fields.mobileNum, MIN_MOBILE_NUMBER)
+  max(fields.mobileNum, MAX_MOBILE_NUMBER)
+  required(fields.zipCode)
+  maxLength(fields.zipCode, MAX_ZIP_CODE_LENGTH)
+  required(fields.streetAddress)
+  maxLength(fields.streetAddress, MAX_STREET_ADDRESS_LENGTH)
+  required(fields.city)
 })

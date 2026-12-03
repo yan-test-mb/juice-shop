@@ -224,22 +224,22 @@ describe('PaymentMethodComponent', () => {
 
     describe('column selection by allowDelete', () => {
         function createWithDelete(allowDelete: boolean): PaymentMethodComponent {
-            const f = TestBed.createComponent(PaymentMethodComponent)
-            f.componentInstance.allowDelete = allowDelete
-            f.detectChanges()
-            return f.componentInstance
+            const renderedFixture = TestBed.createComponent(PaymentMethodComponent)
+            renderedFixture.componentInstance.allowDelete = allowDelete
+            renderedFixture.detectChanges()
+            return renderedFixture.componentInstance
         }
 
         it('should expose a Remove column when allowDelete is true', () => {
-            const c = createWithDelete(true)
-            expect(c.displayedColumns).toContain('Remove')
-            expect(c.displayedColumns).not.toContain('Selection')
+            const renderedPaymentMethod = createWithDelete(true)
+            expect(renderedPaymentMethod.displayedColumns).toContain('Remove')
+            expect(renderedPaymentMethod.displayedColumns).not.toContain('Selection')
         })
 
         it('should expose a Selection column when allowDelete is false', () => {
-            const c = createWithDelete(false)
-            expect(c.displayedColumns).toContain('Selection')
-            expect(c.displayedColumns).not.toContain('Remove')
+            const renderedPaymentMethod = createWithDelete(false)
+            expect(renderedPaymentMethod.displayedColumns).toContain('Selection')
+            expect(renderedPaymentMethod.displayedColumns).not.toContain('Remove')
         })
     })
 

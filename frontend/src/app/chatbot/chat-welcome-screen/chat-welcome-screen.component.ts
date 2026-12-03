@@ -58,10 +58,10 @@ export class ChatWelcomeScreenComponent implements OnInit {
     if (questions.length === 0) return
 
     this.translate.get(questions).subscribe(translations => {
-      const allSuggestions = questions.map(q => translations[q] !== q ? translations[q] : q)
+      const allSuggestions = questions.map(question => translations[question] !== question ? translations[question] : question)
 
       const currentMessage = this.message()
-      const availableSuggestions = allSuggestions.filter(s => s !== currentMessage)
+      const availableSuggestions = allSuggestions.filter(suggestion => suggestion !== currentMessage)
 
       if (availableSuggestions.length > 0) {
         const chosen = availableSuggestions[Math.floor(Math.random() * availableSuggestions.length)]

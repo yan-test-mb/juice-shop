@@ -45,7 +45,7 @@ export class DifficultyOverviewScoreCardComponent {
     const solvedHacking = this.allChallenges().filter(challenge => challenge.solved).length
     const codingScore = this.codingChallenges()
       .map(challenge => challenge.codingChallengeStatus)
-      .reduce((a, b) => a + b, 0)
+      .reduce((phaseTotal, challengeStatus) => phaseTotal + challengeStatus, 0)
     return solvedHacking + codingScore
   })
 
@@ -63,6 +63,6 @@ export class DifficultyOverviewScoreCardComponent {
       }
     }
     return Object.values(summariesLookup)
-      .sort((a, b) => a.difficulty - b.difficulty)
+      .sort((leftSummary, rightSummary) => leftSummary.difficulty - rightSummary.difficulty)
   }
 }

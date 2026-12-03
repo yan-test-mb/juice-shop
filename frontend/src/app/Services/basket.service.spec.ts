@@ -121,7 +121,7 @@ describe('BasketService', () => {
         localStorage.setItem('token', 'token')
         sessionStorage.setItem('bid', '42')
         const totals: number[] = []
-        service.getItemTotal().subscribe((t) => totals.push(t))
+        service.getItemTotal().subscribe((total) => totals.push(total))
 
         service.updateNumberOfCartItems()
         const req = httpMock.expectOne('http://localhost:3000/rest/basket/42')
@@ -167,7 +167,7 @@ describe('BasketService', () => {
         ]))
 
         const totals: number[] = []
-        service.getItemTotal().subscribe((t) => totals.push(t))
+        service.getItemTotal().subscribe((total) => totals.push(total))
         service.updateNumberOfCartItems()
 
         expect(totals).toEqual([5])

@@ -69,7 +69,7 @@ describe('FeedbackService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.find(null).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.find(null).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
         req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
         expect(capturedError.status).toBe(500)
@@ -81,7 +81,7 @@ describe('FeedbackService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.save({ foo: 'bar' }).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.save({ foo: 'bar' }).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
         req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
         expect(capturedError.status).toBe(400)
@@ -93,7 +93,7 @@ describe('FeedbackService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.del(1).subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.del(1).subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/1')
         req.error(new ErrorEvent('Not Found'), { status: 404, statusText: 'Not Found' })
         expect(capturedError.status).toBe(404)

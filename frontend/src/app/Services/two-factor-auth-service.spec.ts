@@ -92,7 +92,7 @@ describe('TwoFactorAuthServiceService', () => {
 
         localStorage.setItem('totp_tmp_token', '000000')
         let capturedError: any
-        service.verify('654321').subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.verify('654321').subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/2fa/verify')
         req.error(new ErrorEvent('Unauthorized'), { status: 401, statusText: 'Unauthorized' })
         expect(req.request.method).toBe('POST')
@@ -105,7 +105,7 @@ describe('TwoFactorAuthServiceService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.status().subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.status().subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/2fa/status')
         req.error(new ErrorEvent('Service Unavailable'), { status: 503, statusText: 'Service Unavailable' })
         expect(req.request.method).toBe('GET')
@@ -118,7 +118,7 @@ describe('TwoFactorAuthServiceService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.setup('pwd', 'initial', 'setup').subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.setup('pwd', 'initial', 'setup').subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/2fa/setup')
         req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
         expect(req.request.method).toBe('POST')
@@ -131,7 +131,7 @@ describe('TwoFactorAuthServiceService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.disable('pwd').subscribe({ next: () => { throw new Error('expected error') }, error: (e) => { capturedError = e } })
+        service.disable('pwd').subscribe({ next: () => { throw new Error('expected error') }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/2fa/disable')
         req.error(new ErrorEvent('Forbidden'), { status: 403, statusText: 'Forbidden' })
         expect(req.request.method).toBe('POST')

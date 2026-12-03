@@ -41,7 +41,7 @@ describe('TagsService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.getTagGroups().subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.getTagGroups().subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/tags')
         req.flush(null, { status: 503, statusText: 'Service Unavailable' })
         expect(capturedError).toBeTruthy()

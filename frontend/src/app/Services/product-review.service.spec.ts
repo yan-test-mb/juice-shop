@@ -72,7 +72,7 @@ describe('ProductReviewService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.get(42).subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.get(42).subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
         req.flush(null, { status: 500, statusText: 'Server Error' })
         expect(capturedError).toBeTruthy()
@@ -85,7 +85,7 @@ describe('ProductReviewService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.create(42, { message: 'A', author: 'B' }).subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.create(42, { message: 'A', author: 'B' }).subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
         req.flush(null, { status: 400, statusText: 'Bad Request' })
         expect(capturedError).toBeTruthy()
@@ -101,7 +101,7 @@ describe('ProductReviewService', () => {
         service.patch(null as unknown as {
             id: string;
             message: string;
-        }).subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        }).subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/rest/products/reviews')
         req.flush(null, { status: 404, statusText: 'Not Found' })
         expect(capturedError).toBeTruthy()

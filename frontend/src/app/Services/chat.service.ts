@@ -97,7 +97,7 @@ export class ChatService {
       if (yielded < chunks.length) {
         yield chunks[yielded++]
       } else {
-        await new Promise<void>((r) => { resolve = r })
+        await new Promise<void>((resolvePending) => { resolve = resolvePending })
       }
     }
   }

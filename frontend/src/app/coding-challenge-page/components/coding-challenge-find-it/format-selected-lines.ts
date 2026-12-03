@@ -8,12 +8,12 @@ export function formatSelectedLines (lines: number[]): string {
   const ranges: string[] = []
   let start = lines[0]
   let end = start
-  for (let i = 1; i < lines.length; i++) {
-    if (lines[i] === end + 1) {
-      end = lines[i]
+  for (let lineIndex = 1; lineIndex < lines.length; lineIndex++) {
+    if (lines[lineIndex] === end + 1) {
+      end = lines[lineIndex]
     } else {
       ranges.push(start === end ? `${start}` : `${start}-${end}`)
-      start = lines[i]
+      start = lines[lineIndex]
       end = start
     }
   }

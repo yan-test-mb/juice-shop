@@ -43,7 +43,7 @@ describe('CodeSnippetService', () => {
         const httpMock = TestBed.inject(HttpTestingController)
 
         let capturedError: any
-        service.get('missing').subscribe({ next: () => { }, error: (e) => { capturedError = e } })
+        service.get('missing').subscribe({ next: () => { }, error: (error) => { capturedError = error } })
         const req = httpMock.expectOne('http://localhost:3000/snippets/missing')
         req.flush(null, { status: 404, statusText: 'Not Found' })
         expect(capturedError).toBeTruthy()
