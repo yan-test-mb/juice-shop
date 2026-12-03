@@ -22,6 +22,7 @@ export class LastLoginIpComponent implements OnInit {
 
   lastLoginIp: any = '?'
 
+  /** @returns Nothing; sets up the last login IP view. */
   ngOnInit (): void {
     try {
       this.parseAuthToken()
@@ -30,6 +31,7 @@ export class LastLoginIpComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; parses the auth token. */
   parseAuthToken () {
     let payload = {} as any
     const token = localStorage.getItem('token')

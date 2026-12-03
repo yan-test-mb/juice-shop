@@ -45,6 +45,7 @@ export class OrderCompletionComponent implements OnInit {
   public address: any
   public tweetText = 'I just purchased'
 
+  /** @returns Nothing; sets up the order completion view. */
   ngOnInit (): void {
     this.activatedRoute.paramMap.subscribe({
       next: (paramMap: ParamMap) => {
@@ -94,11 +95,17 @@ export class OrderCompletionComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; opens the confirmation PDF. */
   openConfirmationPDF () {
     const redirectUrl = `${this.basketService.hostServer}/ftp/order_${this.orderId}.pdf`
     window.open(redirectUrl, '_blank')
   }
 
+  /**
+   * @param tweet - Tweet supplied to the truncate tweet operation.
+   * @param maxLength - Max length supplied to the truncate tweet operation.
+   * @returns The original or shortened tweet text, or null for empty input.
+   */
   truncateTweet = (tweet: string, maxLength = 140) => {
     if (!tweet) return null
     const showDots = tweet.length > maxLength

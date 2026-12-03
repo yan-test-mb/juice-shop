@@ -51,6 +51,7 @@ export class RecycleComponent implements OnInit {
   public confirmation: any
   public addressId: any = undefined
 
+  /** @returns Nothing; loads application settings for the recycle view. */
   ngOnInit (): void {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config: any) => {
@@ -68,6 +69,7 @@ export class RecycleComponent implements OnInit {
     this.findAll()
   }
 
+  /** @returns Nothing; initializes the recycle. */
   initRecycle () {
     this.userService.whoAmI(['id', 'email']).subscribe({
       next: (data) => {
@@ -80,6 +82,7 @@ export class RecycleComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; saves the recycle. */
   save () {
     this.recycle.AddressId = this.addressId
     this.recycle.quantity = this.recycleQuantityControl.value
@@ -120,6 +123,7 @@ export class RecycleComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; loads all. */
   findAll () {
     this.recycleService.find().subscribe({
       next: (recycles) => {
@@ -131,6 +135,7 @@ export class RecycleComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.addressId = undefined
     this.recycleQuantityControl.setValue('')
@@ -142,6 +147,10 @@ export class RecycleComponent implements OnInit {
     this.pickup.setValue(false)
   }
 
+  /**
+   * @param id - Identifier of the selected recycle record.
+   * @returns Nothing; loads the confirmation message for display.
+   */
   getMessage (id) {
     this.addressId = id
   }

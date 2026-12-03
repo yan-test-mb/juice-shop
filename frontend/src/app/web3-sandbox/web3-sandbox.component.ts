@@ -55,6 +55,7 @@ export class Web3SandboxComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly changeDetectorRef = inject(ChangeDetectorRef)
 
 
+  /** @returns Nothing; initializes the wallet connection and listens for changes. */
   ngOnInit (): void {
     this.handleAuth()
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
@@ -83,6 +84,7 @@ contract HelloWorld {
     }
 }`
 
+  /** @returns Nothing; sets up behavior that depends on the rendered view. */
   ngAfterViewInit (): void {
     this.editorView = new EditorView({
       parent: this.editorHost.nativeElement,
@@ -103,10 +105,15 @@ contract HelloWorld {
     })
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy (): void {
     this.editorView?.destroy()
   }
 
+  /**
+   * @param code - Source text to inspect.
+   * @returns A promise that resolves after refreshing the contract list from the supplied source.
+   */
   async compileAndFetchContracts (code: string) {
     try {
       this.deployedContractAddress = ''
@@ -140,6 +147,7 @@ contract HelloWorld {
     }
   }
 
+  /** @returns A promise that resolves once the component deploys the selected contract. */
   async deploySelectedContract () {
     if (!this.session) {
       this.snackBarHelperService.open('PLEASE_CONNECT_WEB3_WALLET', 'errorBar')
@@ -197,10 +205,19 @@ contract HelloWorld {
     }
   }
 
+  /**
+   * @param inputs - Function inputs in declaration order.
+   * @returns A comma-separated list of input names and types.
+   */
   getInputHints (inputs: { name: string, type: string }[]): string {
     return inputs.map((input) => `${input.name}: ${input.type}`).join(', ')
   }
 
+  /**
+   * @param value - Text entered for the contract argument.
+   * @param type - Declared contract input type.
+   * @returns The parsed boolean for a boolean input, or the original string for other types.
+   */
   parseInputValue (value: string, type: string) {
     if (type === 'bool') {
       return value.toLowerCase() === 'true'
@@ -209,6 +226,10 @@ contract HelloWorld {
     }
   }
 
+  /**
+   * @param func - Metadata for the selected contract function.
+   * @returns A promise that resolves after attempting the selected contract call.
+   */
   async invokeFunction (func) {
     if (!this.session) {
       this.snackBarHelperService.open('PLEASE_CONNECT_WEB3_WALLET', 'errorBar')
@@ -280,10 +301,12 @@ contract HelloWorld {
     }
   }
 
+  /** @returns A promise that resolves once the component refreshes the wallet connection after a chain change. */
   async handleChainChanged () {
     await this.handleAuth()
   }
 
+  /** @returns A promise that resolves once the component refreshes the connected wallet and account state. */
   async handleAuth () {
     try {
       const { isConnected } = getAccount()

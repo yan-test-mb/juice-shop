@@ -9,6 +9,11 @@ import { type Observable } from 'rxjs'
 
 @Injectable()
 export class RequestInterceptor implements HttpInterceptor {
+  /**
+   * @param req - Outgoing HTTP request.
+   * @param next - Handler for the next interceptor or the HTTP backend.
+   * @returns An observable of HTTP events from the outgoing request.
+   */
   intercept (req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (localStorage.getItem('token')) {
       req = req.clone({

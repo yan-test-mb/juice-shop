@@ -82,6 +82,7 @@ export class ForgotPasswordComponent {
     !this.forgotPasswordForm.repeatPassword().dirty()
   )
 
+  /** @returns Nothing; loads the security question. */
   findSecurityQuestion () {
     clearTimeout(this.timeout)
     this.timeout = setTimeout(() => {
@@ -120,12 +121,14 @@ export class ForgotPasswordComponent {
     }
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.forgotPasswordForm().reset({ ...this.initialModel })
     // drop the looked-up question so the form returns to its initial state
     this.securityQuestion.set(undefined)
   }
 
+  /** @returns Nothing; clears the displayed form error. */
   resetErrorForm () {
     this.forgotPasswordForm.email().reset()
     this.forgotPasswordForm.securityQuestion().reset('')

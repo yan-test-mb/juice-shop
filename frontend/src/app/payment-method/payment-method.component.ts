@@ -53,6 +53,7 @@ export class PaymentMethodComponent implements OnInit {
   public cardsExist = false
   public paymentId: any = undefined
 
+  /** @returns Nothing; loads the initial payment method data. */
   ngOnInit (): void {
     if (this.allowDelete) {
       this.displayedColumns.push('Remove')
@@ -62,6 +63,7 @@ export class PaymentMethodComponent implements OnInit {
     this.load()
   }
 
+  /** @returns Nothing; loads the payment method. */
   load () {
     this.paymentService.get().subscribe({
       next: (cards) => {
@@ -73,6 +75,7 @@ export class PaymentMethodComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; saves the payment method. */
   save () {
     this.card.fullName = this.nameControl.value
     this.card.cardNum = this.numberControl.value
@@ -99,6 +102,10 @@ export class PaymentMethodComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected payment method record.
+   * @returns Nothing; deletes the payment method.
+   */
   delete (id) {
     this.paymentService.del(id).subscribe({
       next: () => {
@@ -108,10 +115,15 @@ export class PaymentMethodComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected payment method record.
+   * @returns Nothing; emits the selected record identifier to the parent component.
+   */
   emitSelectionToParent (id: number) {
     this.emitSelection.emit(id)
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.nameControl.markAsUntouched()
     this.nameControl.markAsPristine()

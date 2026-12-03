@@ -17,6 +17,10 @@ export class TrackOrderService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/track-order'
 
+  /**
+   * @param params - Order identifier to look up.
+   * @returns An observable of tracking details for the supplied order identifier.
+   */
   find (params: string) {
     params = encodeURIComponent(params)
     return this.http.get(`${this.host}/${params}`).pipe(map((response: any) => response), catchError((error) => { throw error }))

@@ -16,6 +16,7 @@ export class SocketIoService {
 
   private _socket: Socket | null = null
 
+  /** @returns The initialized socket io service. */
   constructor () {
     this.ngZone.runOutsideAngular(() => {
       if (environment.hostServer === '.') {
@@ -28,6 +29,7 @@ export class SocketIoService {
     })
   }
 
+  /** @returns The shared Socket.IO connection. */
   socket () {
     return this._socket
   }

@@ -38,6 +38,7 @@ export class WalletWeb3Module {
   configurationService = inject(ConfigurationService)
   overlayContainer = inject(OverlayContainer)
 
+  /** @returns The initialized wallet Web3 module. */
   constructor () {
     const configurationService = this.configurationService
     const overlayContainer = this.overlayContainer

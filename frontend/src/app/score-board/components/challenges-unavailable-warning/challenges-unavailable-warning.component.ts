@@ -39,6 +39,7 @@ export class ChallengesUnavailableWarningComponent {
   readonly disabledOnWindows = computed(() => this.disabledOnWindowsChallenges().length > 0)
   readonly numberOfDisabledChallengesOnWindows = computed(() => this.disabledOnWindowsChallenges().length)
 
+  /** @returns Nothing; toggles the show disabled challenges. */
   toggleShowDisabledChallenges () {
     this.filterSetting.update(current => ({
       ...structuredClone(current),

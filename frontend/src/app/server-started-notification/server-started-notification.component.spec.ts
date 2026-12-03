@@ -19,6 +19,11 @@ import { MatIconModule } from '@angular/material/icon'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 class MockSocket {
+    /**
+     * @param str - Name of the socket event to observe.
+     * @param callback - Callback invoked when the socket event is received.
+     * @returns Nothing; registers the supplied callback with the mock event source.
+     */
     on(str: string, callback: any) {
         callback()
     }

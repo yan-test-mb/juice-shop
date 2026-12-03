@@ -40,6 +40,7 @@ export class OrderSummaryComponent implements OnInit {
   public address: any
   public paymentMethod: any
 
+  /** @returns Nothing; sets up the order summary view. */
   ngOnInit (): void {
     this.deliveryService.getById(sessionStorage.getItem('deliveryMethodId')).subscribe((method) => {
       this.deliveryPrice = method.price
@@ -65,12 +66,17 @@ export class OrderSummaryComponent implements OnInit {
     }
   }
 
+  /**
+   * @param total - Total reported by the child view.
+   * @returns Nothing; loads the confirmation message for display.
+   */
   getMessage (total) {
     this.itemTotal = total[0]
     this.promotionalDiscount = sessionStorage.getItem('couponDiscount') ? (parseFloat(sessionStorage.getItem('couponDiscount')) / 100) * this.itemTotal : 0
     this.bonus = total[1]
   }
 
+  /** @returns Nothing; places the order. */
   placeOrder () {
     const orderDetails = {
       paymentId: sessionStorage.getItem('paymentId'),

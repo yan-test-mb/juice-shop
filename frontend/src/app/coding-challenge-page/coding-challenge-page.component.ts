@@ -43,6 +43,7 @@ export class CodingChallengePageComponent implements OnInit {
   public fixItSolved = false
   public isLoaded = false
 
+  /** @returns Nothing; sets up the coding challenge page view. */
   ngOnInit (): void {
     this.route.params.pipe(
       switchMap((params) => {
@@ -72,6 +73,7 @@ export class CodingChallengePageComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; handles the find it solved event. */
   onFindItSolved (): void {
     this.findItSolved = true
     if (this.fixes !== null) {
@@ -81,6 +83,7 @@ export class CodingChallengePageComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; handles the fix it solved event. */
   onFixItSolved (): void {
     this.fixItSolved = true
   }

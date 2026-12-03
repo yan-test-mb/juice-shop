@@ -5,6 +5,7 @@ const timeout = (ms: number) => {
         setTimeout(resolve,ms)
     })
 }
+/** @returns Nothing; starts the visual confetti celebration. */
 export const shootConfetti = () => {
     const canvas = document.createElement('canvas')
     canvas.style.position = "fixed"

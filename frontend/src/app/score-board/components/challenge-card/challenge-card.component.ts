@@ -33,9 +33,12 @@ export class ChallengeCardComponent {
 
   private previousHintsUnlocked?: number
 
+  /** @returns Whether tutorial instructions are available for this challenge. */
   hasInstructions: (challengeName: string) => boolean = () => false
+  /** @returns A promise that resolves after starting the tutorial for the requested challenge. */
   startHackingInstructorFor: (challengeName: string) => Promise<void> = async () => {}
 
+  /** @returns The initialized challenge card component. */
   constructor () {
     void import('../../../../hacking-instructor').then(({ hasInstructions, startHackingInstructorFor }) => {
       this.hasInstructions = hasInstructions
@@ -58,6 +61,10 @@ export class ChallengeCardComponent {
     })
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @returns Nothing; copies the payload.
+   */
   copyPayload (event: MouseEvent) {
     const target = event.target as HTMLElement
     const codeElement = target.closest('code')
@@ -71,6 +78,10 @@ export class ChallengeCardComponent {
     }
   }
 
+  /**
+   * @param tag - Tag identifying the dependency to look up.
+   * @returns Whether the tagged dependency is marked missing.
+   */
   isDependencyMissing (tag: string): boolean {
     if (!this.challenge().ChallengeDependencies) {
       return false
@@ -79,6 +90,10 @@ export class ChallengeCardComponent {
     return this.challenge().ChallengeDependencies.some((dep) => dep.name === dependencyName && dep.missing)
   }
 
+  /**
+   * @param tag - Tag identifying the dependency to look up.
+   * @returns The documentation for the dependency identified by the tag, when available.
+   */
   getDependencyDocumentation (tag: string): string | null {
     if (!this.challenge().ChallengeDependencies) {
       return null
@@ -88,6 +103,10 @@ export class ChallengeCardComponent {
     return dependency ? dependency.documentation : null
   }
 
+  /**
+   * @param tag - Tag identifying the dependency to look up.
+   * @returns The dependency matching the tag, or null when no dependencies are attached.
+   */
   getDependency (tag: string) {
     if (!this.challenge().ChallengeDependencies) {
       return null

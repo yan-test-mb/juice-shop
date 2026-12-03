@@ -19,6 +19,10 @@ export interface SystemWideNotificationResponse {
 export class CtfSystemWideNotificationService {
   private readonly http = inject(HttpClient)
 
+  /**
+   * @param url - URL supplied to the fetch notification operation.
+   * @returns An observable of the notification.
+   */
   fetchNotification (url: string): Observable<SystemWideNotificationResponse> {
     return this.http.get<SystemWideNotificationResponse>(url)
   }

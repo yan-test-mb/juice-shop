@@ -39,6 +39,7 @@ export class ChatWelcomeScreenComponent implements OnInit {
   chatBotName = signal('Juicy')
   sampleQuestions = signal<string[]>([])
 
+  /** @returns Nothing; loads application settings for the chat welcome screen view. */
   ngOnInit () {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config) => {
@@ -53,6 +54,7 @@ export class ChatWelcomeScreenComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; applies the random suggestion. */
   applyRandomSuggestion () {
     const questions = this.sampleQuestions()
     if (questions.length === 0) return
@@ -73,6 +75,10 @@ export class ChatWelcomeScreenComponent implements OnInit {
     })
   }
 
+  /**
+   * @param key - Key supplied to the apply suggestion operation.
+   * @returns Nothing; applies the suggestion.
+   */
   applySuggestion (key: string) {
     this.translate.get(key).subscribe(text => {
       this.message.set(text)
@@ -80,12 +86,18 @@ export class ChatWelcomeScreenComponent implements OnInit {
     })
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @param id - Identifier of the selected chat welcome screen record.
+   * @returns Nothing; deletes the conversation.
+   */
   deleteConversation (event: Event, id: string) {
     event.stopPropagation()
     this.conversationStorage.delete(id)
     this.conversations.set(this.conversationStorage.getAll())
   }
 
+  /** @returns Nothing; deletes all locally stored conversations. */
   deleteAllConversations () {
     this.conversationStorage.deleteAll()
     this.conversations.set([])

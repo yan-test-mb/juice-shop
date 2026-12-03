@@ -131,6 +131,7 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
 
   readonly solved = output<void>()
 
+  /** @returns The result-state enum used by the template. */
   get ResultState () { return ResultState }
 
   public selectedLines: number[] = []
@@ -141,12 +142,14 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
   public result: ResultState = ResultState.Undecided
   public shaking = false
 
+  /** @returns Nothing; sets up the coding challenge find it view. */
   ngOnInit (): void {
     if (this.alreadySolved()) {
       this.result = ResultState.Right
     }
   }
 
+  /** @returns Nothing; sets up behavior that depends on the rendered view. */
   ngAfterViewInit (): void {
     const lang = detectLanguage(this.snippet().snippet)
     const findItTheme = EditorView.theme({
@@ -233,6 +236,7 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
     this.editorView.dom.addEventListener('blur', this.onEditorBlur)
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy (): void {
     this.editorView?.dom.removeEventListener('keydown', this.onKeydown)
     this.editorView?.dom.removeEventListener('focus', this.onEditorFocus)
@@ -306,12 +310,17 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
     this.cdr.markForCheck()
   }
 
+  /**
+   * @param lineNumber - Line number to select.
+   * @returns Nothing; toggles the selected state of a source line.
+   */
   selectLines (lineNumber: number): void {
     if (!this.editorView) return
     const line = this.editorView.state.doc.line(lineNumber)
     this.toggleLine(this.editorView, lineNumber, line.from)
   }
 
+  /** @returns Nothing; submits the selected lines for grading. */
   checkLines (): void {
     this.vulnLinesService.check(this.challengeKey(), this.selectedLines).subscribe((verdict: result) => {
       this.setVerdict(verdict.verdict)
@@ -320,6 +329,7 @@ export class CodingChallengeFindItComponent implements OnInit, AfterViewInit, On
     })
   }
 
+  /** @returns The selected line numbers formatted as ranges for display. */
   formatSelectedLines (): string {
     return formatSelectedLines(this.selectedLines)
   }

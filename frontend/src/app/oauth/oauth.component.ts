@@ -25,6 +25,7 @@ export class OAuthComponent implements OnInit {
   private readonly ngZone = inject(NgZone)
 
 
+  /** @returns Nothing; completes sign-in using the OAuth redirect. */
   ngOnInit (): void {
     this.userService.oauthLogin(this.parseRedirectUrlParams().access_token).subscribe({
       next: (profile: any) => {
@@ -43,6 +44,10 @@ export class OAuthComponent implements OnInit {
     })
   }
 
+  /**
+   * @param profile - Profile supplied to the login operation.
+   * @returns Nothing; signs in the o auth.
+   */
   login (profile: any) {
     this.userService.login({ email: profile.email, password: btoa(profile.email.split('').reverse().join('')), oauth: true }).subscribe({
       next: (authentication) => {
@@ -61,6 +66,10 @@ export class OAuthComponent implements OnInit {
     })
   }
 
+  /**
+   * @param error - Error or message to handle.
+   * @returns Nothing; invalidates the session.
+   */
   invalidateSession (error: Error) {
     console.log(error)
     this.cookieService.remove('token')
@@ -68,6 +77,7 @@ export class OAuthComponent implements OnInit {
     sessionStorage.removeItem('bid')
   }
 
+  /** @returns The parameters parsed from the OAuth redirect fragment. */
   parseRedirectUrlParams () {
     const hash = this.route.snapshot.data.params.substr(1)
     const splitted = hash.split('&')

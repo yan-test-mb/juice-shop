@@ -28,17 +28,26 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 if (typeof globalThis.ResizeObserver === 'undefined') {
     globalThis.ResizeObserver = class ResizeObserver {
+        /** @returns Nothing; handles the observe action in the resize observer view. */
         observe () {}
+        /** @returns Nothing; handles the unobserve action in the resize observer view. */
         unobserve () {}
+        /** @returns Nothing; handles the disconnect action in the resize observer view. */
         disconnect () {}
     } as any
 }
 
 class MockSocket {
+    /**
+     * @param str - Name of the socket event to observe.
+     * @param callback - Callback invoked when the socket event is received.
+     * @returns Nothing; registers the supplied callback with the mock event source.
+     */
     on(str: string, callback: any) {
         callback(str)
     }
 
+    /** @returns Null; the test double does not send a real event. */
     emit() {
         return null
     }
@@ -47,6 +56,10 @@ class MockSocket {
 class MockActivatedRoute {
     snapshot = { queryParams: { q: '' } }
 
+    /**
+     * @param arg - Arg supplied to the set query parameter operation.
+     * @returns Nothing; sets the query parameter.
+     */
     setQueryParameter(arg: string) {
         this.snapshot.queryParams.q = arg
     }
@@ -325,9 +338,15 @@ describe('SearchResultComponent', () => {
             const observeSpy = vi.fn()
             let resizeCb: (() => void) | undefined
             const FakeRO = class {
+                /**
+                 * @param cb - () => void used by the class.
+                 * @returns The initialized class.
+                 */
                 constructor (cb: () => void) { resizeCb = cb }
                 observe = observeSpy
+                /** @returns Nothing; handles the unobserve action in the class view. */
                 unobserve () {}
+                /** @returns Nothing; handles the disconnect action in the class view. */
                 disconnect () {}
             }
             const originalRO = globalThis.ResizeObserver

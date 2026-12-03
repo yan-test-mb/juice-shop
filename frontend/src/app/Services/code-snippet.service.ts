@@ -27,6 +27,10 @@ export class CodeSnippetService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/snippets'
 
+  /**
+   * @param key - Stable key of the coding challenge.
+   * @returns An observable of the source snippet for the requested coding challenge.
+   */
   get (key: string): Observable<CodeSnippet> {
     return this.http.get<CodeSnippet>(`${this.host}/${key}`).pipe(map((response: CodeSnippet) => response), catchError((err) => { throw err }))
   }

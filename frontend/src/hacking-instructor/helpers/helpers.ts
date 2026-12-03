@@ -14,6 +14,10 @@ const playbackDelays = {
   slower: 1.5
 }
 
+/**
+ * @param challengeName - Name of the challenge.
+ * @returns A promise for whether the named challenge is marked solved.
+ */
 export async function isChallengeSolved (challengeName: string): Promise<boolean> {
   try {
     const res = await fetch('/api/Challenges/')
@@ -25,12 +29,22 @@ export async function isChallengeSolved (challengeName: string): Promise<boolean
   }
 }
 
+/**
+ * @param timeInMs - Duration in milliseconds.
+ * @returns A promise that resolves after the specified delay.
+ */
 export async function sleep (timeInMs: number): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, timeInMs)
   })
 }
 
+/**
+ * @param inputSelector - CSS selector for the input to watch.
+ * @param value - Control value to compare against.
+ * @param options - Comparison settings, including whether to ignore case.
+ * @returns An async step that completes when the input matches the expected value.
+ */
 export function waitForInputToHaveValue (inputSelector: string, value: string, options: any = { ignoreCase: true, replacement: [] }) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
@@ -62,6 +76,12 @@ export function waitForInputToHaveValue (inputSelector: string, value: string, o
   }
 }
 
+/**
+ * @param inputSelector - CSS selector for the input to watch.
+ * @param value - Control value to compare against.
+ * @param options - Comparison settings, including whether to ignore case.
+ * @returns An async step that completes when the input no longer matches the specified value.
+ */
 export function waitForInputToNotHaveValue (inputSelector: string, value: string, options = { ignoreCase: true }) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
@@ -79,6 +99,12 @@ export function waitForInputToNotHaveValue (inputSelector: string, value: string
   }
 }
 
+/**
+ * @param inputSelector - CSS selector for the input to watch.
+ * @param value - Control value to compare against.
+ * @param options - Comparison settings, including whether to ignore case.
+ * @returns An async step that completes when the input differs from the specified value and is nonempty.
+ */
 export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, value: string, options = { ignoreCase: true }) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
@@ -98,6 +124,10 @@ export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, 
   }
 }
 
+/**
+ * @param inputSelector - CSS selector for the input to watch.
+ * @returns An async step that completes when the input is nonempty.
+ */
 export function waitForInputToNotBeEmpty (inputSelector: string) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
@@ -113,6 +143,10 @@ export function waitForInputToNotBeEmpty (inputSelector: string) {
   }
 }
 
+/**
+ * @param elementSelector - CSS selector for the element to watch.
+ * @returns An async step that completes when the element is clicked.
+ */
 export function waitForElementToGetClicked (elementSelector: string) {
   return async () => {
     const element = document.querySelector(
@@ -128,6 +162,11 @@ export function waitForElementToGetClicked (elementSelector: string) {
   }
 }
 
+/**
+ * @param elementSelector - CSS selector for the element to watch.
+ * @param value - Control value to compare against.
+ * @returns An async step that completes when the element has the expected HTML.
+ */
 export function waitForElementsInnerHtmlToBe (elementSelector: string, value: string) {
   return async () => {
     while (true) {
@@ -143,6 +182,10 @@ export function waitForElementsInnerHtmlToBe (elementSelector: string, value: st
   }
 }
 
+/**
+ * @param timeInMs - Duration in milliseconds.
+ * @returns An async step that waits for the configured tutorial delay.
+ */
 export function waitInMs (timeInMs: number) {
   return async () => {
     if (!config) {
@@ -156,6 +199,10 @@ export function waitInMs (timeInMs: number) {
   }
 }
 
+/**
+ * @param route - Current route, including its parameters.
+ * @returns An async step that completes when the router reaches the specified route.
+ */
 export function waitForAngularRouteToBeVisited (route: string) {
   return async () => {
     while (true) {
@@ -167,6 +214,7 @@ export function waitForAngularRouteToBeVisited (route: string) {
   }
 }
 
+/** @returns An async step that completes when an authentication token is stored. */
 export function waitForLogIn () {
   return async () => {
     while (true) {
@@ -178,6 +226,7 @@ export function waitForLogIn () {
   }
 }
 
+/** @returns An async step that completes when an administrator signs in. */
 export function waitForAdminLogIn () {
   return async () => {
     while (true) {
@@ -198,6 +247,7 @@ export function waitForAdminLogIn () {
   }
 }
 
+/** @returns An async step that completes when the authentication token is removed. */
 export function waitForLogOut () {
   return async () => {
     while (true) {
@@ -212,6 +262,7 @@ export function waitForLogOut () {
 /**
  * see https://stackoverflow.com/questions/7798748/find-out-whether-chrome-console-is-open/48287643#48287643
  * does detect when devtools are opened horizontally or vertically but not when undocked or open on page load
+ * @returns An async step that waits for a change in the browser viewport consistent with opening developer tools.
  */
 export function waitForDevTools () {
   const initialInnerHeight = window.innerHeight
@@ -226,6 +277,11 @@ export function waitForDevTools () {
   }
 }
 
+/**
+ * @param selectSelector - CSS selector for the select control to watch.
+ * @param value - Control value to compare against.
+ * @returns An async step that completes when the selected value matches.
+ */
 export function waitForSelectToHaveValue (selectSelector: string, value: string) {
   return async () => {
     const selectElement: HTMLSelectElement = document.querySelector(
@@ -241,6 +297,11 @@ export function waitForSelectToHaveValue (selectSelector: string, value: string)
   }
 }
 
+/**
+ * @param selectSelector - CSS selector for the select control to watch.
+ * @param value - Control value to compare against.
+ * @returns An async step that completes when the selected value differs.
+ */
 export function waitForSelectToNotHaveValue (selectSelector: string, value: string) {
   return async () => {
     const selectElement: HTMLSelectElement = document.querySelector(
@@ -256,6 +317,11 @@ export function waitForSelectToNotHaveValue (selectSelector: string, value: stri
   }
 }
 
+/**
+ * @param key - Key supplied to the wait for right uri query param pair operation.
+ * @param value - Control value to compare against.
+ * @returns An async step that completes when the URL contains the expected query parameter.
+ */
 export function waitForRightUriQueryParamPair (key: string, value: string) {
   return async () => {
     while (true) {

@@ -70,6 +70,7 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
   private tutorialHighlightTimeout: ReturnType<typeof setTimeout> | null = null
   private codingChallengeHighlightTimeout: ReturnType<typeof setTimeout> | null = null
 
+  /** @returns Nothing; sets up the score board view. */
   ngOnInit (): void {
     this.loadChallenges()
 
@@ -111,6 +112,7 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
     this.subscriptions.push(dataLoaderSubscription)
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy (): void {
     if (this.tutorialHighlightTimeout) {
       clearTimeout(this.tutorialHighlightTimeout)
@@ -125,12 +127,20 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * @param filterSetting - Active score-board filter settings.
+   * @returns Nothing; handles the filter setting update event.
+   */
   onFilterSettingUpdate (filterSetting: FilterSetting) {
     this.router.navigate([], {
       queryParams: toQueryParams(filterSetting)
     })
   }
 
+  /**
+   * @param data - Data supplied to the on challenge solved websocket operation.
+   * @returns Nothing; handles the challenge solved websocket event.
+   */
   onChallengeSolvedWebsocket (data?: ChallengeSolvedWebsocket) {
     if (!data) {
       return
@@ -151,6 +161,10 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
     this.ngZone.run(() => {})
   }
 
+  /**
+   * @param data - Data supplied to the on code challenge solved websocket operation.
+   * @returns Nothing; handles the code challenge solved websocket event.
+   */
   onCodeChallengeSolvedWebsocket (data?: CodeChallengeSolvedWebsocket) {
     if (!data) {
       return
@@ -171,6 +185,7 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
     this.ngZone.run(() => {})
   }
 
+  /** @returns Nothing; filters the and update challenges. */
   filterAndUpdateChallenges (): void {
     this.checkTagHighlight()
     this.filteredChallenges = sortChallenges(
@@ -220,21 +235,36 @@ export class ScoreBoardComponent implements OnInit, OnDestroy {
     this.previousFilterTags = [...currentTags]
   }
 
+  /**
+   * @param index - Zero-based position of the selected item.
+   * @param challenge - Challenge record for the row.
+   * @returns The stable challenge key used to track the row.
+   */
   getChallengeKey (index: number, challenge: EnrichedChallenge): string {
     return challenge.key
   }
 
+  /** @returns Nothing; resets the score board. */
   reset () {
     this.router.navigate([], {
       queryParams: toQueryParams(DEFAULT_FILTER_SETTING)
     })
   }
 
+  /**
+   * @param challengeKey - Stable key of the challenge.
+   * @returns A promise that resolves once the component repeats the challenge notification.
+   */
   async repeatChallengeNotification (challengeKey: string) {
     const challenge = this.allChallenges.find((challenge) => challenge.key === challengeKey)
     await firstValueFrom(this.challengeService.repeatNotification(encodeURIComponent(challenge.name)))
   }
 
+  /**
+   * @param hintId - Identifier of the hint to unlock.
+   * @param challengeKey - Stable key of the challenge.
+   * @returns Nothing; unlocks the hint.
+   */
   unlockHint (hintId: number, challengeKey?: string) {
     this.lastUnlockedChallengeKey = challengeKey ?? null
     this.hintService.put(hintId, { unlocked: true }).subscribe({

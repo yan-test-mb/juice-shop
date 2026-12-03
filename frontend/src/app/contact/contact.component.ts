@@ -49,6 +49,7 @@ export class ContactComponent implements OnInit {
   public confirmation: any
   public error: any
 
+  /** @returns Nothing; sets up the contact view. */
   ngOnInit (): void {
     this.userService.whoAmI(['id', 'email']).subscribe({
       next: (data: any) => {
@@ -66,6 +67,7 @@ export class ContactComponent implements OnInit {
     this.getNewCaptcha()
   }
 
+  /** @returns Nothing; requests a new CAPTCHA challenge. */
   getNewCaptcha () {
     this.captchaService.getCaptcha().subscribe({
       next: (data: any) => {
@@ -76,6 +78,7 @@ export class ContactComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; submits the feedback form. */
   save () {
     this.feedback.captchaId = this.captchaId
     this.feedback.captcha = this.captchaControl.value
@@ -117,6 +120,7 @@ export class ContactComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.authorControl.markAsUntouched()
     this.authorControl.markAsPristine()
@@ -131,6 +135,7 @@ export class ContactComponent implements OnInit {
     this.feedbackForm?.resetForm()
   }
 
+  /** @returns Nothing; resets the CAPTCHA. */
   resetCaptcha () {
     this.captchaControl.markAsUntouched()
     this.captchaControl.markAsPristine()
@@ -138,6 +143,10 @@ export class ContactComponent implements OnInit {
     this.feedbackForm?.resetForm()
   }
 
+  /**
+   * @param value - Numeric rating to render.
+   * @returns The rating followed by a star for display.
+   */
   formatRating (value: number) {
     return `${value}★`
   }

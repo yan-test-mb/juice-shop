@@ -28,10 +28,15 @@ export class DeliveryService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Deliverys'
 
+  /** @returns An observable of the available delivery methods. */
   get () {
     return this.http.get(this.host).pipe(map((response: DeliveryMultipleMethodResponse) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected delivery record.
+   * @returns An observable of the requested delivery method.
+   */
   getById (id) {
 
     return this.http.get(`${this.host}/${id}`).pipe(map((response: DeliverySingleMethodResponse) => response.data), catchError((err) => { throw err }))

@@ -56,12 +56,14 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
   private quantitySubscription: Subscription
   public quantityMap: any
 
+  /** @returns Nothing; sets up behavior that depends on the rendered view. */
   ngAfterViewInit () {
     this.loadQuantity()
     this.loadProducts()
     this.loadOrders()
   }
 
+  /** @returns Nothing; loads the quantity. */
   loadQuantity () {
     this.quantitySubscription = this.quantityService.getAll().subscribe({
       next: (stock) => {
@@ -77,6 +79,7 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  /** @returns Nothing; loads the products. */
   loadProducts () {
     this.productSubscription = this.productService.search('').subscribe({
       next: (tableData: any) => {
@@ -88,6 +91,7 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  /** @returns Nothing; loads the orders. */
   loadOrders () {
     this.orderHistoryService.getAll().subscribe({
       next: (orders) => {
@@ -107,6 +111,7 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy () {
     if (this.productSubscription) {
       this.productSubscription.unsubscribe()
@@ -116,6 +121,11 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * @param id - Identifier of the selected accounting record.
+   * @param value - New value to apply to the record.
+   * @returns Nothing; updates the stock quantity of the selected product.
+   */
   modifyQuantity (id, value) {
     this.quantityService.put(id, { quantity: value < 0 ? 0 : value }).subscribe({
       next: (quantity) => {
@@ -138,6 +148,11 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected accounting record.
+   * @param value - New value to apply to the record.
+   * @returns Nothing; updates the price of the selected product.
+   */
   modifyPrice (id, value) {
     this.productService.put(id, { price: value < 0 ? 0 : value }).subscribe({
       next: (product) => {
@@ -152,6 +167,11 @@ export class AccountingComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  /**
+   * @param deliveryStatus - Delivery status supplied to the change delivery status operation.
+   * @param orderId - Identifier of the order.
+   * @returns Nothing; changes the delivery status.
+   */
   changeDeliveryStatus (deliveryStatus, orderId) {
     this.orderHistoryService.toggleDeliveryStatus(orderId, { deliveryStatus }).subscribe({
       next: () => {

@@ -49,15 +49,18 @@ export class WalletWeb3Component implements OnInit {
   challengeSolved = false
   errorMessage = ''
   metamaskAddress = ''
+  /** @returns Nothing; initializes the wallet connection and listens for changes. */
   ngOnInit (): void {
     this.handleAuth()
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
   }
 
+  /** @returns A promise that resolves once the component refreshes the wallet connection after a chain change. */
   async handleChainChanged () {
     await this.handleAuth()
   }
 
+  /** @returns A promise that resolves once the component deposits the ETH. */
   async depositETH () {
     try {
       const provider = new ethers.providers.Web3Provider(window.ethereum)
@@ -76,6 +79,7 @@ export class WalletWeb3Component implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component withdraws the ETH. */
   async withdrawETH () {
     try {
       const provider = new ethers.providers.Web3Provider(window.ethereum)
@@ -94,6 +98,7 @@ export class WalletWeb3Component implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves after loading the connected account’s ETH balance. */
   async getUserEthBalance () {
     try {
       const provider = new ethers.providers.Web3Provider(window.ethereum)
@@ -107,6 +112,7 @@ export class WalletWeb3Component implements OnInit {
     }
   }
 
+  /** @returns A promise that resolves once the component refreshes the connected wallet and account state. */
   async handleAuth () {
     try {
       const { isConnected } = getAccount()

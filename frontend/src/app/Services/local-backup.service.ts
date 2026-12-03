@@ -25,6 +25,10 @@ export class LocalBackupService {
 
   private readonly VERSION = 1
 
+  /**
+   * @param fileName - Name to use for the downloaded file.
+   * @returns A promise that resolves after preparing and downloading the local backup.
+   */
   async save (fileName = 'owasp_juice_shop'): Promise<void> {
     const backup: Backup = { version: this.VERSION }
 
@@ -54,6 +58,11 @@ export class LocalBackupService {
     this.saveFile(blob, `${fileName}-${new Date().toISOString().split('T')[0]}.json`)
   }
 
+  /**
+   * @param blob - File contents to download.
+   * @param fileName - Name to use for the downloaded file.
+   * @returns Nothing; saves the file.
+   */
   saveFile (blob: Blob, fileName: string) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -63,6 +72,10 @@ export class LocalBackupService {
     URL.revokeObjectURL(url)
   }
 
+  /**
+   * @param backupFile - Backup file supplied to the restore operation.
+   * @returns An observable that reports completion after restoring the backup.
+   */
   restore (backupFile: File) {
     return from(backupFile.text().then((backupData) => {
       const backup: Backup = JSON.parse(backupData)

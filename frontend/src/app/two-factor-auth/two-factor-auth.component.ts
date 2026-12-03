@@ -61,10 +61,12 @@ export class TwoFactorAuthComponent implements OnInit {
 
   private appName = 'OWASP Juice Shop'
 
+  /** @returns Nothing; sets up the two factor auth view. */
   ngOnInit (): void {
     this.updateStatus()
   }
 
+  /** @returns An observable of the current two-factor authentication status. */
   updateStatus () {
     const status = this.twoFactorAuthService.status()
     const config = this.configurationService.getApplicationConfiguration()
@@ -87,6 +89,7 @@ export class TwoFactorAuthComponent implements OnInit {
     return status
   }
 
+  /** @returns Nothing; sets up the two factor auth. */
   setup () {
     this.twoFactorAuthService.setup(
       this.twoFactorSetupForm.get('passwordControl')?.value,
@@ -105,6 +108,7 @@ export class TwoFactorAuthComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; disables the two factor auth. */
   disable () {
     this.twoFactorAuthService.disable(
       this.twoFactorDisableForm.get('passwordControl')?.value

@@ -25,6 +25,7 @@ export class PrivacyPolicyComponent implements OnInit {
   public privacyContactEmail!: string
   public applicationUrl!: string
 
+  /** @returns Nothing; loads application settings for the privacy policy view. */
   ngOnInit (): void {
     this.applicationUrl = this._document.location.protocol + '//' + this._document.location.hostname
     this.configurationService.getApplicationConfiguration().subscribe({

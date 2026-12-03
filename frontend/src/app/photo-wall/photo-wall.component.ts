@@ -48,6 +48,7 @@ export class PhotoWallComponent implements OnInit {
   public blueSkyHandle = null
   public mastodonHandle = null
 
+  /** @returns Nothing; sets up the photo wall view. */
   ngOnInit (): void {
     this.slideshowDataSource = []
     this.photoWallService.get().pipe(catchError(err => {
@@ -98,6 +99,10 @@ export class PhotoWallComponent implements OnInit {
     })
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @returns Nothing; handles the image picked event.
+   */
   onImagePicked (event: Event) {
     const file = (event.target as HTMLInputElement).files[0]
     this.form.patchValue({ image: file })
@@ -109,6 +114,7 @@ export class PhotoWallComponent implements OnInit {
     reader.readAsDataURL(file)
   }
 
+  /** @returns Nothing; saves the photo wall. */
   save () {
     this.photoWallService.addMemory(this.form.value.caption, this.form.value.image).subscribe({
       next: () => {
@@ -123,10 +129,12 @@ export class PhotoWallComponent implements OnInit {
     })
   }
 
+  /** @returns The local authentication token, or null when the user is signed out. */
   isLoggedIn () {
     return localStorage.getItem('token')
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.form.get('image').setValue('')
     this.form.get('image').markAsPristine()

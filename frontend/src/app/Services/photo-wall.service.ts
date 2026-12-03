@@ -17,6 +17,11 @@ export class PhotoWallService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/memories'
 
+  /**
+   * @param caption - Caption supplied to the add memory operation.
+   * @param image - Image supplied to the add memory operation.
+   * @returns An observable of the new photo-wall memory.
+   */
   addMemory (caption: string, image: File) {
     const postData = new FormData()
     postData.append('image', image, caption)
@@ -24,6 +29,7 @@ export class PhotoWallService {
     return this.http.post(this.host, postData).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /** @returns An observable of the available photo-wall memories. */
   get () {
     return this.http.get(this.host + '/').pipe(map((response: any) => response.data), catchError((err: Error) => { throw err }))
   }

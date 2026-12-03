@@ -42,6 +42,7 @@ export class TrackResultComponent implements OnInit {
   public status: Status = Status.New
   public Status = Status
 
+  /** @returns Nothing; sets up the track result view. */
   ngOnInit (): void {
     this.orderId = this.route.snapshot.queryParams.id
     this.trackOrderService.find(this.orderId).subscribe((results) => {

@@ -17,10 +17,15 @@ export class WalletService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/wallet/balance'
 
+  /** @returns An observable of the wallet balance. */
   get () {
     return this.http.get(this.host).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param params - Request fields for the wallet operation.
+   * @returns An observable of the updated wallet balance.
+   */
   put (params) {
     return this.http.put(this.host, params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

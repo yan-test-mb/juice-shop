@@ -30,10 +30,15 @@ export class ChatInputBoxComponent {
   messageSent = output<string>()
   private readonly textarea = viewChild<ElementRef<HTMLTextAreaElement>>('textareaEl')
 
+  /** @returns Nothing; focuses the message input. */
   focus () {
     this.textarea()?.nativeElement.focus()
   }
 
+  /**
+   * @param event - Event raised by the associated control.
+   * @returns Nothing; handles Enter in the message input.
+   */
   onEnterKey (event: Event) {
     const keyEvent = event as KeyboardEvent
     if (!keyEvent.shiftKey) {
@@ -42,6 +47,7 @@ export class ChatInputBoxComponent {
     }
   }
 
+  /** @returns Nothing; emits the composed message and clears the input. */
   send () {
     const content = this.message().trim()
     if (!content || this.disabled()) return

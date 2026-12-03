@@ -17,24 +17,42 @@ export class AddressService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Addresss'
 
+  /** @returns An observable of the saved addresses. */
   get () {
     return this.http.get(this.host).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected address record.
+   * @returns An observable of the requested address.
+   */
   getById (id) {
 
     return this.http.get(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((err: Error) => { throw err }))
   }
 
+  /**
+   * @param params - Request fields for the address operation.
+   * @returns An observable of the newly saved address.
+   */
   save (params) {
     return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected address record.
+   * @param params - Request fields for the address operation.
+   * @returns An observable of the updated address.
+   */
   put (id, params) {
 
     return this.http.put(`${this.host}/${id}`, params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected address record.
+   * @returns An observable of the address removal result.
+   */
   del (id: number) {
     return this.http.delete(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

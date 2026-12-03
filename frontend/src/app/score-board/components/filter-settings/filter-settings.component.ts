@@ -52,6 +52,7 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
   public tagGroups: TagGroup[] = []
   private tagToGroupName: Record<string, string> = {}
 
+  /** @returns Nothing; sets up the filter settings view. */
   ngOnInit () {
     this.tagsService.getTagGroups().subscribe((tagGroups) => {
       this.tagToGroupName = {}
@@ -66,6 +67,7 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
     })
   }
 
+  /** @returns Nothing; updates derived state after Angular changes the inputs. */
   ngOnChanges () {
     const rawTags = new Set(
       this.allChallenges.flatMap((challenge) => challenge.tagList)
@@ -100,36 +102,57 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
       .sort((a, b) => a.name.localeCompare(b.name))
   }
 
+  /**
+   * @param difficulties - Difficulties to process in order.
+   * @returns Nothing; handles the difficulty filter change event.
+   */
   onDifficultyFilterChange (difficulties: (1 | 2 | 3 | 4 | 5 | 6)[]) {
     const filterSettingCopy = structuredClone(this.filterSetting)
     filterSettingCopy.difficulties = difficulties
     this.filterSettingChange.emit(filterSettingCopy)
   }
 
+  /**
+   * @param status - Status supplied to the on status filter change operation.
+   * @returns Nothing; handles the status filter change event.
+   */
   onStatusFilterChange (status: 'solved' | 'unsolved' | null) {
     const filterSettingCopy = structuredClone(this.filterSetting)
     filterSettingCopy.status = status
     this.filterSettingChange.emit(filterSettingCopy)
   }
 
+  /**
+   * @param tags - Tags to process in order.
+   * @returns Nothing; handles the tag filter change event.
+   */
   onTagFilterChange (tags: string[]) {
     const filterSettingCopy = structuredClone(this.filterSetting)
     filterSettingCopy.tags = tags
     this.filterSettingChange.emit(filterSettingCopy)
   }
 
+  /**
+   * @param categories - Categories to process in order.
+   * @returns Nothing; handles the category filter change event.
+   */
   onCategoryFilterChange (categories: string[]) {
     const filterSettingCopy = structuredClone(this.filterSetting)
     filterSettingCopy.categories = categories
     this.filterSettingChange.emit(filterSettingCopy)
   }
 
+  /**
+   * @param searchQuery - Search text for the score-board filter.
+   * @returns Nothing; handles the search query filter change event.
+   */
   onSearchQueryFilterChange (searchQuery: string) {
     const filterSettingCopy = structuredClone(this.filterSetting)
     filterSettingCopy.searchQuery = searchQuery
     this.filterSettingChange.emit(filterSettingCopy)
   }
 
+  /** @returns Whether the current filter settings differ from the defaults. */
   public canBeReset (): boolean {
     const nonDefaultFilters = [
       this.filterSetting.difficulties.length > 0,
@@ -142,6 +165,7 @@ export class FilterSettingsComponent implements OnChanges, OnInit {
     return nonDefaultFilters.some(Boolean)
   }
 
+  /** @returns Nothing; opens the additional settings dialog. */
   public openAdditionalSettingsDialog () {
     this.dialog.open(ScoreBoardAdditionalSettingsDialogComponent)
   }

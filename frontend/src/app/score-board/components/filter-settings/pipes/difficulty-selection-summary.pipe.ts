@@ -13,6 +13,10 @@ interface DifficultyGroup {
   standalone: true
 })
 export class DifficultySelectionSummaryPipe implements PipeTransform {
+  /**
+   * @param selectedDifficulties - Selected difficulties to process in order.
+   * @returns The selected difficulty levels formatted for display.
+   */
   transform (selectedDifficulties: (1 | 2 | 3 | 4 | 5 | 6)[]): string {
     if (selectedDifficulties.length === 0) {
       return ''

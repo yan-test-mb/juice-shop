@@ -17,16 +17,28 @@ export class FeedbackService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Feedbacks'
 
+  /**
+   * @param params - Query parameters used to filter the records.
+   * @returns An observable of matching feedback records.
+   */
   find (params?: any) {
     return this.http.get(this.host + '/', {
       params
     }).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param params - Request fields for the feedback operation.
+   * @returns An observable of the saved feedback.
+   */
   save (params: any) {
     return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected feedback record.
+   * @returns An observable of the feedback removal result.
+   */
   del (id: number) {
     return this.http.delete(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

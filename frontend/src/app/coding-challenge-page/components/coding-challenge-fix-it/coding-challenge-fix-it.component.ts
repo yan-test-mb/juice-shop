@@ -47,6 +47,7 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
 
   readonly solved = output<void>()
 
+  /** @returns The result-state enum used by the template. */
   get ResultState () { return ResultState }
 
   public selectedFix = 0
@@ -56,6 +57,7 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
   public shaking = false
   public onlyChangedLines = true
 
+  /** @returns Nothing; sets up the coding challenge fix it view. */
   ngOnInit (): void {
     if (this.alreadySolved()) {
       this.result = ResultState.Right
@@ -63,14 +65,17 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
     this.shuffle()
   }
 
+  /** @returns Nothing; sets up behavior that depends on the rendered view. */
   ngAfterViewInit (): void {
     this.createDiffView()
   }
 
+  /** @returns Nothing; releases subscriptions or listeners owned by the component. */
   ngOnDestroy (): void {
     this.diffView?.destroy()
   }
 
+  /** @returns Nothing; switches between the complete snippet and its changed lines. */
   toggleOnlyChangedLines (): void {
     this.createDiffView()
   }
@@ -102,12 +107,17 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
     })
   }
 
+  /**
+   * @param fix - Index of the proposed fix.
+   * @returns Nothing; selects the proposed fix for grading.
+   */
   setFix (fix: number): void {
     this.selectedFix = fix
     this.explanation = null
     this.createDiffView()
   }
 
+  /** @returns Nothing; submits the selected fix for grading. */
   checkFix (): void {
     this.codeFixesService.check(this.challengeKey(), this.randomFixes[this.selectedFix].index).subscribe((verdict) => {
       this.setVerdict(verdict.verdict)
@@ -115,6 +125,7 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
     })
   }
 
+  /** @returns Nothing; changes the displayed order of the fix choices. */
   shuffle (): void {
     this.randomFixes = this.fixes()
       .map((fix, index) => ({ fix, index, sort: Math.random() }))
@@ -122,6 +133,7 @@ export class CodingChallengeFixItComponent implements OnInit, AfterViewInit, OnD
       .map(({ fix, index }) => ({ fix, index }))
   }
 
+  /** @returns The theme color for the current fix verdict. */
   resultColor (): string {
     switch (this.result) {
       case ResultState.Right:

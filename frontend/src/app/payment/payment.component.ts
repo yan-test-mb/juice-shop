@@ -94,6 +94,7 @@ export class PaymentComponent implements OnInit {
     ORANGE2023: { validOn: 1683154800000, discount: 40 }
   }
 
+  /** @returns Nothing; sets up the payment view. */
   ngOnInit (): void {
     this.initTotal()
     this.walletService.get().subscribe({
@@ -124,6 +125,7 @@ export class PaymentComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; initializes the total. */
   initTotal () {
     this.activatedRoute.paramMap.subscribe({
       next: (paramMap: ParamMap) => {
@@ -150,6 +152,7 @@ export class PaymentComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; applies the coupon. */
   applyCoupon () {
     this.campaignCoupon = this.couponControl.value
     this.clientDate = new Date()
@@ -189,6 +192,10 @@ export class PaymentComponent implements OnInit {
     }
   }
 
+  /**
+   * @param discount - Discount to show in the confirmation.
+   * @returns Nothing; shows the confirmation.
+   */
   showConfirmation (discount) {
     this.resetCouponForm()
     this.couponError = undefined
@@ -204,15 +211,21 @@ export class PaymentComponent implements OnInit {
     this.initTotal()
   }
 
+  /**
+   * @param id - Identifier of the selected payment record.
+   * @returns Nothing; loads the confirmation message for display.
+   */
   getMessage (id) {
     this.paymentId = id
     this.paymentMode = 'card'
   }
 
+  /** @returns Nothing; navigates back to the previous view. */
   routeToPreviousUrl () {
     this.location.back()
   }
 
+  /** @returns Nothing; confirms the selected payment method. */
   choosePayment () {
     sessionStorage.removeItem('itemTotal')
     if (this.mode === 'wallet') {
@@ -251,8 +264,10 @@ export class PaymentComponent implements OnInit {
   }
 
 
+  /** @returns Nothing; intentionally leaves state unchanged. */
   noop () { }
 
+  /** @returns Nothing; shows the bitcoin QR code. */
   showBitcoinQrCode () {
     this.dialog.open(QrCodeComponent, {
       data: {
@@ -264,6 +279,7 @@ export class PaymentComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; shows the dash QR code. */
   showDashQrCode () {
     this.dialog.open(QrCodeComponent, {
       data: {
@@ -275,6 +291,7 @@ export class PaymentComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; shows the ether QR code. */
   showEtherQrCode () {
     this.dialog.open(QrCodeComponent, {
       data: {
@@ -286,11 +303,13 @@ export class PaymentComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; uses the wallet. */
   useWallet () {
     this.paymentMode = 'wallet'
     this.choosePayment()
   }
 
+  /** @returns Nothing; resets the coupon form. */
   resetCouponForm () {
     this.couponControl.setValue('')
     this.couponControl.markAsPristine()

@@ -17,6 +17,10 @@ export class ComplaintService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/api/Complaints'
 
+  /**
+   * @param params - Request fields for the complaint operation.
+   * @returns An observable of the newly saved complaint.
+   */
   save (params: any) {
     return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

@@ -3,6 +3,11 @@ import { type FilterSetting, type SolvedStatus } from '../filter-settings/Filter
 
 export const EXTERNAL_DEPENDENCY_TAG = 'External Dependency'
 
+/**
+ * @param challenges - Challenge records to evaluate.
+ * @param filterSetting - Active score-board filter settings.
+ * @returns The challenges that satisfy the active filters.
+ */
 export function filterChallenges (
   challenges: EnrichedChallenge[],
   filterSetting: FilterSetting

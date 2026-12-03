@@ -16,6 +16,7 @@ export class CountryMappingService {
 
   private readonly hostServer = environment.hostServer
 
+  /** @returns An observable of the country mapping. */
   getCountryMapping () {
     return this.http.get(this.hostServer + '/rest/country-mapping').pipe(catchError((err) => { throw err }))
   }

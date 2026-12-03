@@ -32,6 +32,7 @@ export class WelcomeBannerComponent implements OnInit {
 
   private readonly welcomeBannerStatusCookieKey = 'welcomebanner_status'
 
+  /** @returns Nothing; loads application settings for the welcome banner view. */
   ngOnInit (): void {
     this.configurationService.getApplicationConfiguration().subscribe({
       next: (config) => {
@@ -50,6 +51,7 @@ export class WelcomeBannerComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; starts the hacking instructor. */
   startHackingInstructor () {
     this.closeWelcome()
     console.log('Starting instructions for challenge "Score Board"')
@@ -62,6 +64,7 @@ export class WelcomeBannerComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; closes the welcome. */
   closeWelcome (): void {
     this.dialogRef.close()
     const expires = new Date()

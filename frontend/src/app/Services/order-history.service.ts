@@ -17,14 +17,21 @@ export class OrderHistoryService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/order-history'
 
+  /** @returns An observable of the current user’s orders. */
   get () {
     return this.http.get(this.host).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /** @returns An observable of orders across all users. */
   getAll () {
     return this.http.get(this.host + '/orders').pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param id - Identifier of the selected order history record.
+   * @param params - Request fields for the order history operation.
+   * @returns An observable of the updated delivery status result.
+   */
   toggleDeliveryStatus (id: number, params) {
     return this.http.put(`${this.host}/${id}/delivery-status`, params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

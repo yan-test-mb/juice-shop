@@ -53,6 +53,10 @@ export class DifficultyOverviewScoreCardComponent {
     DifficultyOverviewScoreCardComponent.calculateDifficultySummaries(this.allChallenges())
   )
 
+  /**
+   * @param challenges - Challenge records to evaluate.
+   * @returns The totals and progress grouped by challenge difficulty.
+   */
   static calculateDifficultySummaries (challenges: EnrichedChallenge[]): DifficultySummary[] {
     const summariesLookup: DifficultySummaries = structuredClone(INITIAL_SUMMARIES)
     for (const challenge of challenges) {

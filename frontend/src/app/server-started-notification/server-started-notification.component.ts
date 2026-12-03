@@ -34,6 +34,7 @@ export class ServerStartedNotificationComponent implements OnInit {
 
   public hackingProgress: HackingProgress = {} as HackingProgress
 
+  /** @returns Nothing; sets up the server started notification view. */
   ngOnInit (): void {
     this.ngZone.runOutsideAngular(() => {
       this.io.socket().on('server started', () => {
@@ -88,10 +89,12 @@ export class ServerStartedNotificationComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; closes the notification. */
   closeNotification () {
     this.hackingProgress.autoRestoreMessage = null
   }
 
+  /** @returns Nothing; clears the progress. */
   clearProgress () {
     this.cookieService.remove('continueCode')
     this.cookieService.remove('continueCodeFixIt')

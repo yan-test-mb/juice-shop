@@ -54,6 +54,7 @@ export class OrderHistoryComponent implements OnInit {
   public orders: Order[] = []
   public emptyState = true
 
+  /** @returns Nothing; loads the current user’s order history. */
   ngOnInit (): void {
     this.orderHistoryService.get().subscribe({
       next: (orders) => {
@@ -87,6 +88,10 @@ export class OrderHistoryComponent implements OnInit {
     })
   }
 
+  /**
+   * @param id - Identifier of the selected order history record.
+   * @returns Nothing; shows the detail.
+   */
   showDetail (id: number) {
     this.productService.get(id).subscribe({
       next: (product) => {
@@ -111,11 +116,19 @@ export class OrderHistoryComponent implements OnInit {
     })
   }
 
+  /**
+   * @param orderId - Identifier of the order.
+   * @returns Nothing; opens the confirmation PDF.
+   */
   openConfirmationPDF (orderId: string) {
     const redirectUrl = `${this.basketService.hostServer}/ftp/order_${orderId}.pdf`
     window.open(redirectUrl, '_blank')
   }
 
+  /**
+   * @param orderId - Identifier of the order.
+   * @returns Nothing; tracks the order.
+   */
   trackOrder (orderId) {
     this.ngZone.run(async () => await this.router.navigate(['/track-result'], {
       queryParams: {

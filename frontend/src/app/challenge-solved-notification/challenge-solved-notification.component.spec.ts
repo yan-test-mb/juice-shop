@@ -23,10 +23,16 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { Router } from '@angular/router'
 
 class MockSocket {
+    /**
+     * @param str - Name of the socket event to observe.
+     * @param callback - Callback invoked when the socket event is received.
+     * @returns Nothing; registers the supplied callback with the mock event source.
+     */
     on(str: string, callback: any) {
         callback(str)
     }
 
+    /** @returns Null; the test double does not send a real event. */
     emit() {
         return null
     }

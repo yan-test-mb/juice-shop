@@ -51,6 +51,7 @@ export class ComplaintComponent implements OnInit {
   public complaint: any = undefined
   public confirmation: any
 
+  /** @returns Nothing; sets up the complaint view. */
   ngOnInit (): void {
     this.initComplaint()
     this.uploader.onWhenAddingFileFailed = (item, filter) => {
@@ -67,6 +68,7 @@ export class ComplaintComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; initializes the complaint. */
   initComplaint () {
     this.userService.whoAmI(['id', 'email']).subscribe({
       next: (user: any) => {
@@ -82,6 +84,7 @@ export class ComplaintComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; saves the complaint. */
   save () {
     if (this.uploader.queue[0]) {
       this.uploader.queue[0].upload()
@@ -91,6 +94,7 @@ export class ComplaintComponent implements OnInit {
     }
   }
 
+  /** @returns Nothing; saves the complaint. */
   saveComplaint () {
     this.complaint.message = this.messageControl.value
     this.complaintService.save(this.complaint).subscribe({
@@ -111,6 +115,7 @@ export class ComplaintComponent implements OnInit {
     })
   }
 
+  /** @returns Nothing; restores the form to its initial state. */
   resetForm () {
     this.messageControl.setValue('')
     this.messageControl.markAsUntouched()

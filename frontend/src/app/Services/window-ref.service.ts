@@ -9,6 +9,7 @@ import { Injectable } from '@angular/core'
   providedIn: 'root'
 })
 export class WindowRefService {
+  /** @returns The browser Window object. */
   get nativeWindow (): any {
     return getWindow()
   }

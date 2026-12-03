@@ -45,6 +45,7 @@ export class ProductReviewEditComponent {
 
   public readonly reviewForm = form(this.reviewModel, reviewFormSchema)
 
+  /** @returns A promise for whether the form submission completed successfully. */
   editReview () {
     return submit(this.reviewForm, async () => {
       try {

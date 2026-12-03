@@ -17,6 +17,10 @@ export class ProductReviewService {
   private readonly hostServer = environment.hostServer
   private readonly host = this.hostServer + '/rest/products'
 
+  /**
+   * @param id - Identifier of the selected product review record.
+   * @returns An observable of reviews for the requested product.
+   */
   get (id: number) {
     return this.http.get(`${this.host}/${id}/reviews`).pipe(
       map((response: any) => response.data), catchError((err: Error) => {
@@ -25,16 +29,29 @@ export class ProductReviewService {
     )
   }
 
+  /**
+   * @param id - Identifier of the selected product review record.
+   * @param review - Product review to act on.
+   * @returns An observable of the created product review result.
+   */
   create (id: number, review: { message: string, author: string }) {
     return this.http.put(`${this.host}/${id}/reviews`, review).pipe(map((response: any) => response.data),
       catchError((err) => { throw err })
     )
   }
 
+  /**
+   * @param review - Product review to act on.
+   * @returns An observable of the review update result.
+   */
   patch (review: { id: string, message: string }) {
     return this.http.patch(this.host + '/reviews', review).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }
 
+  /**
+   * @param _id - Gallery identifier; unused by the test double.
+   * @returns An observable of the result of liking the review.
+   */
   like (_id?: string) {
     return this.http.post(this.host + '/reviews', { id: _id }).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
   }

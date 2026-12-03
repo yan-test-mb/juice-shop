@@ -3,6 +3,10 @@
  * SPDX-License-Identifier: MIT
  */
 
+/**
+ * @param lines - Lines to process in order.
+ * @returns The selected line numbers as comma-separated numbers and contiguous ranges.
+ */
 export function formatSelectedLines (lines: number[]): string {
   if (lines.length === 0) return ''
   const ranges: string[] = []

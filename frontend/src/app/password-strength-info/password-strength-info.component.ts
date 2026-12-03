@@ -37,6 +37,7 @@ export class PasswordStrengthInfoComponent implements OnInit {
   @Input()
     minCharsCriteriaMsg: string
 
+  /** @returns Nothing; sets up the password strength info view. */
   ngOnInit (): void {
     if (!this.minCharsCriteriaMsg) {
       this.minCharsCriteriaMsg = `contains at least ${this.passwordComponent.minLength} characters`
